@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>我的抹茶道具帳</title>
+<link rel="icon" type="image/svg+xml" href="icons/matcha-icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#dfeac6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="抹茶道具帳">
+<meta name="description" content="記錄抹茶道具、沖泡紀錄與統計，Google 登入跨裝置同步。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 安靜、專注，每天打開十秒就能記一杯的點茶日誌
+   IDEA: 茶道具目錄＋茶会記（點茶紀錄本）
+   PICTURE: 深綠頁首上的茶碗；紀錄表單本身就是主畫面
+   COLOUR/TYPE: 抹茶深綠為主、嫩芽綠為輔、朱紅提醒；Noto Serif TC＋Noto Sans TC
+   LAYOUT: 頁首（今日狀態＋提醒）→ 五個分頁；手機改為底部分頁列 */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light;--bg:#f6f7ef;--ink:#1d2618;--mute:#56664d;--deep:#24391a;--leaf:#5a8a1c;--froth:#c9e48a;--red:#b8391f;--gold:#9a6b00;--card:#ffffff;--line:#dfe6d0;--soft:#eaf0dc}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Serif TC",serif;line-height:1.15;text-wrap:balance;margin:0}
+h2{font-size:clamp(24px,4vw,32px);margin-bottom:6px}
+.band{padding:clamp(20px,4vw,44px) max(5vw,16px)}.wrap{max-width:1100px;margin:0 auto}
+.lead{color:var(--mute);max-width:62ch;margin:0 0 18px}
+button,input,select,textarea{font:inherit;font-size:16px}
+button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 16px;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+.pri{background:var(--deep);color:#fff;border-color:var(--deep)}
+.sel{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--card);color:var(--ink)}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:5em!important;text-align:start!important}.stack td::before{content:attr(data-l);float:inline-start;width:4.5em;margin-inline-start:-5em;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gFoil" x1="0" x2="1"><stop offset="0" stop-color="#cfd4d8"/><stop offset=".35" stop-color="#f5f6f7"/><stop offset=".6" stop-color="#aeb5ba"/><stop offset="1" stop-color="#e6e9eb"/></linearGradient><linearGradient id="gSteel" x1="0" x2="1"><stop offset="0" stop-color="#a7aeb3"/><stop offset=".5" stop-color="#eef0f1"/><stop offset="1" stop-color="#9aa2a8"/></linearGradient><pattern id="gMesh" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="3" height="3" fill="#d5d9dc"/><path d="M0 0L3 3M3 0L0 3" stroke="#9aa2a8" stroke-width=".5"/></pattern><linearGradient id="gWashi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f1e6"/><stop offset="1" stop-color="#e9e3cf"/></linearGradient><linearGradient id="gUsu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5f8ea"/><stop offset="1" stop-color="#e2ecc9"/></linearGradient><linearGradient id="gKoi" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b4520"/><stop offset="1" stop-color="#16260f"/></linearGradient><pattern id="gFroth" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.1" fill="#f4fbe2" opacity=".7"/></pattern><radialGradient id="gPowder" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#c9e48a" stop-opacity=".8"/><stop offset="1" stop-color="#6e9a2c" stop-opacity=".4"/></radialGradient></defs></svg>
+
+<style>
+.hero{background:linear-gradient(160deg,#e3eccc 0%,#d3e2b4 100%);color:#24391a;padding-bottom:18px;padding-top:max(clamp(20px,4vw,44px),env(safe-area-inset-top));border-bottom:1px solid #c3d4a2}
+.hero .top{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:18px;align-items:center}
+.hero h1{font-size:clamp(28px,5vw,44px);font-weight:900;color:#24391a}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:#2f4a22;border:1px solid #a9c08c;background:rgba(255,255,255,.45);border-radius:999px;padding:5px 12px}
+.authb{font:inherit;font-size:14px;cursor:pointer;min-height:34px}.authb.in{background:#24391a;color:#fff;border-color:#24391a}
+.pill i{width:9px;height:9px;border-radius:50%;background:#9aa58f}.pill.cloud i{background:#5a9a1c}.pill.slow i{background:#d9a21b}.pill.on{background:#24391a;color:#fff;border-color:#24391a}
+.bowl{width:100%;height:auto}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+.stats div{background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.9);border-radius:14px;padding:11px 14px;box-shadow:0 1px 2px rgba(36,57,26,.06)}
+.stats b{display:block;font:900 clamp(22px,4vw,30px)/1.1 "Noto Serif TC",serif;color:#2f5a24;white-space:nowrap}
+.stats span{font-size:13px;color:#56664d}
+.alerts{display:grid;gap:8px;margin-top:12px}
+.al{border-radius:14px;padding:10px 14px;background:#fbefe2;color:#5a2a12;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between}
+.al.low{background:#fdf3d0;color:#4d3800}.al.info{background:rgba(255,255,255,.7);color:#2f4a22}
+.al button{min-height:36px;font-size:14px;background:#24391a;color:#fff;border:0}
+@media(max-width:700px){.hero .top{grid-template-columns:minmax(0,1fr) 84px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header class="band hero">
+ <div class="wrap top">
+  <div>
+   <h1>我的抹茶道具帳</h1>
+   <div class="pills"><span class="pill" id="sync"><i></i><span>連線中…</span></span><button class="pill authb" id="authBtn" hidden>Google 登入</button><span class="pill" id="today"></span><span class="pill" id="streak"></span></div>
+  </div>
+  <svg class="bowl" viewBox="0 0 500 380" role="img" aria-label="盛著抹茶泡沫的茶碗與茶筅">
+   <defs>
+    <radialGradient id="fr" cx="45%" cy="40%" r="65%"><stop offset="0" stop-color="#e3f3b5"/><stop offset=".55" stop-color="#a9d055"/><stop offset="1" stop-color="#6e9a2c"/></radialGradient>
+    <linearGradient id="bw" x1="0" x2="1"><stop offset="0" stop-color="#2b2723"/><stop offset=".45" stop-color="#5a4d42"/><stop offset="1" stop-color="#1c1916"/></linearGradient>
+    <linearGradient id="bb" x1="0" x2="1"><stop offset="0" stop-color="#d9c08a"/><stop offset="1" stop-color="#a8884d"/></linearGradient>
+    <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1.6" fill="#f3fbe0" opacity=".55"/></pattern>
+   </defs>
+   <ellipse cx="230" cy="345" rx="190" ry="22" fill="#24391a" opacity=".15"/>
+   <path d="M60 170 C60 290 130 340 230 340 C330 340 400 290 400 170 Z" fill="url(#bw)"/>
+   <path d="M150 330 Q230 345 310 330 L300 342 Q230 352 160 342Z" fill="#3a332c"/>
+   <ellipse cx="230" cy="170" rx="170" ry="40" fill="#1a1714"/>
+   <ellipse cx="230" cy="172" rx="155" ry="33" fill="url(#fr)"/><ellipse cx="230" cy="172" rx="155" ry="33" fill="url(#dots)"/>
+   <path d="M175 170 q20 -14 40 0 t40 0 t40 0" stroke="#f0f9d6" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>
+   <g transform="translate(395 40) rotate(18)"><rect x="-9" y="0" width="18" height="120" rx="8" fill="url(#bb)"/>
+    <g stroke="#e7d39f" stroke-width="2.4" stroke-linecap="round"><path d="M-8 118 C-36 150 -44 200 -30 250"/><path d="M-4 120 C-22 160 -26 205 -16 254"/><path d="M0 120 C0 170 0 210 0 256"/><path d="M4 120 C22 160 26 205 16 254"/><path d="M8 118 C36 150 44 200 30 250"/></g></g>
+  </svg>
+ </div>
+ <div class="wrap">
+  <div class="stats">
+   <div><b id="sLeft">0 g</b><span>茶粉剩餘</span></div>
+   <div><b id="sCups">0 杯</b><span>本月沖泡</span></div>
+   <div><b id="sCost">NT$ 0</b><span>本月茶粉成本</span></div>
+   <div><b id="sSpend">NT$ 0</b><span>裝備總花費</span></div>
+  </div>
+  <div class="alerts" id="alerts"></div>
+ </div>
+</header>
+
+<style>
+.tabs{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;padding:8px max(5vw,16px);overflow-x:auto}
+.tabs a{flex:none;text-decoration:none;color:var(--mute);padding:10px 16px;border-radius:10px;font-weight:500;min-height:44px;text-align:center}
+.tabs a[aria-current=page]{background:var(--deep);color:#fff}
+.tabs svg{display:none}
+[data-view][hidden]{display:none}
+@media(max-width:700px){
+ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+ .tabs{position:fixed;top:auto;bottom:0;left:0;right:0;border-top:1px solid var(--line);border-bottom:0;padding:6px 6px calc(6px + env(safe-area-inset-bottom));gap:2px;overflow:visible}
+ .tabs a{flex:1;padding:6px 2px;font-size:12px;display:grid;justify-items:center;gap:2px}
+ .tabs svg{display:block;width:22px;height:22px}
+}
+</style>
+<nav class="tabs" aria-label="分頁">
+ <a href="#log"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>紀錄</a>
+ <a href="#cab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="6" width="14" height="15" rx="3"/><path d="M7 3h10v3H7z"/></svg>茶櫃</a>
+ <a href="#hist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>歷史</a>
+ <a href="#stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>統計</a>
+ <a href="#guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h7v15H4zM13 5h7v15h-7z"/></svg>指南</a>
+</nav>
+
+<style>
+.form{display:grid;gap:20px;max-width:860px}
+.q h3{font:700 17px/1.3 "Noto Sans TC",sans-serif;margin-bottom:10px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.q h3 small{font-weight:400;color:var(--mute);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:42px;border-radius:999px;padding:0 15px;font-size:15px}
+.chip[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+.chip.ghost{border-style:dashed;color:var(--mute)}
+.tea{border-radius:14px;padding:10px 14px;text-align:left;display:grid;gap:2px;min-width:150px}
+.tea b{font-size:15px}.tea span{font-size:13px;color:var(--mute)}.tea[aria-pressed=true] span{color:#d4e2c2}
+.tea em{font-style:normal;font-size:12px;color:var(--red)}.tea[aria-pressed=true] em{color:#ffc9b8}
+.num{width:92px;min-height:42px;border:1px solid var(--line);border-radius:999px;padding:0 14px;background:var(--card);color:var(--ink)}
+.stars{display:flex;gap:4px}.stars button{min-width:44px;padding:0;font-size:24px;line-height:1;border:0;background:none;color:var(--line)}.stars button.on{color:var(--gold)}
+.note{width:100%;min-height:64px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card);color:var(--ink)}
+.pre{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pre .x{min-height:42px;min-width:36px;padding:0;margin-left:-6px;border-radius:999px;color:var(--red)}
+.savepre{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.savepre input{flex:1 1 180px;min-height:42px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--card);color:var(--ink)}
+.done{position:sticky;bottom:12px;z-index:5;display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:0 8px 24px #0002}
+.done .pri{flex:1 1 220px;font-size:17px;min-height:50px}.done span{font-size:14px;color:var(--mute)}
+@media(max-width:700px){.done{bottom:calc(80px + env(safe-area-inset-bottom))}}
+.logs{display:grid;gap:10px;margin-top:10px}
+.log{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:start}
+.log b{font-size:16px}.log .m{font-size:13px;color:var(--mute)}.log .d{font-size:14px}.log .st{color:var(--gold);letter-spacing:1px}
+.log .tg{display:flex;flex-wrap:wrap;gap:4px;grid-column:1/-1}.log .tg span{font-size:12px;background:var(--soft);border-radius:999px;padding:2px 9px;color:var(--mute)}
+.log .a{display:flex;flex-direction:column;gap:6px}.log .a button{min-height:36px;font-size:13px;padding:0 10px}
+.empty{padding:26px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:14px}
+.ratio{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-top:24px}
+.ratio button{background:var(--soft);border:0;border-radius:14px;padding:12px 14px;text-align:left;display:grid;gap:2px;height:auto}
+.ratio b{font-family:"Noto Serif TC",serif}.ratio span{font-size:14px;color:var(--mute)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;z-index:50;background:#1d2618;color:#fff;border-radius:12px;padding:10px 16px;font-size:15px;box-shadow:0 8px 24px #0004;display:flex;gap:12px;align-items:center}
+.toast button{min-height:34px;background:#3a5a28;color:#fff;border:0;font-size:14px}
+@media(max-width:700px){.toast{bottom:calc(84px + env(safe-area-inset-bottom));width:max-content;max-width:92vw}}
+</style>
+<main>
+<section class="band" data-view="log"><div class="wrap">
+ <h2>記一杯</h2>
+ <p class="lead">預設帶入你上一杯的配方，大多時候只要按「完成紀錄」。完成後會自動扣掉茶粉、算出這杯成本。</p>
+ <div class="form" id="form">
+  <div class="q"><h3>常用配方 <small>一鍵套用</small></h3><div class="pre" id="fPre"></div>
+   <div class="savepre" id="preBox" hidden><input id="preName" placeholder="配方名稱，例如：祥雲冰拿鐵" aria-label="配方名稱"><button class="pri" id="preSave">儲存</button><button id="preCancel">取消</button></div></div>
+  <div class="q"><h3>日期</h3><div class="chips" id="fDate"></div></div>
+  <div class="q"><h3>茶款 <small>開罐中的優先，快到期的排前面</small></h3><div class="chips" id="fTea"></div></div>
+  <div class="q"><h3>做法</h3><div class="chips" id="fKind"></div></div>
+  <div class="q"><h3>溫度</h3><div class="chips" id="fTemp"></div></div>
+  <div class="q"><h3>茶粉克數 <small id="costHint"></small></h3><div class="chips" id="fG"></div></div>
+  <div class="q"><h3>基底液體</h3><div class="chips" id="fLiq"></div></div>
+  <div class="q"><h3>液體總量（ml）</h3><div class="chips" id="fMl"></div></div>
+  <div class="q"><h3>刷茶水溫（°C）</h3><div class="chips" id="fWt"></div></div>
+  <div class="q"><h3>甜度</h3><div class="chips" id="fSugar"></div><div class="chips" id="fSg" style="margin-top:8px"></div></div>
+  <div class="q"><h3>評分與風味</h3><div class="stars" id="fStar" role="group" aria-label="評分"></div><div class="chips" id="fTags" style="margin-top:10px"></div>
+   <textarea class="note" id="fNote" placeholder="筆記（可不填）：例如 40 ml 熱水先刷開，泡沫很細" style="margin-top:10px" aria-label="筆記"></textarea></div>
+  <div class="done"><button class="pri" id="saveLog">完成紀錄</button><span id="doneHint"></span></div>
+ </div>
+ <h2 style="margin-top:34px;font-size:22px">最近沖泡</h2>
+ <div class="logs" id="recent"></div>
+ <h3 style="margin-top:26px;font-size:18px">常用黃金比例 <small style="font:400 14px 'Noto Sans TC';color:var(--mute)">點一下套用</small></h3>
+ <div class="ratio" id="ratios"></div>
+</div></section>
+
+<style>
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.tools input[type=search]{flex:1 1 220px;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 14px;background:var(--card);color:var(--ink)}
+.fchips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:16px}.fchips .chip{flex:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 16px 12px;display:flex;flex-direction:column;gap:8px}
+.card header{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.card h3{font-size:19px;overflow-wrap:anywhere}.card header>.ttl{flex:1}.jp{color:var(--mute);font-size:14px}
+.cover{margin:-16px -16px 2px;border-radius:15px 15px 0 0;overflow:hidden;aspect-ratio:640/271;background:var(--soft)}.cover img{width:100%;height:100%;object-fit:cover;display:block}
+.ttl{display:flex;gap:12px;align-items:center}.thumb{width:52px;height:72px;object-fit:contain;border-radius:8px;background:#f2f3ef;flex:none}
+.tea .tt{display:flex;gap:10px;align-items:center}.tea img,.tea .ti{width:30px;height:42px;object-fit:contain;border-radius:4px;background:#f2f3ef;flex:none}
+svg.thumb{width:52px;height:72px;border-radius:8px;background:#f2f3ef;flex:none}.cover svg{width:100%;height:100%;display:block}
+.ph{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.ph img{width:64px;height:64px;object-fit:contain;border-radius:10px;background:var(--soft)}
+.tag{font-size:13px;padding:3px 12px;border-radius:999px;white-space:nowrap;border:0;min-height:30px;flex:none;min-width:max-content}
+.tag.own{background:#e3f0cb;color:#2d4a14}.tag.ship{background:#fdf0c7;color:#6b4e00}.tag.want{background:#f7e1dc;color:#8c2a1b}
+.badges{display:flex;flex-wrap:wrap;gap:6px}.badges span{font-size:12px;border-radius:999px;padding:2px 9px;background:var(--soft);color:var(--mute)}
+.badges .t-koi{background:#2f5a24;color:#fff}.badges .t-usu{background:#8fbf3f;color:#1d2618}.badges .t-both{background:#c0392b;color:#fff}.badges .r{background:#f7e1dc;color:#8c2a1b}.badges .y{background:#fdf0c7;color:#6b4e00}.badges .g{background:#e3f0cb;color:#2d4a14}
+.card dl{margin:0;display:grid;gap:6px}.card dt{font-size:13px;color:var(--leaf);font-weight:700}.card dd{margin:0;font-size:15px}
+.meter{height:8px;border-radius:9px;background:var(--soft);overflow:hidden}.meter i{display:block;height:100%;background:var(--leaf)}.meter i.lo{background:var(--red)}
+.mrow{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute)}
+.fc{font-size:13px;padding:8px 10px;border-radius:10px;background:var(--soft)}.fc.bad{color:var(--red)}
+.card .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}.card .acts button{min-height:38px;font-size:14px;padding:0 12px}
+.meta{font-size:13px;color:var(--mute)}
+.adv{margin-top:28px;border-top:1px solid var(--line);padding-top:12px}.adv summary{cursor:pointer;color:var(--mute);font-size:14px;min-height:44px;display:flex;align-items:center}.small{font-size:13px;color:var(--mute);margin-top:12px}
+</style>
+<section class="band" data-view="cab" hidden><div class="wrap">
+ <h2>茶櫃與道具</h2>
+ <p class="lead">茶粉會顯示剩餘量、賞味期限，以及照你最近的喝法大約幾天喝完。點右上角標籤可切換「已入手、運送中、想入手」。</p>
+ <div class="tools"><input type="search" id="q" placeholder="搜尋茶款、品牌、用法…" aria-label="搜尋"><button class="pri" id="addBtn">＋ 新增</button></div>
+ <div class="fchips" id="cabF"></div>
+ <div class="grid" id="list"></div>
+ <p class="small">價格為實際請款的新台幣金額，套組總價記在其中一件上；茶粉每克成本＝價格 ÷ 容量。</p>
+ <details class="adv"><summary>進階：備份／還原</summary>
+  <p class="meta" style="margin:8px 0 10px">資料平常已自動存到雲端。這裡是額外保險：可以把全部資料複製成一段文字自己留著，或用之前的備份整份還原。</p>
+  <div class="tools" style="margin:0"><button id="expBtn">複製備份</button><button id="impBtn">查看／還原備份</button></div>
+ </details>
+</div></section>
+
+<style>
+dialog{border:0;border-radius:18px;padding:0;width:min(580px,94vw);max-height:90vh;background:var(--card);color:var(--ink);box-shadow:0 20px 60px #0005}
+dialog::backdrop{background:#0b1208aa}
+dialog form{padding:20px;display:grid;gap:12px}
+dialog label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+dialog input,dialog select,dialog textarea{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);color:var(--ink);min-height:44px}
+dialog textarea{min-height:70px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.dacts{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+@media(max-width:600px){.row2,.row3{grid-template-columns:1fr}}
+</style>
+<dialog id="dlg"><form id="frm">
+ <h3 id="dlgT" style="font-size:22px">新增</h3>
+ <div id="fields" style="display:grid;gap:12px">
+  <div class="row2"><label>名稱<input name="name" required></label><label>日文／規格<input name="jp"></label></div>
+  <div class="row2"><label>分類<select name="cat"><option>茶粉</option><option>點茶</option><option>器皿</option><option>調飲</option><option>保養</option><option>其他</option></select></label>
+  <label>狀態<select name="st"><option value="own">已入手</option><option value="ship">運送中</option><option value="want">想入手</option></select></label></div>
+  <div class="row2"><label>品牌／產地<input name="brand"></label><label>價格（NT$）<input name="price" inputmode="decimal"></label></div>
+  <div class="row3"><label>容量 g<input name="grams" inputmode="decimal" placeholder="茶粉才填"></label><label>剩餘 g<input name="left" inputmode="decimal"></label><label>開封日<input name="opened" type="date"></label></div>
+  <label>每包克數（隨身包才填，填了就改用「包」計算）<input name="pack" inputmode="decimal" placeholder="例如 2"></label>
+  <div class="row2"><label>購入資訊<input name="buy" placeholder="日期・地點"></label><label>賞味期限<input name="exp" type="date"></label></div>
+  <div class="row2"><label>想買優先度<select name="prio"><option value="">—</option><option value="3">高</option><option value="2">中</option><option value="1">低</option></select></label><label>想買原因／期待風味<input name="reason"></label></div>
+  <label>風味<input name="flavor" placeholder="例如：圓潤旨味、淡淡澀感"></label>
+  <div class="ph"><img id="phPrev" alt="照片預覽" hidden><label style="flex:1">照片（包裝或自己拍的）<input type="file" accept="image/*" id="imgIn"></label><button type="button" id="phDel" hidden>移除照片</button><input type="hidden" name="img"></div>
+  <span id="phMsg" class="meta"></span>
+  <label>用法<textarea name="use"></textarea></label>
+  <label>建議與心得<textarea name="tip"></textarea></label>
+ </div>
+ <textarea id="impBox" hidden aria-label="備份 JSON" style="min-height:240px"></textarea>
+ <div class="dacts"><button type="button" id="delBtn" style="margin-right:auto;color:var(--red)">刪除</button><button type="button" id="cancel">取消</button><button class="pri" type="submit" id="okBtn">儲存</button></div>
+</form></dialog>
+
+<section class="band" data-view="hist" hidden><div class="wrap">
+ <h2>沖泡歷史</h2>
+ <p class="lead">可以依茶款、做法篩選；每筆都能「再泡一杯」或刪除（刪除會把茶粉克數加回去）。</p>
+ <div class="tools"><select class="sel" id="hTea" aria-label="茶款"></select><select class="sel" id="hKind" aria-label="做法"></select><button id="hReset">重設</button></div>
+ <div class="logs" id="hList"></div>
+ <button id="hMore" style="margin-top:14px" hidden>顯示更多</button>
+</div></section>
+
+<style>
+.per{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.per .lab{font:700 18px "Noto Serif TC",serif;min-width:9em;text-align:center}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:26px}
+.kpis div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px}
+.kpis b{display:block;font:900 clamp(22px,4vw,30px)/1.1 "Noto Serif TC",serif;white-space:nowrap}.kpis span{font-size:13px;color:var(--mute)}
+.kpis small{display:block;font-size:12px;margin-top:2px}.up{color:var(--leaf)}.dn{color:var(--red)}
+.trend{display:flex;align-items:flex-end;gap:3px;height:180px;border-bottom:1px solid var(--line);padding-top:10px}
+.trend .c{flex:1;display:flex;flex-direction:column-reverse;height:100%;position:relative}
+.trend .c i{display:block;border-radius:3px 3px 0 0}
+.tlab{display:flex;gap:3px;font-size:11px;color:var(--mute);margin-top:4px}.tlab span{flex:1;text-align:center;white-space:nowrap;overflow:hidden}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin:10px 0 28px}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+.bars{display:grid;gap:11px}
+.bar .h{display:flex;justify-content:space-between;gap:10px;font-size:15px}.bar .h span{color:var(--mute);white-space:nowrap}
+.bar .t{height:11px;border-radius:9px;background:var(--soft);margin-top:4px;overflow:hidden}.bar .t i{display:block;height:100%;background:var(--leaf);border-radius:9px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
+.cols h3{font-size:18px;margin-bottom:12px}
+@media(max-width:800px){.cols{grid-template-columns:1fr}}
+@media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" data-view="stats" hidden><div class="wrap">
+ <h2>統計</h2>
+ <div class="per">
+  <div class="chips" id="pSel"></div>
+  <div style="display:flex;gap:6px;align-items:center"><button id="pPrev" aria-label="上一期">‹</button><span class="lab" id="pLab"></span><button id="pNext" aria-label="下一期">›</button></div>
+ </div>
+ <div class="kpis">
+  <div><b id="kCups">0</b><span>杯</span><small id="dCups"></small></div>
+  <div><b id="kG">0 g</b><span>茶粉用量</span><small id="dG"></small></div>
+  <div><b id="kCost">NT$ 0</b><span>茶粉成本</span><small id="dCost"></small></div>
+  <div><b id="kAvg">—</b><span>平均每杯成本</span></div>
+  <div><b id="kRate">—</b><span>平均評分</span></div>
+  <div><b id="kDays">0</b><span>有刷茶的天數</span></div>
+ </div>
+ <h3 style="font-size:18px">用量趨勢（g）</h3>
+ <div class="trend" id="trend" role="img" aria-label="茶粉用量趨勢"></div><div class="tlab" id="tlab"></div>
+ <div class="legend" id="legend"></div>
+ <div class="cols">
+  <div><h3>茶款排行</h3><div class="bars" id="bTea"></div></div>
+  <div><h3>做法</h3><div class="bars" id="bKind"></div></div>
+  <div><h3>評分與風味</h3><div class="bars" id="bRate"></div><div class="chips" id="bTags" style="margin-top:14px"></div></div>
+ </div>
+</div></section>
+
+<style>
+.steps{list-style:none;margin:0;padding:0;max-width:860px}
+.steps li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:18px;padding:16px 0;border-top:1px solid var(--line)}
+.steps .t{font:900 28px/1 "Noto Serif TC",serif;color:var(--leaf);white-space:nowrap}
+.steps .t small{display:block;font:500 13px/1.4 "Noto Sans TC",sans-serif;color:var(--mute);margin-top:6px}
+.steps h3{font-size:18px;margin-bottom:4px}.steps p{margin:0;color:var(--mute)}
+.care{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px;margin-top:34px}
+.care h3{font-size:19px;margin-bottom:8px}.care ul{margin:0;padding-left:1.2em}.care li{margin-bottom:6px}
+.faq{margin-top:26px;max-width:860px}.faq details{border-top:1px solid var(--line);padding:14px 0}.faq summary{cursor:pointer;font-weight:700}.faq p{margin:8px 0 0;color:var(--mute)}
+footer{padding:24px max(5vw,16px);color:#c9d6b8;background:var(--deep);font-size:14px}
+</style>
+<section class="band" data-view="guide" hidden><div class="wrap">
+ <h2>抹茶怎麼泡：正統點法與日常做法</h2>
+ <p class="lead">以下整理自丸久小山園、一保堂、京都府茶業研究所的官方說明，以及咖啡館常用的拿鐵比例。日本老舖的份量本來就有些差異，下面列的是區間，從中間值開始調就好。</p>
+<style>
+.cmp{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 8px}.cmp th,.cmp td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.cmp th{font-size:13px;color:var(--mute);font-weight:500}.cmp td.n{white-space:nowrap}@media(max-width:600px){.cmp td.n{white-space:normal}}
+.tag2{display:inline-block;font-size:12px;border-radius:999px;padding:1px 9px;margin-right:6px;background:#e3f0cb;color:#2d4a14;white-space:nowrap}.tag2.pop{background:#fdf0c7;color:#6b4e00}
+.note2{background:var(--soft);border-radius:14px;padding:12px 14px;font-size:15px;margin:14px 0}
+.srcs{font-size:13px;color:var(--mute);margin-top:30px;max-width:860px}.srcs a{color:var(--leaf)}.srcs li{margin-bottom:4px}
+</style>
+ <div class="scroll"><table class="cmp stack"><thead><tr><th>喝法</th><th>抹茶</th><th>水／液體</th><th>水溫</th><th>出處</th></tr></thead><tbody>
+  <tr><td><span class="tag2">正統</span><b>薄茶</b></td><td class="n">茶杓 2 杓，約 1.5–2 g</td><td class="n">60–70 ml</td><td class="n">70–85°C</td><td>丸久小山園：1.5 g／70 ml，冬 75–85°C、夏 70–80°C；一保堂：2 g／60 ml／80°C；京都府茶業研究所：2 g／70 ml／70–80°C</td></tr>
+  <tr><td><span class="tag2">正統</span><b>濃茶</b></td><td class="n">約 3.5–4 g</td><td class="n">30–40 ml</td><td class="n">約 80°C</td><td>一保堂：4 g／30 ml／80°C，用「練」的、不刷泡</td></tr>
+  <tr><td><span class="tag2">正統</span><b>冷抹茶</b></td><td class="n">薄茶份量</td><td class="n">熱水點濃一點，再加冰</td><td class="n">同薄茶</td><td>丸久小山園</td></tr>
+  <tr><td><span class="tag2 pop">日常</span><b>抹茶拿鐵</b></td><td class="n">2–4 g</td><td class="n">先 30–50 ml 熱水調開，再加 100–200 ml 牛奶</td><td class="n">70–80°C，不要滾水</td><td>咖啡館與食譜常見做法</td></tr>
+  <tr><td><span class="tag2 pop">日常</span><b>搖搖杯原液</b></td><td class="n">2 g</td><td class="n">20 ml 常溫以下的水，搖 20 下</td><td class="n">不可用熱水</td><td>プレミアム抹茶セット外盒</td></tr>
+ </tbody></table></div>
+ <div class="note2"><b>茶道流派差異：</b>裏千家的薄茶會刷出豐厚泡沫；表千家、武者小路千家則不太刷泡。所以「泡多才正統」並不成立，兩種都對。丸久小山園也提到有不太起泡的點法。</div>
+
+ <h3 style="font-size:21px;margin:26px 0 4px">正統薄茶點法（丸久小山園／京都府茶業研究所）</h3>
+ <ol class="steps">
+  <li><div class="t">煮水<small>一定要先煮沸</small></div><div><h3>水先煮沸，再倒進另一個容器降溫</h3><p>丸久小山園說明不管用什麼水都要先煮沸過。滾水倒進湯冷（或另一個碗）一次約降到 75–85°C，倒兩次約 70–80°C；冬天倒一次、夏天倒兩次。</p></div></li>
+  <li><div class="t">溫碗<small>茶碗＋茶筅</small></div><div><h3>溫茶碗、泡茶筅</h3><p>熱水倒入茶碗，把茶筅穗尖浸進去軟化，再倒掉、擦乾。新茶筅第一次用要泡久一點開筅。</p></div></li>
+  <li><div class="t">篩粉<small>2 杓 ≈ 1.5–2 g</small></div><div><h3>抹茶先過篩，再放進茶碗</h3><p>茶杓兩杓，或茶匙輕輕一匙。用茶濾網篩過，沒有結塊，泡沫才會細。</p></div></li>
+  <li><div class="t">調開<small>少量熱水</small></div><div><h3>先倒一點熱水，把粉慢慢攪散</h3><p>京都府茶業研究所的做法是先倒少量熱水，用茶筅把粉溶開、不留顆粒，再倒入其餘的水（合計 60–70 ml）。</p></div></li>
+  <li><div class="t">刷泡<small>約 15 秒</small></div><div><h3>茶筅稍離碗底，手腕前後用力刷</h3><p>不要讓湯在碗裡旋轉，用手腕前後擺動（M／W 字）。手肘固定、只動手腕。</p></div></li>
+  <li><div class="t">整泡<small>表面</small></div><div><h3>茶筅提到泡沫表面，慢慢動讓泡變細</h3><p>大泡用茶筅尖戳破、把表面整平。泡越細，口感越滑順。</p></div></li>
+  <li><div class="t">收筅<small>中央</small></div><div><h3>讓泡沫在中央隆起，輕輕提起茶筅</h3><p>趁熱、趁泡沫還在時喝。</p></div></li>
+ </ol>
+
+ <h3 style="font-size:21px;margin:26px 0 4px">濃茶（一保堂）</h3>
+ <p style="max-width:70ch;margin:0">4 g 抹茶（茶杓滿 3 杓）過篩，加 30 ml 80°C 熱水。茶筅不刷泡，慢慢畫圈揉成濃稠、有光澤的茶湯。濃茶要用甜味足、澀味少的高等級抹茶，你手上適合的是<b>仙雲の昔</b>（濃薄兩用）。祥雲是薄茶用，不適合濃茶。</p>
+
+ <h3 style="font-size:21px;margin:26px 0 4px">一般大眾做法：拿鐵與冷飲</h3>
+ <ul style="max-width:70ch;padding-left:1.2em;margin:0">
+  <li><b>先調膏再加奶：</b>直接把粉倒進牛奶一定會結塊。先用 30–50 ml 熱水把抹茶刷開，再倒牛奶。</li>
+  <li><b>份量：</b>一般杯 2–3 g、大杯 4 g。用祥雲的話，3 g＋30 ml 熱水＋150 ml 牛奶是穩定的起點，想喝茶味重一點就加到 4 g。</li>
+  <li><b>水溫：</b>70–80°C，不要用滾水；苦的話先降水溫，再減一點粉。</li>
+  <li><b>冷的：</b>用約三分之一的水量把抹茶充分溶開，再加冰水或冰牛奶；搖搖杯則照外盒用常溫以下的水。</li>
+  <li><b>牛奶：</b>全脂牛奶最濃郁；植物奶裡燕麥奶最容易起泡。</li>
+ </ul>
+
+ <div class="care">
+  <div><h3>抹茶粉保存</h3><ul><li><b>未開封：</b>冷藏或冷凍。要開之前一定先放到回溫，冷的時候開封會結露、讓茶受潮。</li><li><b>開封後，有兩派說法：</b>伊藤久右衛門建議密封放陰涼處、不要放冰箱（容易吸濕、吸味）；也有茶舖主張一律冷藏、但拿出來要等回溫再開。你的包裝標示是「冷暗所」，放陰涼、不受陽光直射的櫃子就好。</li><li>京都府茶業研究所的試驗發現，茶葉劣化影響最大的是<b>水分</b>，所以密封最重要。</li><li>開封後大約夏天 2 週、冬天 1 個月內喝完；茶櫃會提醒開封超過 30 天的茶。</li></ul></div>
+  <div><h3>茶筅保養</h3><ul><li>使用前泡溫水 1 分鐘，穗尖較不易斷。</li><li>用完只用清水沖，不用洗碗精。</li><li>甩乾後插在茶筅立上陰乾，不要放回塑膠圓筒。</li><li>穗尖斷多了就該換。</li></ul></div>
+  <div><h3>搖搖杯（官方用法）</h3><img src="img/shaker-howto.jpg" alt="搖搖杯基本抹茶原液做法：20cc 常溫以下的水、2 g 抹茶、蓋緊搖 20 下" loading="lazy" style="width:100%;max-width:340px;border-radius:12px;background:#fff;margin:4px 0 10px"><ul><li>先倒 20 ml 常溫以下的水，再加抹茶，蓋緊搖約 20 下成「抹茶原液」，再加水或牛奶。外盒與說明卡都寫 2 g＋20 cc（常溫以下的水專用），店內海報寫 1.5 g，以 2 g 為準。</li><li>不可用熱水：熱水搖晃會讓杯內壓力升高。</li><li>用後馬上沖洗，避免染色。</li></ul></div>
+ </div>
+<style>
+.shop{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;margin-top:36px;align-items:start}
+.shop table{width:100%;border-collapse:collapse;font-size:15px}.shop th,.shop td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}.shop th{font-size:13px;color:var(--mute);font-weight:500}
+.shop td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.shop small.own{margin-left:6px;font-size:12px;background:#e3f0cb;color:#2d4a14;border-radius:999px;padding:1px 8px;white-space:nowrap}
+.wbtn{min-height:36px;font-size:13px;padding:0 10px;white-space:nowrap}
+.store{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}.store img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}.store div{padding:14px 16px;font-size:15px}.store p{margin:4px 0;color:var(--mute)}
+@media(max-width:800px){.shop{grid-template-columns:1fr}}
+</style>
+ <div class="shop">
+  <div><h3 style="font-size:19px;margin-bottom:4px">井ヶ田 抹茶一覽</h3><p class="meta" style="margin:0 0 8px">店內價目表（含稅）。店家說明：價格越高，香氣越高雅、口感越圓潤。</p>
+   <div class="scroll"><table class="stack"><thead><tr><th>茶款</th><th>用途</th><th>規格</th><th>價格</th><th></th></tr></thead><tbody><tr><td><b>松島</b></td><td>薄茶</td><td>30 g 袋</td><td class="n">¥1,080</td><td><button class="wbtn" data-wish="松島|薄茶|30 g 袋|1080">加入願望</button></td></tr><tr><td><b>祥雲</b><small class="own">已入手</small></td><td>薄茶</td><td>30 g 袋</td><td class="n">¥1,404</td><td></td></tr><tr><td><b>淡松</b></td><td>薄茶</td><td>30 g 袋</td><td class="n">¥1,728</td><td><button class="wbtn" data-wish="淡松|薄茶|30 g 袋|1728">加入願望</button></td></tr><tr><td><b>仙雲の昔</b><small class="own">已入手</small></td><td>濃薄兩用</td><td>30 g 袋</td><td class="n">¥2,052</td><td></td></tr><tr><td><b>蓬莱の鶴</b></td><td>濃茶</td><td>30 g 袋</td><td class="n">¥2,700</td><td><button class="wbtn" data-wish="蓬莱の鶴|濃茶|30 g 袋|2700">加入願望</button></td></tr><tr><td><b>翠芳の白</b></td><td>薄茶・鵬雲斎宗匠御好</td><td>20 g 罐</td><td class="n">¥2,160</td><td><button class="wbtn" data-wish="翠芳の白|薄茶・鵬雲斎宗匠御好|20 g 罐|2160">加入願望</button></td></tr><tr><td><b>瑞仙の昔</b></td><td>濃茶・鵬雲斎宗匠御好</td><td>20 g 罐</td><td class="n">¥3,996</td><td><button class="wbtn" data-wish="瑞仙の昔|濃茶・鵬雲斎宗匠御好|20 g 罐|3996">加入願望</button></td></tr></tbody></table></div></div>
+  <div class="store"><img src="img/igeta-store.jpg" alt="お茶の井ヶ田 仙台中央本店店面" loading="lazy"><div><b>お茶の井ヶ田 仙台中央本店</b><p>仙台市青葉区中央 2-5-9 庄文堂ビル 1F</p><p>TEL 022-261-1351</p><p>仙雲の昔、祥雲、プレミアム抹茶セット都在這裡買。</p></div></div>
+ </div>
+ <div class="faq">
+  <h3 style="font-size:19px;margin-bottom:6px">常見問題</h3>
+  <details><summary>喝起來很苦澀？</summary><p>多半是水太燙或粉太多。水溫降到 75°C、粉量回到 2 g，再確認粉是否新鮮。</p></details>
+  <details><summary>泡沫粗、很快消掉？</summary><p>改用手腕快速前後刷，不要畫圓；70 ml 左右的水量最好打。</p></details>
+  <details><summary>碗底有顆粒？</summary><p>沒篩粉或調膏不足。先用少量水把粉完全壓開，再補水刷泡。</p></details>
+ </div>
+ <div class="srcs"><b>資料來源</b><ul>
+  <li><a href="https://www.marukyu-koyamaen.co.jp/leaflet/enjoy_making_ja.pdf">丸久小山園「抹茶の点て方」</a></li>
+  <li><a href="https://www.pref.kyoto.jp/chaken/irekata_maccha.html">京都府茶業研究所「お茶のおいしい入れ方 抹茶」</a></li>
+  <li><a href="https://global.ippodo-tea.co.jp/blogs/tea-recipe/basic-usucha-matcha">一保堂 Basic Usucha</a>・<a href="https://ippodotea.com/blogs/recipes-to-brew-japanese-tea/koicha">一保堂 Koicha</a></li>
+  <li><a href="https://tokichi.jp/en/pages/how-to-store">伊藤久右衛門 保存方法</a>・<a href="https://www.pref.kyoto.jp/nosoken/monthlyreport/documents/040203.pdf">京都府農林水產技術中心 保存試驗</a></li>
+  <li><a href="https://japanesetea.sg/japanese-tea-pedia/behind-the-leaves/matcha-to-milk-ratio-guide-for-cafes/">Matcha to Milk Ratio Guide for Cafes</a>・<a href="https://www.thetakeout.com/1823423/how-many-grams-matcha-latte/">How Many Grams of Matcha per Latte</a></li>
+ </ul></div>
+</div></section>
+</main>
+<footer>我的抹茶道具帳・一碗一碗慢慢來</footer>
+<div class="toast" id="toast" hidden role="status"><span id="toastT"></span><button id="toastB" hidden>復原</button></div>
+
+<script>
+{
+const KEY='matcha-book-v3';
+const DEF_ITEMS=[
+ {id:1,name:'抹茶 仙雲の昔',jp:'30 g 鋁箔袋・石臼挽き・今日庵淡々斎宗匠御好',img:'img/senun-pack.jpg',cover:'img/senun-banner.jpg',imgSet:1,flavor:'圓潤的旨味，帶淡淡澀感（まろやかな旨みとほのかな渋み）',cat:'茶粉',st:'own',brand:'京都宇治・丸久小山園（本社工場：宇治市小倉町寺内 86）・販售 井ヶ田製茶',price:'426',grams:30,left:30,opened:'',buy:'2026-12-05・お茶の井ヶ田 仙台中央本店・¥2,052',exp:'2027-06-04',use:'宇治碾茶以石臼磨成細粉，官方標示濃茶・薄茶兩用。薄茶 2 g＋70 ml 75–80°C 單喝；濃茶 4 g＋30–40 ml 揉成鏡面茶醬。',tip:'等級最高，留給純水單喝和濃茶。包裝標示：使用前先過篩（ふるい），存放在陰涼處、避開濕氣與異味，開封後盡早喝完。開封後夾緊密封、放陰涼處，夏天約 2 週、冬天約 1 個月內喝完。'},
+ {id:2,name:'抹茶 祥雲',jp:'30 g 鋁箔袋・石臼挽き',img:'img/shoun-pack.jpg',cover:'img/shoun-banner.jpg',flavor:'日常好入口的薄茶，輕鬆享受抹茶（日常的にお使いいただける抹茶）',imgSet:1,cat:'茶粉',st:'own',brand:'京都宇治・丸久小山園（槇島工場：宇治市槇島町中川原 172-4）・販售 井ヶ田製茶',price:'291',grams:30,left:30,opened:'',buy:'2026-12-02・お茶の井ヶ田 仙台中央本店・¥1,404（PayPay）',exp:'2027-06-04',use:'宇治碾茶以石臼磨成細粉，官方標示適合薄茶。日常無糖鮮抹茶拿鐵：3 g 先加 30 ml 熱水刷成濃膏，再倒入 150 ml 牛奶。',tip:'每天喝的主力粉。包裝標示：使用前先過篩（ふるい），存放在陰涼處、避開濕氣與異味，開封後盡早喝完。'},
+ {id:3,name:'有機抹茶隨身條',jp:'8 包（每包 2 g）・有機抹茶スティック',pack:2,img:'img/sticks.jpg',imgSet:1,cat:'茶粉',st:'own',brand:'有機綠茶（國產）・有機 JAS（鹿兒島縣有機農業協會 加工 1101 號）・販售 株式会社吉村（東京）・加工 株式会社情報図書館（宮崎）',flavor:'官網：國產有機抹茶 100%，帶甜味',price:'',grams:16,left:16,opened:'',buy:'2026-12-02・プレミアム抹茶セット套組內附',exp:'2027-07-31',use:'一條 2 g＝一杯薄茶的量。搖搖杯：20 ml 常溫以下的水＋1 條，搖約 20 下成原液，再加水或牛奶。官網推薦「抹茶水」：濾網隨行瓶裝 400 ml 水，加 1～2 條搖勻。',tip:'外盒標示：賞味期限 2027 年 07 月，避開陽光直射與高溫潮濕。農藥不使用、化學肥料不使用的有機栽培；一次用完的獨立包裝，適合放包包或辦公室。'},
+ {id:4,name:'迷你搖搖杯（MATCHA MINI-SHAKER）',jp:'ミニシェイカー・プレミアム抹茶セット附',img:'img/mini-shaker.jpg',imgSet:1,cat:'調飲',st:'own',brand:'株式会社吉村・プレミアム抹茶セット（お茶の井ヶ田購入）',price:'291',buy:'2026-12-02・プレミアム抹茶セット ¥1,404（套組總價，含隨身條；收據列為「その他菓子・食品」，PayPay）',exp:'',use:'說明卡「きほんの抹茶（抹茶原液）」：① 倒入 20 cc 常溫以下的水 ② 加入 2 g 抹茶（剛好一條隨身條）③ 確認蓋子確實鎖緊，搖約 20 下。原液再加水或牛奶就是一杯。',tip:'外盒標示：常溫以下的水專用，請勿使用熱水（熱湯），熱水搖晃會讓杯內壓力升高，蓋子沒鎖緊也會漏。店內海報寫 1.5 g，外盒與說明卡都寫 2 g＋20 cc，以 2 g 為準。海報建議的變化：薄茶、抹茶拿鐵、淋在香草冰淇淋上。用後馬上沖洗，避免染色。'},
+ {id:5,name:'不鏽鋼茶濾網',jp:'0705 茶こし・槌目手柄・極細網',img:'img/strainer.jpg',imgSet:1,cat:'點茶',st:'own',brand:'3COINS+plus・CURRENT 系列',price:'68',buy:'2026-12-02・仙台 3COINS+plus・¥330',exp:'',use:'架在茶碗上，用茶杓輕壓抹茶粉過篩。',tip:'每次點茶都篩，泡沫會細很多。用後清水沖淨並晾乾。'},
+ {id:6,name:'鷹嘴抹茶碗',jp:'淺綠陶瓷・附倒流導口',cat:'器皿',st:'ship',img:'img/set-bowl.jpg',cover:'img/set-cover.jpg',imgSet:1,brand:'蝦皮優選 UM有米優選・淺綠色抹茶禮盒四件組',price:'428',buy:'2026-12-04 23:57 蝦皮下單（蝦皮優選・UM有米優選），原價 $966 特價 $368＋運費 $60＝NT$ 428，信用卡付款；訂單 2612042RW8F6Q4；12-06 00:44 已出貨；全家寄件編號 16356587786，12-06 16:36 物流中心理貨中，預計 12-07～12-10 送達全家深坑紅葉店（02-2664-3929）',exp:'',use:'點茶前先倒熱水溫碗、擦乾。賣場說明：寬口方便攪拌，弧形倒口倒出不外濺，可直接倒進拿鐵杯；陶瓷材質、細膩釉面。',tip:'賣家建議順序：取粉 → 攪拌 → 打發 → 倒出享用。你買的是「四件套」（茶碗・茶筅・茶筅立・茶撥），不含賣場圖裡的茶篩和茶勺，過篩請用 3COINS 茶濾網。四件組總價記在這一件。'},
+ {id:7,name:'百本立竹茶筅',jp:'茶筅 100 本立',img:'img/set-whisk.jpg',imgSet:1,cat:'點茶',st:'ship',brand:'四件組內含',price:'',buy:'同四件組',exp:'',use:'使用前泡溫水軟化穗尖，手腕前後 M／W 字刷 15–20 秒。賣場說明：純手作 100 本立，竹穗纖細柔韌，容易打出綿密泡沫。',tip:'第一次用先溫水浸泡開筅。賣家說明：用後清水沖洗，插在茶筅立上陰乾；不要放回透明塑膠筒，避免受潮變形、發霉。'},
+ {id:8,name:'淺綠陶瓷茶筅立',jp:'くせ直し',img:'img/set-stand.jpg',imgSet:1,cat:'保養',st:'ship',brand:'四件組內含',price:'',buy:'同四件組',exp:'',use:'用後把茶筅倒插上去陰乾。賣場說明：立放定型，茶穗不萎縮、保持彈性。',tip:'維持穗形、防止發霉，延長茶筅壽命；陶瓷材質，偶爾清洗晾乾即可。'},
+ {id:9,name:'竹茶杓',jp:'茶杓・茶撥',img:'img/set-scoop.jpg',imgSet:1,cat:'點茶',st:'ship',brand:'四件組內含',price:'',buy:'同四件組',exp:'',use:'舀粉用，一匙約 1 g；薄茶 2 匙、濃茶 4 匙。賣場說明：竹製弧形，取茶、分茶精準不浪費。',tip:'用乾布擦拭，不要泡水。'}
+];
+const ST={own:'已入手',ship:'運送中',want:'想入手'},CYC={own:'ship',ship:'want',want:'own'};
+const KINDS={latte:['拿鐵',{g:3,ml:150,liq:'鮮奶',wt:80,temp:'ice'}],usu:['薄茶',{g:2,ml:70,liq:'純水',wt:80,temp:'hot'}],koi:['濃茶',{g:4,ml:35,liq:'純水',wt:80,temp:'hot'}],shake:['搖搖抹茶',{g:2,ml:200,liq:'純水',wt:0,temp:'ice'}],mix:['特調',{g:2,ml:200,liq:'氣泡水',wt:80,temp:'ice'}],other:['甜點／其他',{g:3,ml:0,liq:'無',wt:0,temp:'hot'}]};
+const TEMPS={ice:'冰',hot:'熱',warm:'溫'};
+const OPT={g:[1.5,2,2.5,3,3.5,4,5,6],liq:['鮮奶','燕麥奶','純水','豆奶','氣泡水','無'],ml:[35,70,100,150,180,200,250],wt:[0,70,75,78,80,85,90],sugar:['無糖','蔗糖','赤藻糖醇','蜂蜜','楓糖','黑糖'],sg:[3,5,8,10],tags:['回甘','順口','鮮甜','奶香濃郁','海苔香','堅果香','刷泡綿密','微苦澀','茶感重','偏淡','有結塊']};
+const RATIOS=[['抹茶水（官網推薦）','隨身條 1～2 條＋水 400 ml，用濾網隨行瓶搖勻',{kind:'shake',g:2,ml:400,liq:'純水',wt:0,temp:'ice'}],['經典抹茶拿鐵','3 g＋30 ml 80°C 熱水刷開＋鮮奶 150 ml',{kind:'latte',g:3,ml:150,liq:'鮮奶',wt:80,temp:'ice'}],['日式標準薄茶','2 g＋75–80°C 純水 70 ml',{kind:'usu',g:2,ml:70,liq:'純水',wt:78,temp:'hot'}],['鏡面濃茶','4 g＋80°C 純水 30–40 ml，慢慢揉',{kind:'koi',g:4,ml:35,liq:'純水',wt:80,temp:'hot'}],['搖搖抹茶原液','2 g（一條隨身條）＋常溫以下的水 20 ml，搖 20 下，再加水或牛奶；不可用熱水',{kind:'shake',g:2,ml:200,liq:'純水',wt:0,temp:'ice'}]];
+const PAL=['#3f6d1c','#9cc94a','#c9a227','#c8442f','#6b8f71','#8a6d3b'];
+let items=[],logs={},presets=[],cabF='all',editing=null,mode='edit',f=null,col=null,seeded=false,per='month',off=0,hShow=20;
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const pd=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d||1)};
+const today=()=>ymd(new Date());
+const daysTo=s=>{if(!s)return null;const t=new Date();t.setHours(0,0,0,0);return Math.round((pd(s)-t)/864e5)};
+const num=v=>{const n=parseFloat(String(v??'').replace(/,/g,''));return isFinite(n)?n:0};
+const r1=n=>Math.round(n*10)/10;
+const money=n=>'NT$ '+Math.round(n).toLocaleString();
+const perG=t=>t&&num(t.price)&&num(t.grams)?num(t.price)/num(t.grams):0;
+const powders=()=>items.filter(i=>i.cat==='茶粉');
+const allLogs=()=>Object.values(logs).flat().sort((a,b)=>(b.date+b.id).localeCompare(a.date+a.id));
+const PK=i=>i&&num(i.pack)>0?num(i.pack):0;const amt=(i,g)=>PK(i)?`${r1(num(g)/PK(i))} 包`:`${r1(num(g))} g`;
+const imgOk=u=>typeof u==='string'&&(/^img\/[\w.-]+$/.test(u)||u.startsWith('/_blob/')||/^data:image\/(jpeg|png|webp);base64,/.test(u));
+const stars=n=>n?'★'.repeat(n)+'☆'.repeat(5-n):'';
+let tt;function toast(t,undo){$('#toastT').textContent=t;const b=$('#toastB');b.hidden=!undo;b.onclick=()=>{undo&&undo();$('#toast').hidden=true};$('#toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>{$('#toast').hidden=true},undo?6000:2500)}
+
+/* 程式繪製的道具插畫 */
+const VT=(x,top,h,str,max,attr)=>{const c=[...String(str)];const fs=Math.min(max,h/Math.max(1,c.length));const y0=top+(h-fs*c.length)/2+fs*.86;return c.map((ch,k)=>`<text x="${x}" y="${(y0+k*fs).toFixed(2)}" font-size="${fs.toFixed(2)}" text-anchor="middle" ${attr}>${esc(ch)}</text>`).join('')};
+const SV=(vb,body,cls,label,par)=>`<svg class="${cls}" viewBox="${vb}"${par?` preserveAspectRatio="${par}"`:''} role="img" aria-label="${esc(label||'')}" xmlns="http://www.w3.org/2000/svg">${body}</svg>`;
+const DRAW={
+ bag:(n,ty)=>`<rect x="9" y="4" width="42" height="76" rx="4" fill="url(#gFoil)"/><path d="M9 10h42M9 13h42M9 74h42M9 71h42" stroke="#fff" stroke-opacity=".7" stroke-width="1"/><path d="M14 18 Q22 40 16 64" stroke="#fff" stroke-opacity=".55" stroke-width="3" fill="none"/><rect x="20" y="22" width="20" height="40" fill="#f6f5ef" stroke="#3a3a36" stroke-width=".8"/><rect x="22" y="24" width="16" height="36" fill="none" stroke="#3a3a36" stroke-width=".4"/>${VT(30,25,34,n,9,'font-family="Noto Serif TC,serif" font-weight="700" fill="#1d1d1b"')}${ty&&TT[ty]?`<rect x="20" y="64" width="20" height="7" rx="1" fill="${TT[ty].c}"/><text x="30" y="69.6" font-size="5" text-anchor="middle" fill="${TT[ty].t}" font-family="Noto Sans TC,sans-serif">${TT[ty].lab}</text>`:''}`,
+ stick:()=>`<rect x="20" y="3" width="20" height="78" rx="2" fill="#4c7a2b"/><rect x="20" y="3" width="20" height="5" fill="#3d6623"/><rect x="20" y="76" width="20" height="5" fill="#3d6623"/><circle cx="30" cy="17" r="5" fill="none" stroke="#fff" stroke-width="1.2"/><text x="30" y="19" font-size="3.6" text-anchor="middle" fill="#fff" font-family="sans-serif">JAS</text>${VT(30,25,22,'有機抹茶',5.2,'fill="#e6cf8a" font-family="Noto Serif TC,serif"')}<path d="M24 52 q6-6 12 0 v6 h-12z" fill="#fff" opacity=".9"/><path d="M26 66 l4 8 l4-8" stroke="#fff" stroke-width="1.4" fill="none"/>`,
+ bowl:()=>`<ellipse cx="30" cy="70" rx="20" ry="3" fill="#000" opacity=".12"/><path d="M8 38 Q10 66 30 68 Q50 66 52 38 Z" fill="#b9dcb0"/><path d="M8 38 Q10 66 30 68 Q34 67.6 37 66.5 Q20 62 14 40Z" fill="#fff" opacity=".35"/><path d="M50 38 l7 -3 l-3 6z" fill="#b9dcb0"/><ellipse cx="30" cy="38" rx="22" ry="5" fill="#cfe9c6"/><ellipse cx="30" cy="38.6" rx="18.5" ry="3.6" fill="#7fae3e"/><ellipse cx="30" cy="38.2" rx="14" ry="2.4" fill="#a9cf62"/><path d="M24 66h12l-1 3h-10z" fill="#9cc791"/>`,
+ whisk:()=>`<rect x="25" y="4" width="10" height="32" rx="3" fill="#d9bf86"/><rect x="25" y="14" width="10" height="2" fill="#a8884d"/><path d="M25 36 q-14 14 -12 38 M27 36 q-8 16 -6 40 M30 36 v41 M33 36 q8 16 6 40 M35 36 q14 14 12 38" stroke="#c8ad6e" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M13 74 q17 8 34 0" stroke="#b0954f" stroke-width="1.4" fill="none"/><path d="M24 36h12" stroke="#2c2c2c" stroke-width="1.6"/>`,
+ stand:()=>`<ellipse cx="30" cy="76" rx="15" ry="3" fill="#000" opacity=".12"/><path d="M22 14 h16 q2 10 6 22 q6 18 4 30 q-1 6 -4 8 h-24 q-3-2 -4-8 q-2-12 4-30 q4-12 6-22z" fill="#b9dcb0"/><path d="M22 14 h4 q-2 12 -6 24 q-5 16 -2 34 h-2 q-3-2 -4-8 q-2-12 4-30 q4-12 6-20z" fill="#fff" opacity=".35"/><ellipse cx="30" cy="14" rx="8" ry="2.5" fill="#8fbf84"/><path d="M18 72 h24 v4 h-24z" fill="#9cc791"/>`,
+ scoop:()=>`<path d="M44 6 L19 74" stroke="#d6bb7e" stroke-width="5" stroke-linecap="round"/><path d="M44 6 q8 -2 8 6 q-2 4 -8 0z" fill="#d6bb7e"/><path d="M33 36 l4 2" stroke="#a8884d" stroke-width="2"/><path d="M41 12 L18 74" stroke="#fff" stroke-opacity=".4" stroke-width="1"/>`,
+ strainer:()=>`<rect x="26" y="4" width="8" height="34" rx="3" fill="url(#gSteel)"/><circle cx="29" cy="12" r="1.6" fill="#fff" opacity=".6"/><circle cx="31" cy="20" r="1.6" fill="#fff" opacity=".6"/><circle cx="29" cy="28" r="1.6" fill="#fff" opacity=".6"/><circle cx="30" cy="54" r="17" fill="url(#gMesh)" stroke="#9aa2a8" stroke-width="3"/><circle cx="30" cy="54" r="17" fill="none" stroke="#d9dde0" stroke-width="1"/><path d="M27 71 h6 v6 a3 3 0 0 1 -6 0z" fill="#b8bec3"/><circle cx="30" cy="76" r="1.4" fill="#f2f3ef"/>`,
+ shaker:()=>`<path d="M16 28 h28 l-3 46 q-1 4 -5 4 h-12 q-4 0 -5 -4z" fill="#eef3f5" stroke="#5b6266" stroke-width="1.2"/><path d="M17.6 50 q12 -4 25 0 l-1.6 24 q-1 4 -5 4 h-12 q-4 0 -5 -4z" fill="#a9cf62"/><rect x="13" y="16" width="34" height="12" rx="2" fill="#fff" stroke="#5b6266" stroke-width="1.2"/><path d="M17 16v12M21 16v12M25 16v12M29 16v12M33 16v12M37 16v12M41 16v12" stroke="#5b6266" stroke-width=".8"/><path d="M15 16 q15 -14 30 0z" fill="#fff" stroke="#5b6266" stroke-width="1.2"/>`
+};
+const ICONMAP={'img/senun-pack.jpg':['bag','仙雲の昔'],'img/shoun-pack.jpg':['bag','祥雲'],'img/sticks.jpg':['stick'],'img/set-bowl.jpg':['bowl'],'img/set-whisk.jpg':['whisk'],'img/set-stand.jpg':['stand'],'img/set-scoop.jpg':['scoop'],'img/strainer.jpg':['strainer'],'img/mini-shaker.jpg':['shaker'],'img/premium-set.jpg':['shaker']};
+const COVERMAP={'img/senun-banner.jpg':['tea','仙雲の昔','','both'],'img/shoun-banner.jpg':['tea','祥雲','','usu'],'img/set-cover.jpg':['set']};
+const userPhoto=u=>typeof u==='string'&&(u.startsWith('/_blob/')||/^data:image\/(jpeg|png|webp);base64,/.test(u));
+function iconFor(i){if(!i)return null;if(ICONMAP[i.img]){const m=ICONMAP[i.img];return m[0]==='bag'?[m[0],m[1],teaType(i)]:m}
+ if(i.cat==='茶粉')return PK(i)?['stick']:['bag',String(i.name||'').replace(/^抹茶\s*/,'').slice(0,5),teaType(i)];
+ const n=i.name||'';return /茶碗/.test(n)?['bowl']:/茶筅立|くせ直し/.test(n)?['stand']:/茶筅/.test(n)?['whisk']:/茶杓|茶撥/.test(n)?['scoop']:/濾網|茶こし|篩/.test(n)?['strainer']:/搖搖|シェイカー|SHAKER/i.test(n)?['shaker']:null}
+const PHOTO_OK=new Set(),PHOTO_BAD=new Set(),PHOTOS=new Set(['img/senun-pack.jpg','img/shoun-pack.jpg','img/sticks.jpg','img/set-bowl.jpg','img/set-whisk.jpg','img/set-stand.jpg','img/set-scoop.jpg','img/strainer.jpg','img/mini-shaker.jpg','img/senun-banner.jpg','img/shoun-banner.jpg','img/set-cover.jpg']);
+const goodNet=()=>{if(navigator.onLine===false)return false;const c=navigator.connection;return !(c&&(c.saveData||/(^|-)2g$/.test(c.effectiveType||'')))};
+function pic(i,cls){if(userPhoto(i.img))return`<img class="${cls}" src="${esc(i.img)}" alt="" loading="lazy">`;const ph=PHOTOS.has(i.img)?i.img:'';if(ph&&PHOTO_OK.has(ph))return`<img class="${cls}" src="${ph}" alt="">`;const k=iconFor(i);if(!k)return'';const svg=SV('0 0 60 84',DRAW[k[0]](k[1]||'',k[2]),cls,i.name);return ph?svg.replace('<svg ',`<svg data-photo="${ph}" `):svg}
+
+const TT={koi:{lab:'濃茶',c:'#2f5a24',t:'#fff'},usu:{lab:'薄茶',c:'#8fbf3f',t:'#1d2618'},both:{lab:'両様',c:'#c0392b',t:'#fff'}};
+function teaType(i){const t=[i.jp,i.use,i.reason,i.flavor,i.name].join(' ');if(/兩用|両様|濃薄|濃茶.{0,3}薄茶/.test(t))return'both';if(/濃茶/.test(t)&&!/薄茶/.test(t))return'koi';return'usu'}
+const BOWL={
+ usu:(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="96" rx="104" ry="11" fill="#000" opacity=".1"/><path d="M-96 0 Q-90 92 0 98 Q90 92 96 0Z" fill="#7b5a43"/><path d="M-96 0 Q-90 92 0 98 Q-60 86 -76 6Z" fill="#fff" opacity=".14"/><ellipse cx="0" cy="0" rx="96" ry="21" fill="#5e4332"/><ellipse cx="0" cy="2" rx="83" ry="16" fill="#9fcb52"/><ellipse cx="0" cy="1" rx="66" ry="11" fill="#c8e690"/><ellipse cx="0" cy="1" rx="66" ry="11" fill="url(#gFroth)"/><path d="M-30 0 q12-7 24 0 t24 0" stroke="#f2fadc" stroke-width="3" fill="none" stroke-linecap="round"/></g>`,
+ koi:(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="96" rx="104" ry="11" fill="#000" opacity=".25"/><path d="M-96 0 Q-92 92 0 98 Q92 92 96 0Z" fill="#1c1b19"/><path d="M-96 0 Q-92 92 0 98 Q-62 86 -78 6Z" fill="#fff" opacity=".08"/><ellipse cx="0" cy="0" rx="96" ry="21" fill="#121110"/><ellipse cx="0" cy="3" rx="83" ry="15" fill="#2c5419"/><path d="M-50 2 q30-9 70-4" stroke="#7fae4a" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"/><path d="M-20 8 q25-4 50 0" stroke="#4d7f2a" stroke-width="3" fill="none" stroke-linecap="round"/></g>`
+};
+function teaCover(name,type,label){
+ const T=TT[type],dark=type==='koi';
+ const bg=type==='usu'?'<rect width="640" height="271" fill="url(#gUsu)"/><circle cx="560" cy="40" r="90" fill="#dcebbd" opacity=".55"/>':type==='koi'?'<rect width="640" height="271" fill="url(#gKoi)"/>':'<rect width="640" height="271" fill="url(#gUsu)"/><path d="M0 0H300L210 271H0Z" fill="url(#gKoi)"/>';
+ const bowls=type==='both'?BOWL.koi(118,150,.82)+BOWL.usu(330,160,.72):BOWL[type](190,124,1.15);
+ const bagX=type==='both'?452:400;
+ const sub=type==='both'?'濃茶・薄茶 両用':type==='koi'?'濃茶用・不刷泡、慢慢揉':'薄茶用・刷出綿密泡沫';
+ const tc=type==='both'?'#f4f1e6':dark?'#f4f1e6':'#2f5a24',sc=type==='both'?'#d9e4c8':dark?'#cfdcbf':'#5d6b55';
+ return SV('0 0 640 271',`${bg}${bowls}<g transform="translate(${bagX} 34) scale(2.3)">${DRAW.bag(name,type)}</g>${type!=='both'?`<circle cx="572" cy="200" r="40" fill="${dark?'#2f5a1e':'#a9d055'}"/><circle cx="572" cy="200" r="40" fill="url(#gPowder)" opacity="${dark?.35:1}"/>`:''}<rect x="24" y="22" width="60" height="28" rx="5" fill="${T.c}" stroke="${dark||type==='both'?'#fff':'none'}" stroke-opacity=".6"/><text x="54" y="41" font-size="15" text-anchor="middle" fill="${T.t}" font-family="Noto Serif TC,serif" letter-spacing="3">${T.lab}</text><text x="98" y="46" font-size="30" font-weight="900" fill="${tc}" font-family="Noto Serif TC,serif">${esc(name)}</text><text x="100" y="72" font-size="14" fill="${sc}" font-family="Noto Sans TC,sans-serif">${sub}</text>`,'',label,'xMidYMid slice');
+}
+function coverSvg(k,label){
+ if(k[0]==='tea')return teaCover(k[1],k[3]||'usu',label);
+ return SV('0 0 640 271',`<rect width="640" height="271" fill="url(#gWashi)"/><rect x="0" y="200" width="640" height="71" fill="#e4d3b3"/><rect x="250" y="40" width="300" height="170" fill="#c9a77a"/><rect x="250" y="40" width="300" height="20" fill="#b8956a"/><rect x="380" y="70" width="26" height="110" fill="#f6f2ea"/>${VT(393,76,98,'抹茶の贈り物',14,'fill="#5a4b3a" font-family="Noto Serif TC,serif"')}<g transform="translate(40 92) scale(2.3)">${DRAW.bowl()}</g><g transform="translate(205 120) scale(1.4)">${DRAW.stand()}</g><g transform="translate(420 82) scale(1.75)">${DRAW.whisk()}</g><g transform="translate(520 70) scale(1.9)">${DRAW.scoop()}</g>`,'',label,'xMidYMid slice');
+}
+function cover(i){const k=COVERMAP[i.cover];if(k){const ph=PHOTOS.has(i.cover)?i.cover:'';if(ph&&PHOTO_OK.has(ph))return`<div class="cover"><img src="${ph}" alt="${esc(i.name)}"></div>`;const sv=coverSvg(k,i.name);return`<div class="cover">${ph?sv.replace('<svg ',`<svg data-photo="${ph}" `):sv}</div>`}if(userPhoto(i.cover))return`<div class="cover"><img src="${esc(i.cover)}" alt="${esc(i.name)}" loading="lazy"></div>`;return''}
+
+/* 茶粉狀態：低庫存、到期、開封天數、預估喝完 */
+function info(i){
+ const g=num(i.grams),lf=num(i.left),d=daysTo(i.exp),o=i.opened?-daysTo(i.opened):null;
+ const empty=g>0&&lf<=0,low=g>0&&lf>0&&(lf<=g*.25||(!PK(i)&&lf<=10));
+ const since=new Date();since.setDate(since.getDate()-21);const s=ymd(since);
+ const used=allLogs().filter(l=>l.tea===i.id&&l.date>=s).reduce((t,l)=>t+num(l.g),0);
+ const rate=used/21,finish=rate>0?Math.ceil(lf/rate):null;
+ const waste=finish!==null&&d!==null&&finish>d?r1(lf-rate*Math.max(0,d)):0;
+ return{g,lf,d,o,empty,low,finish,waste,opened:!!i.opened};
+}
+
+const PATCH={1:/仙雲/,2:/祥雲/};
+function migrate15(){const it=items.find(i=>i.id===6&&/茶碗/.test(i.name||''));if(!it||(it._rev||0)>=15)return false;
+ if(!/16356587786/.test(it.buy||''))it.buy=DEF_ITEMS.find(x=>x.id===6).buy;it._rev=15;return true}
+function migrate14(){const it=items.find(i=>i.id===1&&/仙雲/.test(i.name||''));if(!it||(it._rev||0)>=14)return false;
+ it.tip=(it.tip||'').replace('建議夾緊密封冷藏，回溫再開。','開封後夾緊密封、放陰涼處，夏天約 2 週、冬天約 1 個月內喝完。');it._rev=14;return true}
+function migrate13(){let ch=false;for(const it of items){if((it._rev||0)>=13||![3,4].includes(it.id)||!/隨身條|搖搖杯/.test(it.name||''))continue;const d=DEF_ITEMS.find(x=>x.id===it.id);
+ it.brand=d.brand;it.tip=d.tip;if(it.id===3&&!it.exp)it.exp=d.exp;it._rev=13;ch=true}return ch}
+function migrate12(){const it=items.find(i=>i.id===3&&/隨身條/.test(i.name||''));if(!it||(it._rev||0)>=12)return false;
+ it.pack=2;if(/2 g × 8 條/.test(it.jp||''))it.jp=DEF_ITEMS.find(x=>x.id===3).jp;it._rev=12;return true}
+function migrate11(){let ch=false;for(const it of items){if((it._rev||0)>=11)continue;
+ if(it.id===3&&/隨身條/.test(it.name||'')){it.buy=(it.buy||'').replace(/（官網另售[^）]*）/,'')}
+ else if(it.id===4&&/搖搖杯/.test(it.name||'')){if(!it.img||it.img==='img/premium-set.jpg')it.img='img/mini-shaker.jpg'}
+ else continue;it._rev=11;ch=true}return ch}
+function migrate10(){const it=items.find(i=>i.id===3&&/隨身條/.test(i.name||''));if(!it||(it._rev||0)>=10)return false;const d=DEF_ITEMS.find(x=>x.id===3);
+ for(const k of['jp','brand','flavor','use','tip'])it[k]=d[k];if(!it.img&&!it.imgSet)it.img=d.img;it.imgSet=1;it._rev=10;return true}
+function migrate9(){const i10=items.findIndex(i=>i.id===10&&/MINI-SHAKER/.test(i.name||''));const it4=items.find(i=>i.id===4&&/搖搖杯/.test(i.name||''));
+ if(i10<0||!it4||(it4._rev||0)>=9)return false;const d=DEF_ITEMS.find(x=>x.id===4);
+ items.splice(i10,1);it4.name=d.name;it4.jp=d.jp;it4.use=d.use;it4.tip=d.tip;if(!it4.img&&!it4.imgSet)it4.img=d.img;it4.imgSet=1;it4._rev=9;return true}
+function migrate8(){let ch=false;for(const it of items){if((it._rev||0)>=8||![3,4].includes(it.id)||!/隨身條|搖搖杯/.test(it.name||''))continue;const d=DEF_ITEMS.find(x=>x.id===it.id);
+ if(!it.img&&!it.imgSet)it.img=d.img;it.imgSet=1;if(it.id===4&&!/冰淇淋/.test(it.tip||''))it.tip=d.tip;it._rev=8;ch=true}return ch}
+function migrate7(){let ch=false;const D=id=>DEF_ITEMS.find(x=>x.id===id);for(const it of items){if((it._rev||0)>=7)continue;
+ if(it.id===10&&/MINI-SHAKER/.test(it.name||'')){const d=D(10);if(!it.img&&!it.imgSet)it.img=d.img;it.imgSet=1;if(!/20 cc/.test(it.use||''))it.use=d.use;if(!/熱水/.test(it.tip||''))it.tip=d.tip}
+ else if(it.id===3&&/隨身條/.test(it.name||'')){if(/25 ml/.test(it.use||'')||!/20 ml/.test(it.use||''))it.use=D(3).use}
+ else if(it.id===4&&/搖搖杯/.test(it.name||'')){if(/25 ml/.test(it.tip||''))it.tip=D(4).tip}
+ else continue;it._rev=7;ch=true}return ch}
+function migrate6(){let ch=false;for(const it of items){if((it._rev||0)>=6||it.id!==5||!/濾網/.test(it.name||''))continue;const d=DEF_ITEMS.find(x=>x.id===5);
+ if(!it.img&&!it.imgSet)it.img=d.img;it.imgSet=1;if(!/槌目/.test(it.jp||''))it.jp=d.jp;if(!/CURRENT/.test(it.brand||''))it.brand=d.brand;it._rev=6;ch=true}return ch}
+function migrate5(){let ch=false;const IM={6:/茶碗/,7:/茶筅$/,8:/茶筅立/,9:/茶杓/};
+ for(const it of items){if((it._rev||0)>=5||!IM[it.id]||!IM[it.id].test(it.name||''))continue;const d=DEF_ITEMS.find(x=>x.id===it.id);
+  if(!/賣場說明/.test(it.use||''))it.use=d.use;if(!/賣家/.test(it.tip||''))it.tip=d.tip;it._rev=5;ch=true}return ch}
+function migrate4(){let ch=false;const IM={6:/茶碗/,7:/茶筅$/,8:/茶筅立/,9:/茶杓/};
+ for(const it of items){if((it._rev||0)>=4||!IM[it.id]||!IM[it.id].test(it.name||''))continue;const d=DEF_ITEMS.find(x=>x.id===it.id);
+  if(!it.img&&!it.imgSet){it.img=d.img;if(d.cover)it.cover=d.cover}
+  if(it.id===6){if(!/2612042RW8F6Q4/.test(it.buy||''))it.buy=d.buy;if(!/UM有米/.test(it.brand||''))it.brand=d.brand}
+  it.imgSet=1;it._rev=4;ch=true}return ch}
+function migrate3(){let ch=false;for(const it of items){if((it._rev||0)>=3)continue;const d=DEF_ITEMS.find(x=>x.id===it.id);
+ if(it.id===1&&/仙雲/.test(it.name||'')){if(!/小倉町/.test(it.brand||''))it.brand=d.brand;if(!/ふるい/.test(it.tip||''))it.tip=d.tip}
+ else if(it.id===2&&/祥雲/.test(it.name||'')){if(!/槇島町/.test(it.brand||''))it.brand=d.brand}
+ else continue;it._rev=3;ch=true}return ch}
+function migrate2(){let ch=false;const D=id=>DEF_ITEMS.find(x=>x.id===id);
+ for(const it of items){if((it._rev||0)>=2)continue;
+  if(it.id===2&&/祥雲/.test(it.name||'')){if(!it.exp)it.exp=D(2).exp;if(/記得補上/.test(it.tip||''))it.tip=D(2).tip;if(!/PayPay/.test(it.buy||'')&&/1,404/.test(it.buy||''))it.buy=D(2).buy}
+  else if(it.id===4&&/搖搖杯/.test(it.name||'')){it.use=D(4).use;it.tip=D(4).tip;if(!/PayPay/.test(it.buy||''))it.buy=D(4).buy}
+  else if(it.id===3&&/隨身條/.test(it.name||'')){if(!/25 ml/.test(it.use||''))it.use=D(3).use}
+  else if(it.id===1&&/仙雲/.test(it.name||'')){if(!/宗匠/.test(it.jp||''))it.jp=D(1).jp}
+  else continue;
+  it._rev=2;ch=true}
+ return ch}
+function migrate(){let ch=false;for(const id in PATCH){const s=items.find(i=>i.id===+id&&PATCH[id].test(i.name||'')),d=DEF_ITEMS.find(x=>x.id===+id);if(!s||s.img||s.imgSet)continue;s.img=d.img;s.cover=d.cover;s.imgSet=1;if(!s.flavor)s.flavor=d.flavor;if(!/石臼/.test(s.use||''))s.use=d.use;if(!/石臼/.test(s.jp||''))s.jp=d.jp;ch=true}return ch}
+/* 儲存：本機快取＋雲端（每位使用者私人資料） */
+function cache(){try{localStorage.setItem(KEY,JSON.stringify({items,logs,presets}))}catch(e){}}
+function loadLocal(){
+ try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.isArray(d.items)){items=d.items;logs=d.logs||{};presets=d.presets||[];return}}catch(e){}
+ items=JSON.parse(JSON.stringify(DEF_ITEMS));logs={};presets=[];
+}
+const queue={};
+function put(k,body){if(!col)return;queue[k]=(queue[k]||Promise.resolve()).then(()=>col.doc(k).set(body)).catch(e=>{if(e&&e.code==='quota_exceeded')toast('雲端空間已滿，請刪除部分舊紀錄');else setSync('local','雲端暫時無法寫入，已存在本機')})}
+function saveItems(){cache();put('gear',{items,presets})}
+function saveMonth(m){cache();put('log-'+m,{logs:logs[m]||[]})}
+function setSync(s,t){const el=$('#sync');el.className='pill '+s;el.lastElementChild.textContent=t||{cloud:'雲端同步・Google 帳號',local:'只存在這台裝置',slow:'雲端較慢，先顯示本機資料'}[s]}
+const MIG=()=>migrate()|migrate2()|migrate3()|migrate4()|migrate5()|migrate6()|migrate7()|migrate8()|migrate9()|migrate10()|migrate11()|migrate12()|migrate13()|migrate14()|migrate15();
+function initDb(){
+ const go=()=>{const C=window.MB_CLOUD;if(!C){setSync('local','只存在這台裝置（尚未設定 Firebase）');return}
+  const ab=$('#authBtn');ab.hidden=false;let unsub=null;
+  ab.onclick=async()=>{try{if(C.user())await C.signOut();else await C.signIn()}catch(e){toast('登入失敗：'+(e&&e.code||'請再試一次'))}};
+  C.onUser(u=>{
+   if(unsub){unsub();unsub=null}
+   if(!u){col=null;ab.textContent='Google 登入';ab.classList.remove('in');setSync('local','未登入・只存在這台裝置');return}
+   ab.textContent='登出 '+(u.displayName||u.email||'').split(' ')[0];ab.classList.add('in');
+   col=C.col(u.uid);seeded=false;setSync('slow','同步中…');
+   const timer=setTimeout(()=>setSync('slow'),10000);
+   unsub=col.onSnapshot(snap=>{
+    if(snap.metadata.fromCache&&snap.empty)return;
+    clearTimeout(timer);
+    if(snap.empty){if(!seeded){seeded=true;put('gear',{items,presets});for(const m in logs)put('log-'+m,{logs:logs[m]})}setSync('cloud');return}
+    const g=snap.docs.find(d=>d.id==='gear');
+    if(g){const d=g.data();items=JSON.parse(JSON.stringify(d.items||[]));presets=JSON.parse(JSON.stringify(d.presets||[]));if(MIG())put('gear',{items,presets})}else if(!seeded){seeded=true;put('gear',{items,presets})}
+    const nl={};for(const d of snap.docs)if(d.id.startsWith('log-'))nl[d.id.slice(4)]=JSON.parse(JSON.stringify(d.data().logs||[]));
+    logs=nl;cache();renderAll();setSync(snap.metadata.fromCache?'slow':'cloud',snap.metadata.fromCache?'離線・顯示上次同步的資料':undefined);
+   },e=>{clearTimeout(timer);setSync('local','雲端連線失敗：'+(e&&e.code||''))});
+  });
+ };
+ if(window.MB_CLOUD_DONE)go();else{let t=setTimeout(()=>{t=null;go()},12000);window.addEventListener('mb-cloud-ready',()=>{if(t){clearTimeout(t);go()}},{once:true})}
+}
+
+/* 頁首 */
+function streak(){const days=new Set(allLogs().map(l=>l.date));const d=new Date();if(!days.has(ymd(d)))d.setDate(d.getDate()-1);let n=0;while(days.has(ymd(d))){n++;d.setDate(d.getDate()-1)}return n}
+function renderHead(){
+ const m=today().slice(0,7),ml=logs[m]||[],tl=ml.filter(l=>l.date===today());
+ $('#sLeft').textContent=r1(powders().filter(i=>i.st==='own').reduce((t,i)=>t+num(i.left),0))+' g';
+ $('#sCups').textContent=ml.length+' 杯';
+ $('#sCost').textContent=money(ml.reduce((t,l)=>t+num(l.cost),0));
+ $('#sSpend').textContent=money(items.reduce((t,i)=>t+num(i.price),0));
+ const td=$('#today');td.textContent=tl.length?`今日已喝 ${tl.length} 杯`:'今日尚未刷茶';td.classList.toggle('on',!!tl.length);
+ const s=streak();$('#streak').textContent=s?`連續 ${s} 天`:'開始第一天';
+ const A=[];
+ for(const i of powders().filter(x=>x.st==='own')){
+  const n=info(i);
+  if(n.empty)A.push(['low',`${i.name} 喝完了，要補貨嗎？`,'補貨','restock',i.id,0]);
+  else if(n.d!==null&&n.d<=60)A.push(['',`${i.name}・${n.d<0?'已過期':(n.d<=30?'🔥 ':'')+'賞味剩 '+n.d+' 天'}${n.waste?`，照目前速度到期時還會剩約 ${n.waste} g`:''}`,'泡這罐','use',i.id,n.d]);
+  else if(n.o!==null&&n.o>=30&&n.lf>0)A.push(['',`${i.name} 開封已 ${n.o} 天，風味會慢慢變淡，趁早喝完`,'泡這罐','use',i.id,60]);
+  else if(n.low)A.push(['low',`${i.name} 只剩 ${amt(i,n.lf)}${n.finish?`，約 ${n.finish} 天後喝完`:''}`,'補貨','restock',i.id,90]);
+ }
+ A.sort((a,b)=>a[5]-b[5]);
+ $('#alerts').innerHTML=A.slice(0,3).map(a=>`<div class="al ${a[0]}"><div>${esc(a[1])}</div><button data-act="${a[3]}" data-id="${a[4]}">${a[2]}</button></div>`).join('')+(A.length>3?`<div class="al info"><div>另外還有 ${A.length-3} 則提醒</div><button data-act="cab" data-id="0">看茶櫃</button></div>`:'');
+}
+$('#alerts').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const id=+b.dataset.id;
+ if(b.dataset.act==='use'){location.hash='log';f.tea=id;renderForm();$('#fTea').scrollIntoView({block:'center'})}
+ if(b.dataset.act==='restock')restock(id);
+ if(b.dataset.act==='cab'){cabF='warn';location.hash='cab';renderCab()}});
+
+/* 記一杯 */
+function teaOrder(){return powders().filter(i=>i.st==='own'&&num(i.left)>0).sort((a,b)=>{const A=info(a),B=info(b);return (B.opened-A.opened)||((A.d??9999)-(B.d??9999))})}
+function newForm(){
+ const last=allLogs()[0],ts=teaOrder();
+ const base={date:'today',custom:today(),tea:(ts.find(t=>/拿鐵/.test(t.use||''))||ts[0]||{}).id??null,kind:'latte',...KINDS.latte[1],sugar:'無糖',sg:0,rate:0,tags:[],note:''};
+ if(last){Object.assign(base,{kind:last.kind,temp:last.temp,g:last.g,liq:last.liq,ml:last.ml,wt:last.wt,sugar:last.sugar,sg:last.sg});if(ts.some(t=>t.id===last.tea))base.tea=last.tea}
+ return base;
+}
+const chip=(k,v,label,on,cls='')=>`<button class="chip ${cls}" data-k="${k}" data-v="${esc(v)}" aria-pressed="${on}">${esc(label)}</button>`;
+function renderForm(){
+ $('#fPre').innerHTML=presets.map((p,ix)=>chip('pre',ix,p.name,false)+`<button class="x" data-k="predel" data-v="${ix}" aria-label="刪除配方 ${esc(p.name)}">×</button>`).join('')+chip('presave','1','＋ 存目前配方',false,'ghost');
+ $('#fDate').innerHTML=chip('date','today','今天',f.date==='today')+chip('date','yday','昨天',f.date==='yday')+chip('date','custom','自訂',f.date==='custom')+(f.date==='custom'?`<input type="date" class="num" style="width:auto" id="fCustom" value="${esc(f.custom)}" aria-label="自訂日期">`:'');
+ const ts=teaOrder();if(f.tea&&!ts.some(t=>t.id===f.tea)){const t=items.find(i=>i.id===f.tea);if(t&&t.cat==='茶粉')ts.unshift(t)}
+ $('#fTea').innerHTML=ts.length?ts.map(i=>{const n=info(i);return`<button class="chip tea" data-k="tea" data-v="${i.id}" aria-pressed="${i.id===f.tea}"><span class="tt">${pic(i,'ti')}<b>${esc(i.name)}</b></span><span>${n.opened?'開罐中':'未開封'}・剩 ${amt(i,n.lf)}${!PK(i)&&perG(i)?`・每克 NT$ ${perG(i).toFixed(1)}`:''}</span>${n.d!==null&&n.d<=60?`<em>${n.d<0?'已過期':n.d+' 天到期'}</em>`:n.low?'<em>快喝完了</em>':''}</button>`}).join(''):'<div class="empty">沒有剩餘的茶粉，到「茶櫃」補貨或新增。</div>';
+ $('#fKind').innerHTML=Object.entries(KINDS).map(([k,v])=>chip('kind',k,v[0],f.kind===k)).join('');
+ $('#fTemp').innerHTML=Object.entries(TEMPS).map(([k,v])=>chip('temp',k,v+'飲',f.temp===k)).join('');
+ const tp=items.find(i=>i.id===f.tea),pk=PK(tp);
+ $('#fG').innerHTML=pk?[1,2].map(n=>chip('g',n*pk,`${n} 包（${n*pk} g）`,f.g===n*pk)).join(''):OPT.g.map(v=>chip('g',v,v+' g',f.g===v)).join('')+`<input class="num" id="gIn" inputmode="decimal" value="${OPT.g.includes(f.g)?'':esc(f.g)}" placeholder="自訂" aria-label="自訂克數">`;
+ $('#fLiq').innerHTML=OPT.liq.map(v=>chip('liq',v,v,f.liq===v)).join('');
+ $('#fMl').innerHTML=OPT.ml.map(v=>chip('ml',v,v,f.ml===v)).join('')+`<input class="num" id="mlIn" inputmode="numeric" value="${OPT.ml.includes(f.ml)?'':esc(f.ml)}" placeholder="自訂" aria-label="自訂液體量">`;
+ $('#fWt').innerHTML=OPT.wt.map(v=>chip('wt',v,v?v+'°':'不用熱水',f.wt===v)).join('');
+ $('#fSugar').innerHTML=OPT.sugar.map(v=>chip('sugar',v,v,f.sugar===v)).join('');
+ $('#fSg').innerHTML=f.sugar==='無糖'?'':OPT.sg.map(v=>chip('sg',v,v+' g',f.sg===v)).join('');
+ $('#fStar').innerHTML=[1,2,3,4,5].map(n=>`<button data-k="rate" data-v="${n}" class="${n<=f.rate?'on':''}" aria-label="${n} 顆星" aria-pressed="${n===f.rate}">★</button>`).join('');
+ $('#fTags').innerHTML=OPT.tags.map(v=>chip('tags',v,'#'+v,f.tags.includes(v))).join('');
+ const t=items.find(i=>i.id===f.tea),c=perG(t)*num(f.g);
+ $('#costHint').textContent=c?`這杯茶粉成本約 NT$ ${Math.round(c)}`:'';
+ $('#saveLog').textContent=`完成紀錄（扣除 ${amt(tp,f.g)}）`;
+ $('#doneHint').textContent=t?`${t.name}・${TEMPS[f.temp]}${KINDS[f.kind][0]}${num(f.g)>num(t.left)?`・剩 ${amt(t,t.left)}，不夠這杯`:''}`:'請先選茶款';
+}
+$('#form').addEventListener('click',e=>{
+ const b=e.target.closest('[data-k]');if(!b)return;
+ const k=b.dataset.k,v=b.dataset.v;
+ if(k==='tea'){f.tea=+v;const pt=items.find(i=>i.id===f.tea);if(PK(pt)&&f.g%PK(pt))f.g=PK(pt)}
+ else if(k==='kind'){f.kind=v;Object.assign(f,KINDS[v][1])}
+ else if(['g','ml','wt','sg'].includes(k))f[k]=+v;
+ else if(k==='rate')f.rate=f.rate===+v?0:+v;
+ else if(k==='tags')f.tags=f.tags.includes(v)?f.tags.filter(x=>x!==v):[...f.tags,v];
+ else if(k==='sugar'){f.sugar=v;f.sg=v==='無糖'?0:(f.sg||5)}
+ else if(k==='pre'){const p=presets[+v];if(p){const ok=items.some(i=>i.id===p.tea&&num(i.left)>0);Object.assign(f,{...p,tea:ok?p.tea:f.tea});delete f.name;toast(`已套用「${p.name}」`)}}
+ else if(k==='predel'){const ix=+v,p=presets[ix];presets.splice(ix,1);saveItems();toast(`已刪除配方「${p.name}」`,()=>{presets.splice(ix,0,p);saveItems();renderForm()})}
+ else if(k==='presave'){$('#preBox').hidden=false;const t=items.find(i=>i.id===f.tea);$('#preName').value=(t?t.name.replace('抹茶 ',''):'')+TEMPS[f.temp]+KINDS[f.kind][0];$('#preName').focus();return}
+ else f[k]=v;
+ renderForm();
+});
+$('#preSave').onclick=()=>{const n=$('#preName').value.trim();if(!n)return;presets.push({name:n,tea:f.tea,kind:f.kind,temp:f.temp,g:f.g,liq:f.liq,ml:f.ml,wt:f.wt,sugar:f.sugar,sg:f.sg});saveItems();$('#preBox').hidden=true;renderForm();toast('已存成常用配方')};
+$('#preCancel').onclick=()=>{$('#preBox').hidden=true};
+$('#form').addEventListener('change',e=>{
+ if(e.target.id==='gIn'&&num(e.target.value)>0){f.g=num(e.target.value);renderForm()}
+ if(e.target.id==='mlIn'&&num(e.target.value)>=0){f.ml=num(e.target.value);renderForm()}
+ if(e.target.id==='fCustom'&&e.target.value)f.custom=e.target.value;
+});
+$('#fNote').addEventListener('input',e=>{f.note=e.target.value});
+$('#saveLog').onclick=()=>{
+ const t=items.find(i=>i.id===f.tea);if(!t){toast('請先選茶款');$('#fTea').scrollIntoView({block:'center'});return}
+ const d=new Date();if(f.date==='yday')d.setDate(d.getDate()-1);
+ const date=f.date==='custom'?f.custom:ymd(d),m=date.slice(0,7);
+ const before={left:t.left,opened:t.opened};
+ const log={id:Date.now().toString(36),date,tea:t.id,teaName:t.name,kind:f.kind,temp:f.temp,g:num(f.g),liq:f.liq,ml:num(f.ml),wt:f.wt,sugar:f.sugar,sg:f.sugar==='無糖'?0:f.sg,rate:f.rate,tags:f.tags.slice(),note:f.note.trim(),cost:r1(perG(t)*num(f.g)),...(PK(t)?{pack:PK(t)}:{})};
+ if(num(t.grams))t.left=Math.max(0,r1(num(t.left)-num(f.g)));if(!t.opened)t.opened=date;
+ (logs[m]=logs[m]||[]).push(log);saveItems();saveMonth(m);
+ f.tags=[];f.note='';f.rate=0;$('#fNote').value='';
+ renderAll();
+ toast(`已記錄：${t.name} ${amt(t,log.g)}${num(t.grams)&&num(t.left)<=0?'・這包喝完了！':''}`,()=>{logs[m]=logs[m].filter(x=>x.id!==log.id);Object.assign(t,before);saveItems();saveMonth(m);renderAll()});
+};
+$('#ratios').innerHTML=RATIOS.map((r,i)=>`<button data-ri="${i}"><b>${esc(r[0])}</b><span>${esc(r[1])}</span></button>`).join('');
+$('#ratios').addEventListener('click',e=>{const b=e.target.closest('[data-ri]');if(!b)return;const r=RATIOS[+b.dataset.ri];Object.assign(f,r[2]);if(r[2].kind==='shake'){const s=items.find(i=>i.id===3&&num(i.left)>0);if(s)f.tea=3}renderForm();$('#fKind').scrollIntoView({behavior:'smooth',block:'center'});toast(`已帶入「${r[0]}」`)});
+
+const logHtml=l=>`<article class="log"><div><b>${esc(l.teaName)}</b> <span class="m">・${esc(l.date)}</span> ${l.rate?`<span class="st" aria-label="${l.rate} 顆星">${stars(l.rate)}</span>`:''}
+ <div class="d">${esc(TEMPS[l.temp]||'')}${esc(KINDS[l.kind]?.[0]||'')}・茶 ${l.pack?esc(r1(l.g/l.pack))+' 包':esc(l.g)+' g'}${l.ml?`・${esc(l.liq)} ${esc(l.ml)} ml`:''}${l.wt?`・${esc(l.wt)}°C`:''}・${l.sg?esc(l.sugar)+' '+esc(l.sg)+' g':'無糖'}${l.cost?`・NT$ ${esc(Math.round(l.cost))}`:''}</div>
+ ${l.note?`<div class="m">${esc(l.note)}</div>`:''}</div>
+ <div class="a"><button data-again="${esc(l.id)}">再泡一杯</button><button data-dl="${esc(l.id)}">刪除</button></div>
+ ${l.tags&&l.tags.length?`<div class="tg">${l.tags.map(t=>`<span>#${esc(t)}</span>`).join('')}</div>`:''}</article>`;
+function renderRecent(){const a=allLogs().slice(0,4);$('#recent').innerHTML=a.length?a.map(logHtml).join(''):'<div class="empty">還沒有紀錄。泡完第一杯，在上面按「完成紀錄」。</div>'}
+function onLogClick(e){
+ const b=e.target.closest('button');if(!b)return;const id=b.dataset.again||b.dataset.dl;if(!id)return;
+ const l=allLogs().find(x=>x.id===id);if(!l)return;
+ if(b.dataset.again){f={...newForm(),tea:items.some(i=>i.id===l.tea&&num(i.left)>0)?l.tea:newForm().tea,kind:l.kind,temp:l.temp,g:l.g,liq:l.liq,ml:l.ml,wt:l.wt,sugar:l.sugar,sg:l.sg};location.hash='log';renderForm();$('#saveLog').scrollIntoView({block:'center'});toast('已帶入相同配方，確認後按完成紀錄');return}
+ const m=l.date.slice(0,7),t=items.find(i=>i.id===l.tea),before=t?t.left:null;
+ logs[m]=(logs[m]||[]).filter(x=>x.id!==id);
+ if(t&&num(t.grams)){t.left=Math.min(num(t.grams),r1(num(t.left)+num(l.g)));saveItems()}
+ saveMonth(m);renderAll();
+ toast('已刪除紀錄，茶粉已加回',()=>{(logs[m]=logs[m]||[]).push(l);if(t&&before!==null){t.left=before;saveItems()}saveMonth(m);renderAll()});
+}
+$('#recent').addEventListener('click',onLogClick);$('#hList').addEventListener('click',onLogClick);
+
+/* 茶櫃 */
+const CABF=[['all','全部'],['tea','茶粉'],['warn','需要注意'],['open','開罐中'],['sealed','未開封'],['empty','已喝完'],['tool','器具'],['ship','運送中'],['want','願望清單']];
+function cabMatch(i){const p=i.cat==='茶粉',n=p?info(i):{};
+ switch(cabF){case'tea':return p&&i.st!=='want';case'warn':return p&&i.st==='own'&&!n.empty&&((n.d!==null&&n.d<=60)||n.low||(n.o!==null&&n.o>=30));case'open':return p&&i.st==='own'&&n.opened&&!n.empty;case'sealed':return p&&i.st==='own'&&!n.opened&&n.lf>0;case'empty':return p&&n.empty;case'tool':return!p&&i.st!=='want';case'ship':return i.st==='ship';case'want':return i.st==='want';default:return true}}
+function renderCab(){
+ $('#cabF').innerHTML=CABF.map(([k,v])=>{const c=items.filter(i=>{const o=cabF;cabF=k;const r=cabMatch(i);cabF=o;return r}).length;return chip('cf',k,`${v} ${c}`,cabF===k)}).join('');
+ const q=$('#q').value.trim().toLowerCase();
+ let list=items.filter(i=>cabMatch(i)&&(!q||[i.name,i.jp,i.brand,i.use,i.tip,i.cat,i.buy,i.reason,i.flavor].join(' ').toLowerCase().includes(q)));
+ if(cabF==='want')list.sort((a,b)=>num(b.prio)-num(a.prio));
+ $('#list').innerHTML=list.length?list.map(i=>{
+  const p=i.cat==='茶粉',n=p?info(i):null,B=[];
+  if(p&&!PK(i)){const ty=TT[teaType(i)];B.push(['t-'+teaType(i),ty.lab])}
+  if(p&&i.st==='own'){if(n.empty)B.push(['r','已喝完']);else B.push(n.opened?['g',n.o>0?`開罐 ${n.o} 天`:'今天開罐']:['','未開封']);if(n.d!==null)B.push([n.d<=30?'r':n.d<=60?'y':'',n.d<0?'已過期':'賞味剩 '+n.d+' 天']);if(n.low)B.push(['y','庫存偏低'])}
+  if(i.st==='want'&&num(i.prio))B.push([num(i.prio)>=3?'r':'y','優先度 '+['','低','中','高'][num(i.prio)]]);
+  return`<article class="card">${cover(i)}
+  <header><div class="ttl">${pic(i,'thumb')}<div><h3>${esc(i.name)}</h3><div class="jp">${esc([i.jp,i.cat].filter(Boolean).join('・'))}</div></div></div>
+  <button class="tag ${ST[i.st]?i.st:'own'}" data-tog="${i.id}" aria-label="切換狀態，目前${ST[i.st]||'已入手'}">${ST[i.st]||'已入手'}</button></header>
+  ${B.length?`<div class="badges">${B.map(b=>`<span class="${b[0]}">${esc(b[1])}</span>`).join('')}</div>`:''}
+  ${i.brand||num(i.price)?`<div class="meta">${esc(i.brand)}${num(i.price)?`${i.brand?'・':''}NT$ ${esc(i.price)}`:''}</div>`:''}
+  ${p&&n.g?`<div><div class="mrow"><span>剩 ${amt(i,n.lf)} / ${amt(i,n.g)}</span><span>${perG(i)?`每克 NT$ ${perG(i).toFixed(1)}`:''}</span></div><div class="meter"><i class="${n.low||n.empty?'lo':''}" style="width:${Math.max(0,Math.min(100,n.lf/n.g*100))}%"></i></div></div>`:''}
+  ${p&&n.finish&&!n.empty?`<div class="fc ${n.waste?'bad':''}">照最近 3 週的喝法，約 ${n.finish} 天後喝完${n.waste?`；但賞味期限只剩 ${n.d} 天，到期時還會剩約 ${n.waste} g，可以多喝這罐`:''}</div>`:''}
+  <dl>${i.flavor?`<div><dt>風味</dt><dd>${esc(i.flavor)}</dd></div>`:''}${i.reason?`<div><dt>想買原因</dt><dd>${esc(i.reason)}</dd></div>`:''}${i.buy?`<div><dt>購入</dt><dd>${esc(i.buy)}</dd></div>`:''}${i.exp?`<div><dt>賞味期限</dt><dd>${esc(i.exp)}</dd></div>`:''}${i.opened?`<div><dt>開封日</dt><dd>${esc(i.opened)}</dd></div>`:''}${i.use?`<div><dt>用法</dt><dd>${esc(i.use)}</dd></div>`:''}${i.tip?`<div><dt>建議</dt><dd>${esc(i.tip)}</dd></div>`:''}</dl>
+  <div class="acts"><button data-ed="${i.id}">編輯</button>${p&&i.st==='own'&&!n.opened&&n.lf>0?`<button data-open="${i.id}">今天開罐</button>`:''}${p&&i.st!=='want'?`<button data-rs="${i.id}">補貨</button>`:''}${i.st==='want'?`<button class="pri" data-got="${i.id}">買到了，放進茶櫃</button>`:''}${i.st==='ship'?`<button class="pri" data-got="${i.id}">已取貨</button>`:''}</div></article>`}).join('')
+  :'<div class="empty">這個分類沒有項目。</div>';
+}
+$('#cabF').addEventListener('click',e=>{const b=e.target.closest('[data-k=cf]');if(b){cabF=b.dataset.v;renderCab()}});
+const dlg=$('#dlg'),frm=$('#frm');
+function openDlg(){try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}}
+function openForm(item,title,isNew){
+ editing=item&&!isNew?item.id:null;mode='edit';$('#dlgT').textContent=title||(item?'編輯':'新增');
+ $('#fields').hidden=false;$('#impBox').hidden=true;$('#okBtn').textContent='儲存';
+ const db=$('#delBtn');db.hidden=!editing;delete db.dataset.sure;db.textContent='刪除';
+ for(const el of frm.elements)if(el.name)el.value=item?(item[el.name]??''):(el.tagName==='SELECT'?el.options[0].value:'');
+ $('#imgIn').value='';$('#phMsg').textContent='';showPh();
+ openDlg();
+}
+function restock(id){const s=items.find(i=>i.id===id);if(!s)return;openForm({...s,st:'own',left:s.grams,opened:'',exp:'',buy:''},`補貨：新增一包「${s.name}」`,true)}
+frm.addEventListener('submit',e=>{
+ e.preventDefault();
+ if(mode==='imp'){
+  try{let d=JSON.parse($('#impBox').value);if(Array.isArray(d))d={items:d};if(!d||!Array.isArray(d.items))throw 0;
+   const old={items,logs,presets};
+   items=d.items.map((x,k)=>({...x,id:Number(x.id)||Date.now()+k,name:String(x.name||'未命名'),st:ST[x.st]?x.st:'own'}));
+   logs=d.logs&&typeof d.logs==='object'?d.logs:{};presets=Array.isArray(d.presets)?d.presets:[];
+   saveItems();for(const m in logs)saveMonth(m);renderAll();dlg.close();
+   toast('已還原備份',()=>{items=old.items;logs=old.logs;presets=old.presets;saveItems();for(const m in logs)saveMonth(m);renderAll()})}catch(err){toast('JSON 格式不正確')}
+  return;
+ }
+ const v=Object.fromEntries(new FormData(frm));
+ for(const k of['grams','left'])v[k]=v[k]===''?'':num(v[k]);
+ if(!imgOk(v.img)){v.img='';v.cover='';v.imgSet=1}else if(editing){const o=items.find(i=>i.id===editing);if(o&&o.img!==v.img){v.cover='';v.imgSet=1}}
+ if(v.grams!==''&&v.left==='')v.left=v.grams;
+ if(editing)Object.assign(items.find(i=>i.id===editing),v);else items.unshift({id:Date.now(),...v});
+ saveItems();renderAll();dlg.close();toast(editing?'已儲存':'已新增');
+});
+$('#delBtn').onclick=()=>{const b=$('#delBtn');if(!b.dataset.sure){b.dataset.sure=1;b.textContent='確定刪除？';return}
+ const ix=items.findIndex(i=>i.id===editing),it=items[ix];items.splice(ix,1);saveItems();renderAll();dlg.close();toast(`已刪除「${it.name}」`,()=>{items.splice(ix,0,it);saveItems();renderAll()})};
+$('#cancel').onclick=()=>dlg.close();
+$('#addBtn').onclick=()=>openForm(null,null,true);
+$('#list').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const g=k=>items.find(x=>x.id==b.dataset[k]);
+ if(b.dataset.tog){const i=g('tog');i.st=CYC[i.st]||'own';saveItems();renderAll()}
+ if(b.dataset.ed)openForm(g('ed'));
+ if(b.dataset.open){const i=g('open');i.opened=today();saveItems();renderAll();toast(`已開罐「${i.name}」`)}
+ if(b.dataset.rs)restock(+b.dataset.rs);
+ if(b.dataset.got){const i=g('got');i.st='own';saveItems();renderAll();toast(`「${i.name}」已放進茶櫃`)}
+});
+$('#q').addEventListener('input',renderCab);
+let assets=null;
+function showPh(){const u=frm.elements.img.value,im=$('#phPrev');im.hidden=!imgOk(u);if(imgOk(u))im.src=u;$('#phDel').hidden=!imgOk(u)}
+function shrink(file,max,q){return new Promise((res,rej)=>{const fr=new FileReader();fr.onerror=rej;fr.onload=()=>{const im=new Image();im.onerror=rej;im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c)};im.src=fr.result};fr.readAsDataURL(file)})}
+$('#imgIn').addEventListener('change',async e=>{
+ const file=e.target.files[0];if(!file)return;$('#phMsg').textContent='處理照片中…';
+ try{
+  if(assets){const c=await shrink(file,900,.85);const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.85));const a=await assets.upload(blob);frm.elements.img.value='/_blob/'+a.id;$('#phMsg').textContent='已上傳'}
+  else{const c=await shrink(file,240,.7);frm.elements.img.value=c.toDataURL('image/jpeg',.7);$('#phMsg').textContent='已壓縮成小圖存入'}
+ }catch(err){$('#phMsg').textContent='照片無法處理，請換一張試試'}
+ showPh();
+});
+$('#phDel').onclick=()=>{frm.elements.img.value='';$('#imgIn').value='';showPh()};
+const backup=()=>JSON.stringify({items,logs,presets});
+$('#expBtn').onclick=async()=>{try{await navigator.clipboard.writeText(backup());toast('已複製備份到剪貼簿')}catch(e){toast('無法複製，請改用「備份／還原」視窗')}};
+$('#impBtn').onclick=()=>{mode='imp';$('#dlgT').textContent='備份／還原';$('#fields').hidden=true;$('#delBtn').hidden=true;$('#okBtn').textContent='用這份資料還原';const box=$('#impBox');box.hidden=false;box.value=backup();openDlg()};
+
+/* 歷史 */
+function renderHist(){
+ const ht=$('#hTea'),hk=$('#hKind'),vt=ht.value,vk=hk.value;
+ const names=[...new Set(allLogs().map(l=>l.teaName))];
+ ht.innerHTML='<option value="">全部茶款</option>'+names.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');ht.value=names.includes(vt)?vt:'';
+ hk.innerHTML='<option value="">全部做法</option>'+Object.entries(KINDS).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');hk.value=vk;
+ const L=allLogs().filter(l=>(!ht.value||l.teaName===ht.value)&&(!hk.value||l.kind===hk.value));
+ $('#hList').innerHTML=L.length?L.slice(0,hShow).map(logHtml).join(''):'<div class="empty">沒有符合的紀錄</div>';
+ const mb=$('#hMore');mb.hidden=L.length<=hShow;mb.textContent=`顯示更多（還有 ${L.length-hShow} 筆）`;
+}
+$('#hTea').onchange=$('#hKind').onchange=()=>{hShow=20;renderHist()};
+$('#hReset').onclick=()=>{$('#hTea').value='';$('#hKind').value='';hShow=20;renderHist()};
+$('#hMore').onclick=()=>{hShow+=20;renderHist()};
+
+/* 統計 */
+function range(p,o){
+ const t=new Date();t.setHours(0,0,0,0);let a,b,lab,bk=[];
+ if(p==='week'){const dow=(t.getDay()+6)%7;a=new Date(t);a.setDate(t.getDate()-dow+o*7);b=new Date(a);b.setDate(a.getDate()+7);lab=`${a.getMonth()+1}/${a.getDate()} – ${new Date(b-864e5).getMonth()+1}/${new Date(b-864e5).getDate()}`;for(let i=0;i<7;i++){const d=new Date(a);d.setDate(a.getDate()+i);bk.push([ymd(d),'一二三四五六日'[i]])}}
+ else if(p==='month'){a=new Date(t.getFullYear(),t.getMonth()+o,1);b=new Date(a.getFullYear(),a.getMonth()+1,1);lab=`${a.getFullYear()} 年 ${a.getMonth()+1} 月`;for(let d=new Date(a);d<b;d.setDate(d.getDate()+1))bk.push([ymd(d),d.getDate()%5===1||d.getDate()===1?String(d.getDate()):''])}
+ else if(p==='year'){a=new Date(t.getFullYear()+o,0,1);b=new Date(a.getFullYear()+1,0,1);lab=`${a.getFullYear()} 年`;for(let m=0;m<12;m++)bk.push([`${a.getFullYear()}-${pad(m+1)}`,(m+1)+'月'])}
+ else{const L=allLogs();const first=L.length?pd(L[L.length-1].date):t;a=new Date(first.getFullYear(),first.getMonth(),1);b=new Date(t.getFullYear(),t.getMonth()+1,1);lab='全部';for(let d=new Date(a);d<b;d.setMonth(d.getMonth()+1))bk.push([ymd(d).slice(0,7),(d.getMonth()+1)+'月'])}
+ return{a:ymd(a),b:ymd(b),lab,bk,byMonth:p==='year'||p==='all'};
+}
+const inR=(l,r)=>l.date>=r.a&&l.date<r.b;
+function renderStats(){
+ $('#pSel').innerHTML=[['week','週'],['month','月'],['year','年'],['all','全部']].map(([k,v])=>chip('per',k,v,per===k)).join('');
+ if(per==='all')off=0;
+ const r=range(per,off),L=allLogs().filter(l=>inR(l,r));
+ $('#pLab').textContent=r.lab;$('#pNext').disabled=off>=0;$('#pPrev').disabled=per==='all';
+ const sum=(A,fn)=>A.reduce((t,l)=>t+num(fn(l)),0);
+ const g=sum(L,l=>l.g),c=sum(L,l=>l.cost),rated=L.filter(l=>l.rate);
+ $('#kCups').textContent=L.length;$('#kG').textContent=r1(g)+' g';$('#kCost').textContent=money(c);
+ $('#kAvg').textContent=L.length&&c?money(c/L.length):'—';
+ $('#kRate').textContent=rated.length?(sum(rated,l=>l.rate)/rated.length).toFixed(1)+' ★':'—';
+ $('#kDays').textContent=new Set(L.map(l=>l.date)).size;
+ const cmp=(id,now,prev,fmt)=>{const el=$(id);if(per==='all'){el.textContent='';return}if(!prev&&!now){el.textContent='';el.className='';return}const d=now-prev;el.className=d>0?'up':d<0?'dn':'';el.textContent=`比上一期 ${d>0?'+':''}${fmt(d)}`};
+ if(per!=='all'){const pr=range(per,off-1),P=allLogs().filter(l=>inR(l,pr));cmp('#dCups',L.length,P.length,d=>d+' 杯');cmp('#dG',g,sum(P,l=>l.g),d=>r1(d)+' g');cmp('#dCost',c,sum(P,l=>l.cost),d=>Math.round(d))}else{for(const id of['#dCups','#dG','#dCost'])$(id).textContent=''}
+ const teas=[...new Set(L.map(l=>l.teaName))].slice(0,PAL.length);const col=n=>PAL[teas.indexOf(n)]??'#999';
+ const B=r.bk.map(([k])=>{const o={};for(const l of L){if((r.byMonth?l.date.slice(0,7):l.date)===k)o[l.teaName]=(o[l.teaName]||0)+num(l.g)}return o});
+ const mx=Math.max(1,...B.map(o=>Object.values(o).reduce((a,b)=>a+b,0)));
+ $('#trend').innerHTML=B.map((o,ix)=>`<div class="c" title="${esc(r.bk[ix][0])}：${r1(Object.values(o).reduce((a,b)=>a+b,0))} g">${Object.entries(o).map(([n,v])=>`<i style="height:${v/mx*100}%;background:${col(n)}"></i>`).join('')}</div>`).join('');
+ $('#tlab').innerHTML=r.bk.map(b=>`<span>${esc(b[1])}</span>`).join('');
+ $('#legend').innerHTML=teas.length?teas.map(n=>`<span><i style="background:${col(n)}"></i>${esc(n)}</span>`).join('')+`<span>最高 ${r1(mx)} g</span>`:'<span>這段期間還沒有紀錄</span>';
+ const bars=(rows,unit)=>{const m=Math.max(1,...rows.map(x=>x[1]));return rows.length?rows.map(([n,v])=>`<div class="bar"><div class="h">${esc(n)}<span>${r1(v)}${unit}</span></div><div class="t"><i style="width:${v/m*100}%"></i></div></div>`).join(''):'<div class="empty">沒有資料</div>'};
+ const by=(fn,val)=>{const o={};for(const l of L){const k=fn(l);o[k]=(o[k]||0)+val(l)}return Object.entries(o).sort((a,b)=>b[1]-a[1])};
+ $('#bTea').innerHTML=bars(by(l=>l.teaName,l=>num(l.g)),' g');
+ $('#bKind').innerHTML=bars(by(l=>(TEMPS[l.temp]||'')+(KINDS[l.kind]?.[0]||''),()=>1),' 杯');
+ $('#bRate').innerHTML=rated.length?bars([5,4,3,2,1].map(n=>[stars(n),rated.filter(l=>l.rate===n).length]),' 杯'):'<div class="empty">還沒有評分</div>';
+ const tc={};for(const l of L)for(const t of l.tags||[])tc[t]=(tc[t]||0)+1;
+ $('#bTags').innerHTML=Object.entries(tc).sort((a,b)=>b[1]-a[1]).map(([t,n])=>`<span class="chip" style="display:inline-flex;align-items:center;border:1px solid var(--line)">#${esc(t)} × ${n}</span>`).join('');
+}
+$('#pSel').addEventListener('click',e=>{const b=e.target.closest('[data-k=per]');if(b){per=b.dataset.v;off=0;renderStats()}});
+$('#pPrev').onclick=()=>{off--;renderStats()};$('#pNext').onclick=()=>{if(off<0){off++;renderStats()}};
+
+document.querySelectorAll('.stack td:not([data-l])').forEach(c=>{const t=c.closest('table');c.dataset.l=t.rows[0].cells[c.cellIndex]?.textContent||''});
+document.querySelector('.shop').addEventListener('click',e=>{const b=e.target.closest('[data-wish]');if(!b)return;const [n,t,z,p]=b.dataset.wish.split('|');
+ if(items.some(i=>i.name==='抹茶 '+n)){toast(`「${n}」已經在清單裡`);return}
+ items.unshift({id:Date.now(),name:'抹茶 '+n,jp:z,cat:'茶粉',st:'want',brand:'お茶の井ヶ田',price:'',grams:parseFloat(z),left:parseFloat(z),buy:`仙台中央本店價 ¥${Number(p).toLocaleString()}`,exp:'',prio:'2',reason:t,use:'',tip:''});
+ saveItems();renderAll();toast(`已把「${n}」加入願望清單`)});
+/* 分頁 */
+const VIEWS=['log','cab','hist','stats','guide'];
+function route(){
+ const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'log';
+ document.querySelectorAll('[data-view]').forEach(s=>s.hidden=s.dataset.view!==v);
+ document.querySelectorAll('.tabs a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+}
+window.addEventListener('hashchange',()=>{route();if(location.hash)document.querySelector('.tabs').scrollIntoView({block:'start'})});
+
+/* 網路好時換成原始照片；離線、省流量或 3 秒內載不完就保留程式插畫 */
+function upgradePhotos(){if(!goodNet())return;document.querySelectorAll('svg[data-photo]').forEach(el=>{const u=el.getAttribute('data-photo');if(PHOTO_BAD.has(u))return;
+ const swap=()=>{if(!el.isConnected)return;const im=document.createElement('img');im.src=u;im.alt=el.getAttribute('aria-label')||'';const c=el.getAttribute('class');if(c)im.className=c;el.replaceWith(im)};
+ if(PHOTO_OK.has(u)){swap();return}
+ const im=new Image();let done=false;const t=setTimeout(()=>{done=true;PHOTO_BAD.add(u);setTimeout(()=>PHOTO_BAD.delete(u),60000)},3000);
+ im.onload=()=>{if(done)return;clearTimeout(t);PHOTO_OK.add(u);swap()};im.onerror=()=>{clearTimeout(t);done=true;PHOTO_BAD.add(u)};im.src=u})}
+window.addEventListener('online',()=>{PHOTO_BAD.clear();upgradePhotos()});
+function renderAll(){if(!items.some(i=>i.id===f.tea&&num(i.left)>0)){f.tea=newForm().tea}renderHead();renderForm();renderRecent();renderCab();renderHist();renderStats();upgradePhotos()}
+loadLocal();if(migrate()|migrate2()|migrate3()|migrate4()|migrate5()|migrate6()|migrate7()|migrate8()|migrate9()|migrate10()|migrate11()|migrate12()|migrate13()|migrate14()|migrate15())cache();f=newForm();route();renderAll();setSync('local','連線中…');initDb();
+}
+</script>
+<script type="module" src="firebase.js"></script>
+<script>if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+</body>
+</html>

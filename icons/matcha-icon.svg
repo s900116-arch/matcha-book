@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eaf2d6"/><stop offset="1" stop-color="#c6daa0"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(255,255,255,.92)"/><stop offset="1" stop-color="rgba(255,255,255,.55)"/></linearGradient>
+<radialGradient id="tea" cx=".42" cy=".38" r=".75"><stop offset="0" stop-color="#b4d669"/><stop offset="1" stop-color="#6b9a2a"/></radialGradient>
+<radialGradient id="sh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#4b6a2a" stop-opacity=".28"/><stop offset="1" stop-color="#4b6a2a" stop-opacity="0"/></radialGradient>
+<linearGradient id="spec" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="3.2" fill="#f4fbe0" opacity=".55"/></pattern>
+</defs>
+<g>
+<rect width="1024" height="1024" fill="url(#bg)"/>
+<circle cx="820" cy="190" r="260" fill="#fff" opacity=".28"/>
+<ellipse cx="512" cy="860" rx="340" ry="70" fill="url(#sh)"/>
+<circle cx="512" cy="520" r="350" fill="url(#glass)" stroke="rgba(255,255,255,1)" stroke-width="6"/>
+<circle cx="512" cy="520" r="300" fill="rgba(75,106,42,.12)"/>
+<circle cx="512" cy="520" r="284" fill="url(#tea)"/>
+<circle cx="512" cy="520" r="284" fill="url(#dots)" opacity=".55"/>
+<path d="M330 540 C370 440 430 440 460 520 C490 600 550 600 580 520 C610 440 670 440 705 520" fill="none" stroke="#eef8d2" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M232 430 A350 350 0 0 1 430 182" fill="none" stroke="url(#spec)" stroke-width="16" stroke-linecap="round"/>
+<path d="M300 420 A230 230 0 0 1 400 300" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="12" stroke-linecap="round"/>
+</g></svg>
