@@ -425,7 +425,7 @@ footer{padding:24px max(5vw,16px);color:#c9d6b8;background:var(--deep);font-size
  </ul></div>
 </div></section>
 </main>
-<footer>我的抹茶道具帳・一碗一碗慢慢來<br><button class="verbtn" id="verBtn">v1.9.1・改版紀錄</button></footer>
+<footer>我的抹茶道具帳・一碗一碗慢慢來<br><button class="verbtn" id="verBtn">v1.9.2・改版紀錄</button></footer>
 <dialog id="cldlg" style="padding:20px 22px"><div class="dhead"><h2 style="margin:0">改版紀錄</h2></div><div id="clBody" style="max-height:65vh;overflow:auto"></div><div class="dacts"><button type="button" class="pri" id="clClose">關閉</button></div></dialog>
 
 <div class="toast" id="toast" hidden role="status"><span id="toastT"></span><button id="toastB" hidden>復原</button></div>
@@ -448,7 +448,7 @@ const ST={own:'已入手',ship:'運送中',want:'想入手'},CYC={own:'ship',shi
 const KINDS={latte:['抹茶鮮奶',{g:3,wml:30,ml:150,liq:'鮮奶',wt:80,temp:'ice'}],usu:['薄茶',{g:2,wml:70,ml:0,liq:'',wt:80,temp:'hot'}],koi:['濃茶',{g:4,wml:35,ml:0,liq:'',wt:80,temp:'hot'}],shake:['搖搖抹茶',{g:2,wml:20,ml:150,liq:'鮮奶',wt:0,temp:'ice'}],mix:['特調',{g:2,wml:30,ml:200,liq:'氣泡水',wt:80,temp:'ice'}],other:['甜點／其他',{g:3,wml:0,ml:0,liq:'無',wt:0,temp:'hot'}]};
 const PURE=k=>k==='usu'||k==='koi';
 const TEMPS={ice:'冰',hot:'熱',warm:'溫'};
-const OPT={wml:[0,20,30,35,40,45,55,60,70],g:[1.5,1.8,2,2.5,3,3.5,4,5,6],liq:['鮮奶','燕麥奶','純水','豆奶','氣泡水','無'],ml:[35,70,100,150,180,200,250],wt:[0,60,65,70,75,78,80,85,90],sugar:['無糖','蔗糖','赤藻糖醇','蜂蜜','楓糖','黑糖'],sg:[3,5,8,10],tags:['回甘','順口','鮮甜','奶香濃郁','海苔香','堅果香','刷泡綿密','微苦澀','茶感重','偏淡','有結塊']};
+const OPT={wml:[0,20,30,35,40,45,55,60,70],g:[1.5,1.8,2,2.5,3,3.5,4,5,6],liq:['鮮奶','燕麥奶','純水','豆奶','氣泡水','無'],ml:[35,70,100,150,180,200,250],wt:[0,60,65,70,75,78,80,85,90],sugar:['無糖','和三盆','三溫糖','蔗糖','赤藻糖醇','黑糖'],sg:[3,5,8,10],tags:['回甘','順口','鮮甜','奶香濃郁','海苔香','堅果香','刷泡綿密','微苦澀','茶感重','偏淡','有結塊']};
 const RATIOS=[['抹茶水（官網推薦）','隨身條 1～2 條＋水 400 ml，用濾網隨行瓶搖勻',{kind:'shake',g:2,wml:400,ml:0,liq:'',wt:0,temp:'ice'}],['經典抹茶鮮奶','3 g＋30 ml 80°C 熱水刷開＋鮮奶 150 ml',{kind:'latte',g:3,wml:30,ml:150,liq:'鮮奶',wt:80,temp:'ice'}],['日式標準薄茶','2 g＋75–80°C 純水 70 ml',{kind:'usu',g:2,wml:70,ml:0,liq:'',wt:78,temp:'hot'}],['鏡面濃茶','4 g＋80°C 純水 30–40 ml，慢慢揉',{kind:'koi',g:4,wml:35,ml:0,liq:'',wt:80,temp:'hot'}],['搖搖抹茶原液','2 g（一條隨身條）＋常溫以下的水 20 ml，搖 20 下，再加水或牛奶；不可用熱水',{kind:'shake',g:2,wml:20,ml:150,liq:'鮮奶',wt:0,temp:'ice'}]];
 const PAL=['#3f6d1c','#9cc94a','#c9a227','#c8442f','#6b8f71','#8a6d3b'];
 let items=[],logs={},presets=[],cabF='all',editing=null,mode='edit',f=null,col=null,seeded=false,per='month',off=0,hShow=20;
@@ -535,8 +535,9 @@ function hotelFix(){const l=(logs['2026-12']||[]).find(x=>x.id==='hc20261203');i
 function hotelMilk(){let ch=false;for(const l of logs['2026-12']||[]){if(!/^hc2026120[34]$/.test(l.id)||l._mk)continue;
  if(l.liq==='鮮奶')l.liq='明治おいしい牛乳';if(!/明治おいしい牛乳/.test(l.note||''))l.note=(l.note||'')+'（鮮奶：明治おいしい牛乳，12/3 在山形 ヨークベニマル 東根店買，¥213）';l._mk=1;ch=true}return ch}
 /* 版本與改版紀錄：每次更新在最上面加一筆 */
-const VERSION='1.9.1';
+const VERSION='1.9.2';
 const CHANGELOG=[
+ ['1.9.2','2026-12-09 01:20',['甜度選項改為最適合日本抹茶的順序：無糖、和三盆、三溫糖、蔗糖、赤藻糖醇、黑糖（取消蜂蜜、楓糖，仍可用「其他」自填）']],
  ['1.9.1','2026-12-09 00:55',['道具「專業抹茶組」後面列出組內道具：鷹嘴抹茶碗、百本立茶筅、竹茶杓、茶濾網、茶筅立（依茶櫃已入手自動顯示）']],
  ['1.9.0','2026-12-09 00:50',['真實兩段式液體：新增「刷茶水量」（0／20／30／35／40／45／55／60／70 ml＋其他）','「調飲基底液體」「液體量」只在抹茶鮮奶、搖搖抹茶、特調等調飲時顯示，薄茶、濃茶自動隱藏','刷茶水溫新增 60°、65°，0 改稱「常溫」；茶粉克數新增 1.8 g','紀錄卡片改為「茶 2.5 g・35 ml（70°C）刷開・＋鮮奶 150 ml」格式，用搖搖杯顯示「搖開」','編輯紀錄、常用配方、再泡一杯、黃金比例都支援刷茶水量','道具改為單選＋其他；所有自訂輸入框提示字統一為「其他」','舊紀錄自動轉換：薄茶／濃茶原液體量改記為刷茶水量；12/3、12/4 記為 20 ml 常溫搖開']],
  ['1.8.1','2026-12-09 00:17',['「其他」欄提示文字精簡，只顯示「其他」']],
