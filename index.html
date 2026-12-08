@@ -425,7 +425,7 @@ footer{padding:24px max(5vw,16px);color:#c9d6b8;background:var(--deep);font-size
  </ul></div>
 </div></section>
 </main>
-<footer>我的抹茶道具帳・一碗一碗慢慢來<br><button class="verbtn" id="verBtn">v1.9.0・改版紀錄</button></footer>
+<footer>我的抹茶道具帳・一碗一碗慢慢來<br><button class="verbtn" id="verBtn">v1.9.1・改版紀錄</button></footer>
 <dialog id="cldlg" style="padding:20px 22px"><div class="dhead"><h2 style="margin:0">改版紀錄</h2></div><div id="clBody" style="max-height:65vh;overflow:auto"></div><div class="dacts"><button type="button" class="pri" id="clClose">關閉</button></div></dialog>
 
 <div class="toast" id="toast" hidden role="status"><span id="toastT"></span><button id="toastB" hidden>復原</button></div>
@@ -535,8 +535,9 @@ function hotelFix(){const l=(logs['2026-12']||[]).find(x=>x.id==='hc20261203');i
 function hotelMilk(){let ch=false;for(const l of logs['2026-12']||[]){if(!/^hc2026120[34]$/.test(l.id)||l._mk)continue;
  if(l.liq==='鮮奶')l.liq='明治おいしい牛乳';if(!/明治おいしい牛乳/.test(l.note||''))l.note=(l.note||'')+'（鮮奶：明治おいしい牛乳，12/3 在山形 ヨークベニマル 東根店買，¥213）';l._mk=1;ch=true}return ch}
 /* 版本與改版紀錄：每次更新在最上面加一筆 */
-const VERSION='1.9.0';
+const VERSION='1.9.1';
 const CHANGELOG=[
+ ['1.9.1','2026-12-09 00:55',['道具「專業抹茶組」後面列出組內道具：鷹嘴抹茶碗、百本立茶筅、竹茶杓、茶濾網、茶筅立（依茶櫃已入手自動顯示）']],
  ['1.9.0','2026-12-09 00:50',['真實兩段式液體：新增「刷茶水量」（0／20／30／35／40／45／55／60／70 ml＋其他）','「調飲基底液體」「液體量」只在抹茶鮮奶、搖搖抹茶、特調等調飲時顯示，薄茶、濃茶自動隱藏','刷茶水溫新增 60°、65°，0 改稱「常溫」；茶粉克數新增 1.8 g','紀錄卡片改為「茶 2.5 g・35 ml（70°C）刷開・＋鮮奶 150 ml」格式，用搖搖杯顯示「搖開」','編輯紀錄、常用配方、再泡一杯、黃金比例都支援刷茶水量','道具改為單選＋其他；所有自訂輸入框提示字統一為「其他」','舊紀錄自動轉換：薄茶／濃茶原液體量改記為刷茶水量；12/3、12/4 記為 20 ml 常溫搖開']],
  ['1.8.1','2026-12-09 00:17',['「其他」欄提示文字精簡，只顯示「其他」']],
  ['1.8.0','2026-12-09 00:15',['道具簡化為「專業抹茶組」「搖搖杯」兩個選項','道具、做法、溫度、液體、水溫、甜度、糖量、風味都加上「其他」欄，可以自己打字','自己打的內容會以選中顏色顯示；多個道具或風味用頓號分隔','編輯紀錄時做法、溫度、液體、甜度也能直接打字','舊紀錄道具自動轉換：茶碗、茶筅、茶杓→專業抹茶組']],
@@ -696,8 +697,11 @@ const TOOLOPT=['專業抹茶組','搖搖杯'];
 const TOOLSET={usu:['專業抹茶組'],koi:['專業抹茶組'],latte:['專業抹茶組'],shake:['搖搖杯'],mix:['搖搖杯'],other:[]};
 const toolsFor=k=>(TOOLSET[k]||[]).slice();
 const toolStr=t=>typeof t==='number'?([5,6,7,8,9].includes(t)?'專業抹茶組':t===4?'搖搖杯':((items.find(x=>x.id===t)||{}).name||'')):String(t||'');
+const SETIDS=[[6,'鷹嘴抹茶碗'],[7,'百本立茶筅'],[9,'竹茶杓'],[5,'茶濾網'],[8,'茶筅立']];
+const setLabel=()=>{const n=SETIDS.filter(([id])=>items.some(i=>i.id===id&&i.st==='own')).map(([,n])=>n);return n.length?`專業抹茶組（${n.join('、')}）`:'專業抹茶組'};
+const toolLabel=v=>v==='專業抹茶組'?setLabel():v;
 const toolList=l=>[...new Set((l.tools||[]).map(toolStr).filter(Boolean))];
-const toolNames=l=>toolList(l).join('、');
+const toolNames=l=>toolList(l).map(toolLabel).join('、');
 const k0=(M,v)=>v in M?'':(v??'');const kindName=k=>KINDS[k]?.[0]||k||'';const tempName=k=>TEMPS[k]??k??'';
 const splitTxt=v=>String(v||'').split(/[、,，\s]+/).map(x=>x.trim()).filter(Boolean);
 const other=(id,val,ph,num)=>`<input class="num oth" id="${id}" ${num?'inputmode="decimal"':''} value="${esc(val??'')}" placeholder="${ph}" aria-label="${ph}">`;
@@ -714,7 +718,7 @@ function renderForm(){
  $('#fDate').innerHTML=chip('date','today','今天',f.date==='today')+chip('date','yday','昨天',f.date==='yday')+chip('date','custom','自訂',f.date==='custom')+(f.date==='custom'?`<input type="date" class="num" style="width:auto" id="fCustom" value="${esc(f.custom)}" aria-label="自訂日期">`:'');
  const ts=teaOrder();if(f.tea&&!ts.some(t=>t.id===f.tea)){const t=items.find(i=>i.id===f.tea);if(t&&t.cat==='茶粉')ts.unshift(t)}
  $('#fTea').innerHTML=ts.length?ts.map(i=>{const n=info(i);return`<button class="chip tea" data-k="tea" data-v="${i.id}" aria-pressed="${i.id===f.tea}"><span class="tt">${pic(i,'ti')}<b>${esc(i.name)}</b></span><span>${n.opened?'開罐中':'未開封'}・剩 ${amt(i,n.lf)}${!PK(i)&&perG(i)?`・每克 NT$ ${perG(i).toFixed(1)}`:''}</span>${n.d!==null&&n.d<=60?`<em>${n.d<0?'已過期':n.d+' 天到期'}</em>`:n.low?'<em>快喝完了</em>':''}</button>`}).join(''):'<div class="empty">沒有剩餘的茶粉，到「茶櫃」補貨或新增。</div>';
- {const tl=f.tools||[];$('#fTools').innerHTML=TOOLOPT.map(v=>chip('tools',v,v,tl.includes(v))).join('')+other('toolIn',tl.filter(v=>!TOOLOPT.includes(v)).join('、'),'其他')}
+ {const tl=f.tools||[];$('#fTools').innerHTML=TOOLOPT.map(v=>chip('tools',v,toolLabel(v),tl.includes(v))).join('')+other('toolIn',tl.filter(v=>!TOOLOPT.includes(v)).join('、'),'其他')}
  $('#fKind').innerHTML=Object.entries(KINDS).map(([k,v])=>chip('kind',k,v[0],f.kind===k)).join('')+other('kindIn',KINDS[f.kind]?'':f.kind,'其他');
  $('#fTemp').innerHTML=Object.entries(TEMPS).map(([k,v])=>chip('temp',k,v+'飲',f.temp===k)).join('')+other('tempIn',k0(TEMPS,f.temp),'其他');
  const tp=items.find(i=>i.id===f.tea),pk=PK(tp);
@@ -911,7 +915,7 @@ $('#hMore').onclick=()=>{hShow+=20;renderHist()};
 const lKindKey=()=>(v=>Object.keys(KINDS).find(k=>KINDS[k][0]===v)||v)($('#lfrm').elements.kind.value.trim());
 $('#lfrm').elements.kind.addEventListener('input',()=>{$('#lMix').hidden=PURE(lKindKey())});
 let lEdit=null,lTags=[],lPhotos=[],lTools=[];
-function renderLTools(){$('#lTools').innerHTML=TOOLOPT.map(v=>`<button type="button" class="chip" data-ltl="${esc(v)}" aria-pressed="${lTools.includes(v)}">${esc(v)}</button>`).join('')+`<input class="num oth" id="lToolIn" value="${esc(lTools.filter(v=>!TOOLOPT.includes(v)).join('、'))}" placeholder="其他" aria-label="其他道具">`}
+function renderLTools(){$('#lTools').innerHTML=TOOLOPT.map(v=>`<button type="button" class="chip" data-ltl="${esc(v)}" aria-pressed="${lTools.includes(v)}">${esc(toolLabel(v))}</button>`).join('')+`<input class="num oth" id="lToolIn" value="${esc(lTools.filter(v=>!TOOLOPT.includes(v)).join('、'))}" placeholder="其他" aria-label="其他道具">`}
 $('#lTools').addEventListener('click',e=>{const b=e.target.closest('[data-ltl]');if(!b)return;const v=b.dataset.ltl;lTools=lTools[0]===v?[]:[v];renderLTools()});
 $('#lTools').addEventListener('change',e=>{if(e.target.id==='lToolIn'){const v=e.target.value.trim();lTools=v?[v]:lTools.filter(x=>TOOLOPT.includes(x));renderLTools()}});
 const ldlg=$('#ldlg'),lfrm=$('#lfrm');
