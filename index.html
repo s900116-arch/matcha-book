@@ -388,7 +388,7 @@ footer{padding:24px max(5vw,16px);color:#c9d6b8;background:var(--deep);font-size
 const KEY='matcha-book-v3';
 const DEF_ITEMS=[
  {id:1,name:'抹茶 仙雲の昔',jp:'30 g 鋁箔袋・石臼挽き・今日庵淡々斎宗匠御好',img:'img/senun-pack.jpg',cover:'img/senun-banner.jpg',imgSet:1,flavor:'圓潤的旨味，帶淡淡澀感（まろやかな旨みとほのかな渋み）',cat:'茶粉',st:'own',brand:'京都宇治・丸久小山園（本社工場：宇治市小倉町寺内 86）・販售 井ヶ田製茶',price:'426',grams:30,left:30,opened:'',buy:'2026-12-05・お茶の井ヶ田 仙台中央本店・¥2,052',exp:'2027-06-04',use:'宇治碾茶以石臼磨成細粉，官方標示濃茶・薄茶兩用。薄茶 2 g＋70 ml 75–80°C 單喝；濃茶 4 g＋30–40 ml 揉成鏡面茶醬。',tip:'等級最高，留給純水單喝和濃茶。包裝標示：使用前先過篩（ふるい），存放在陰涼處、避開濕氣與異味，開封後盡早喝完。開封後夾緊密封、放陰涼處，夏天約 2 週、冬天約 1 個月內喝完。'},
- {id:2,name:'抹茶 祥雲',jp:'30 g 鋁箔袋・石臼挽き',img:'img/shoun-pack.jpg',cover:'img/shoun-banner.jpg',flavor:'日常好入口的薄茶，輕鬆享受抹茶（日常的にお使いいただける抹茶）',imgSet:1,cat:'茶粉',st:'own',brand:'京都宇治・丸久小山園（槇島工場：宇治市槇島町中川原 172-4）・販售 井ヶ田製茶',price:'291',grams:30,left:30,opened:'',buy:'2026-12-02・お茶の井ヶ田 仙台中央本店・¥1,404（PayPay）',exp:'2027-06-04',use:'宇治碾茶以石臼磨成細粉，官方標示適合薄茶。日常無糖鮮抹茶拿鐵：3 g 先加 30 ml 熱水刷成濃膏，再倒入 150 ml 牛奶。',tip:'每天喝的主力粉。包裝標示：使用前先過篩（ふるい），存放在陰涼處、避開濕氣與異味，開封後盡早喝完。'},
+ {id:2,name:'抹茶 祥雲',jp:'30 g 鋁箔袋・石臼挽き',img:'img/shoun-pack.jpg',cover:'img/shoun-banner.jpg',flavor:'日常好入口的薄茶，輕鬆享受抹茶（日常的にお使いいただける抹茶）',imgSet:1,cat:'茶粉',st:'own',brand:'京都宇治・丸久小山園（槇島工場：宇治市槇島町中川原 172-4）・販售 井ヶ田製茶',price:'291',grams:30,left:30,opened:'2026-12-08',buy:'2026-12-02・お茶の井ヶ田 仙台中央本店・¥1,404（PayPay）',exp:'2027-06-04',use:'宇治碾茶以石臼磨成細粉，官方標示適合薄茶。日常無糖鮮抹茶拿鐵：3 g 先加 30 ml 熱水刷成濃膏，再倒入 150 ml 牛奶。',tip:'每天喝的主力粉。包裝標示：使用前先過篩（ふるい），存放在陰涼處、避開濕氣與異味，開封後盡早喝完。'},
  {id:3,name:'有機抹茶隨身條',jp:'8 包（每包 2 g）・有機抹茶スティック',pack:2,img:'img/sticks.jpg',imgSet:1,cat:'茶粉',st:'own',brand:'有機綠茶（國產）・有機 JAS（鹿兒島縣有機農業協會 加工 1101 號）・販售 株式会社吉村（東京）・加工 株式会社情報図書館（宮崎）',flavor:'官網：國產有機抹茶 100%，帶甜味',price:'',grams:16,left:16,opened:'',buy:'2026-12-02・プレミアム抹茶セット套組內附',exp:'2027-07-31',use:'一條 2 g＝一杯薄茶的量。搖搖杯：20 ml 常溫以下的水＋1 條，搖約 20 下成原液，再加水或牛奶。官網推薦「抹茶水」：濾網隨行瓶裝 400 ml 水，加 1～2 條搖勻。',tip:'外盒標示：賞味期限 2027 年 07 月，避開陽光直射與高溫潮濕。農藥不使用、化學肥料不使用的有機栽培；一次用完的獨立包裝，適合放包包或辦公室。'},
  {id:4,name:'迷你搖搖杯（MATCHA MINI-SHAKER）',jp:'ミニシェイカー・プレミアム抹茶セット附',img:'img/mini-shaker.jpg',imgSet:1,cat:'調飲',st:'own',brand:'株式会社吉村・プレミアム抹茶セット（お茶の井ヶ田購入）',price:'291',buy:'2026-12-02・プレミアム抹茶セット ¥1,404（套組總價，含隨身條；收據列為「その他菓子・食品」，PayPay）',exp:'',use:'說明卡「きほんの抹茶（抹茶原液）」：① 倒入 20 cc 常溫以下的水 ② 加入 2 g 抹茶（剛好一條隨身條）③ 確認蓋子確實鎖緊，搖約 20 下。原液再加水或牛奶就是一杯。',tip:'外盒標示：常溫以下的水專用，請勿使用熱水（熱湯），熱水搖晃會讓杯內壓力升高，蓋子沒鎖緊也會漏。店內海報寫 1.5 g，外盒與說明卡都寫 2 g＋20 cc，以 2 g 為準。海報建議的變化：薄茶、抹茶拿鐵、淋在香草冰淇淋上。用後馬上沖洗，避免染色。'},
  {id:5,name:'不鏽鋼茶濾網',jp:'0705 茶こし・槌目手柄・極細網',img:'img/strainer.jpg',imgSet:1,cat:'點茶',st:'own',brand:'3COINS+plus・CURRENT 系列',price:'68',buy:'2026-12-02・仙台 3COINS+plus・¥330',exp:'',use:'架在茶碗上，用茶杓輕壓抹茶粉過篩。',tip:'每次點茶都篩，泡沫會細很多。用後清水沖淨並晾乾。'},
@@ -478,6 +478,8 @@ function info(i){
 }
 
 const PATCH={1:/仙雲/,2:/祥雲/};
+function migrate18(){const it=items.find(i=>i.id===2&&/祥雲/.test(i.name||''));if(!it||(it._rev||0)>=18)return false;
+ if(!it.opened)it.opened='2026-12-08';it._rev=18;return true}
 function migrate17(){const it=items.find(i=>i.id===6&&/茶碗/.test(i.name||''));if(!it||(it._rev||0)>=17)return false;
  if(/蝦皮/.test(it.buy||''))it.buy='2026-12-04・蝦皮 UM有米優選・NT$ 428（含運）';it._rev=17;return true}
 function migrate16(){let ch=false;for(const it of items){if((it._rev||0)>=16||![6,7,8,9].includes(it.id)||!/茶碗|茶筅|茶杓/.test(it.name||''))continue;
@@ -838,7 +840,7 @@ function upgradePhotos(){if(!goodNet())return;document.querySelectorAll('svg[dat
  im.onload=()=>{if(done)return;clearTimeout(t);PHOTO_OK.add(u);swap()};im.onerror=()=>{clearTimeout(t);done=true;PHOTO_BAD.add(u)};im.src=u})}
 window.addEventListener('online',()=>{PHOTO_BAD.clear();upgradePhotos()});
 function renderAll(){if(!items.some(i=>i.id===f.tea&&num(i.left)>0)){f.tea=newForm().tea}renderHead();renderForm();renderRecent();renderCab();renderHist();renderStats();upgradePhotos()}
-loadLocal();if(migrate()|migrate2()|migrate3()|migrate4()|migrate5()|migrate6()|migrate7()|migrate8()|migrate9()|migrate10()|migrate11()|migrate12()|migrate13()|migrate14()|migrate15()|migrate16()|migrate17())cache();f=newForm();route();renderAll();setSync('local','連線中…');initDb();
+loadLocal();if(migrate()|migrate2()|migrate3()|migrate4()|migrate5()|migrate6()|migrate7()|migrate8()|migrate9()|migrate10()|migrate11()|migrate12()|migrate13()|migrate14()|migrate15()|migrate16()|migrate17()|migrate18())cache();f=newForm();route();renderAll();setSync('local','連線中…');initDb();
 }
 </script>
 <script type="module" src="firebase.js"></script>
