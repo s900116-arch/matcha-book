@@ -367,6 +367,7 @@ footer{padding:24px max(5vw,16px);color:#c9d6b8;background:var(--deep);font-size
  </div>
  <div class="faq">
   <h3 style="font-size:19px;margin-bottom:6px">常見問題</h3>
+  <details open><summary>第一次喝純抹茶覺得好苦？</summary><p>很正常，拿鐵和冰沙有牛奶和糖包住苦味。調整順序：① 水加到 70 g（同樣 2 g 粉）② 水溫降到 70～75°C，多換一次容器或靜置久一點 ③ 先吃一口和菓子再喝，這是茶道的正式喝法，苦味會變成回甘。喝不完就倒點溫牛奶變拿鐵。習慣後再開等級較高、甜味較明顯的仙雲の昔。</p></details>
   <details><summary>喝起來很苦澀？</summary><p>多半是水太燙或粉太多。水溫降到 75°C、粉量回到 2 g，再確認粉是否新鮮。</p></details>
   <details><summary>泡沫粗、很快消掉？</summary><p>改用手腕快速前後刷，不要畫圓；70 ml 左右的水量最好打。</p></details>
   <details><summary>碗底有顆粒？</summary><p>沒篩粉或調膏不足。先用少量水把粉完全壓開，再補水刷泡。</p></details>
@@ -466,6 +467,12 @@ function coverSvg(k,label){
 }
 function cover(i){const k=COVERMAP[i.cover];if(k){const ph=PHOTOS.has(i.cover)?i.cover:'';if(ph&&PHOTO_OK.has(ph))return`<div class="cover"><img src="${ph}" alt="${esc(i.name)}"></div>`;const sv=coverSvg(k,i.name);return`<div class="cover">${ph?sv.replace('<svg ',`<svg data-photo="${ph}" `):sv}</div>`}if(userPhoto(i.cover))return`<div class="cover"><img src="${esc(i.cover)}" alt="${esc(i.name)}" loading="lazy"></div>`;return''}
 
+/* 第一杯紀錄（2026-12-08 祥雲・第一次喝純抹茶） */
+function firstCup(){const t=items.find(i=>i.id===2&&/祥雲/.test(i.name||''));if(!t||t._fc)return false;const m='2026-12';
+ const L=(logs[m]=logs[m]||[]);t._fc=1;
+ if(!L.some(l=>l.date==='2026-12-08'&&l.tea===2)){L.push({id:'fc20261208',date:'2026-12-08',tea:2,teaName:t.name,kind:'usu',temp:'hot',g:2,liq:'純水',ml:55,wt:80,sugar:'無糖',sg:0,rate:2,tags:['微苦澀','茶感重'],note:'第一次喝純抹茶，好苦！下次水加到 70 g、水溫降到 70～75°C，先吃和菓子再喝。',cost:r1(perG(t)*2)});
+  if(num(t.grams))t.left=Math.max(0,r1(num(t.left)-2));if(!t.opened)t.opened='2026-12-08'}
+ return true}
 /* 茶粉狀態：低庫存、到期、開封天數、預估喝完 */
 function info(i){
  const g=num(i.grams),lf=num(i.left),d=daysTo(i.exp),o=i.opened?-daysTo(i.opened):null;
@@ -561,7 +568,7 @@ function initDb(){
     const g=snap.docs.find(d=>d.id==='gear');
     if(g){const d=g.data();items=JSON.parse(JSON.stringify(d.items||[]));presets=JSON.parse(JSON.stringify(d.presets||[]));if(MIG())put('gear',{items,presets})}else if(!seeded){seeded=true;put('gear',{items,presets})}
     const nl={};for(const d of snap.docs)if(d.id.startsWith('log-'))nl[d.id.slice(4)]=JSON.parse(JSON.stringify(d.data().logs||[]));
-    logs=nl;cache();renderAll();setSync(snap.metadata.fromCache?'slow':'cloud',snap.metadata.fromCache?'離線・顯示上次同步的資料':undefined);
+    logs=nl;if(firstCup()){put('gear',{items,presets});put('log-2026-12',{logs:logs['2026-12']})}cache();renderAll();setSync(snap.metadata.fromCache?'slow':'cloud',snap.metadata.fromCache?'離線・顯示上次同步的資料':undefined);
    },e=>{clearTimeout(timer);setSync('local','雲端連線失敗：'+(e&&e.code||''))});
   });
  };
@@ -840,7 +847,7 @@ function upgradePhotos(){if(!goodNet())return;document.querySelectorAll('svg[dat
  im.onload=()=>{if(done)return;clearTimeout(t);PHOTO_OK.add(u);swap()};im.onerror=()=>{clearTimeout(t);done=true;PHOTO_BAD.add(u)};im.src=u})}
 window.addEventListener('online',()=>{PHOTO_BAD.clear();upgradePhotos()});
 function renderAll(){if(!items.some(i=>i.id===f.tea&&num(i.left)>0)){f.tea=newForm().tea}renderHead();renderForm();renderRecent();renderCab();renderHist();renderStats();upgradePhotos()}
-loadLocal();if(migrate()|migrate2()|migrate3()|migrate4()|migrate5()|migrate6()|migrate7()|migrate8()|migrate9()|migrate10()|migrate11()|migrate12()|migrate13()|migrate14()|migrate15()|migrate16()|migrate17()|migrate18())cache();f=newForm();route();renderAll();setSync('local','連線中…');initDb();
+loadLocal();if(migrate()|migrate2()|migrate3()|migrate4()|migrate5()|migrate6()|migrate7()|migrate8()|migrate9()|migrate10()|migrate11()|migrate12()|migrate13()|migrate14()|migrate15()|migrate16()|migrate17()|migrate18())cache();if(firstCup())cache();f=newForm();route();renderAll();setSync('local','連線中…');initDb();
 }
 </script>
 <script type="module" src="firebase.js"></script>
