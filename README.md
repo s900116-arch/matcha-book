@@ -43,3 +43,7 @@
 ## 更新
 
 修改後推到 `main` 分支，GitHub Pages 約 1 分鐘後更新。若手機一直看到舊版，把 `sw.js` 裡的 `CACHE` 版本號加 1 再推送。
+
+## 改版紀錄
+
+每次更新內容見 [CHANGELOG.md](CHANGELOG.md)，網頁頁尾也可點「改版紀錄」查看。
