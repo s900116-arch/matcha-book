@@ -139,13 +139,14 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .phlist{display:flex;gap:8px;flex-wrap:wrap}.pht{position:relative;width:72px;height:72px}.pht img{width:72px;height:72px;object-fit:cover;border-radius:10px;cursor:pointer;display:block}
 .pht .x{position:absolute;top:-6px;right:-6px;width:26px;height:26px;min-height:26px;padding:0;border-radius:50%;background:#24391a;color:#fff;border:2px solid #fff;font-size:14px;line-height:1}
 .pht .cv{position:absolute;left:4px;bottom:4px;font-size:11px;background:rgba(36,57,26,.85);color:#fff;border-radius:6px;padding:1px 6px}
-.lphw{float:right;position:relative;margin:0 0 6px 10px}.lphw .n{position:absolute;right:4px;bottom:4px;font-size:12px;background:rgba(0,0,0,.6);color:#fff;border-radius:6px;padding:1px 6px;pointer-events:none}
-.lph{width:64px;height:64px;object-fit:cover;border-radius:10px;cursor:zoom-in;display:block}
+.lphw{float:right;position:relative;margin:2px 0 6px 12px}.lphw .n{position:absolute;right:4px;bottom:4px;font-size:12px;background:rgba(0,0,0,.6);color:#fff;border-radius:6px;padding:1px 6px;pointer-events:none}
+.lph{width:88px;height:88px;object-fit:cover;border-radius:10px;cursor:zoom-in;display:block}
 #zoom{padding:0;background:#111;width:min(94vw,900px);max-width:94vw;border-radius:16px}#zoom .gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}#zoom .gal img{flex:none;width:100%;max-height:78vh;object-fit:contain;scroll-snap-align:center}#zoom .gbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;color:#fff}#zoom .gbar button{min-height:40px;background:#333;color:#fff;border:0}
-.log{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:start}
+.log{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.log>div:first-child{display:flow-root}.log .d{margin-top:4px}
 .log b{font-size:16px}.log .m{font-size:13px;color:var(--mute)}.log .d{font-size:14px}.log .st{color:var(--gold);letter-spacing:1px}
-.log .tg{display:flex;flex-wrap:wrap;gap:4px;grid-column:1/-1}.log .tg span{font-size:12px;background:var(--soft);border-radius:999px;padding:2px 9px;color:var(--mute)}
-.log .a{display:flex;flex-direction:column;gap:6px}.log .a button{min-height:36px;font-size:13px;padding:0 10px}
+.log .tg{display:flex;flex-wrap:wrap;gap:4px}.log .tg span{font-size:12px;background:var(--soft);border-radius:999px;padding:2px 9px;color:var(--mute)}
+.log .a{display:flex;gap:8px;border-top:1px solid var(--line);padding-top:10px}.log .a button{flex:1;min-height:36px;font-size:13px;padding:0 8px}.log .a button[data-dl]{flex:0 0 auto;color:#a5483b}
 .empty{padding:26px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:14px}
 .ratio{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-top:24px}
 .ratio button{background:var(--soft);border:0;border-radius:14px;padding:12px 14px;text-align:left;display:grid;gap:2px;height:auto}
@@ -693,10 +694,10 @@ $('#ratios').innerHTML=RATIOS.map((r,i)=>`<button data-ri="${i}"><b>${esc(r[0])}
 $('#ratios').addEventListener('click',e=>{const b=e.target.closest('[data-ri]');if(!b)return;const r=RATIOS[+b.dataset.ri];Object.assign(f,r[2]);if(r[2].kind==='shake'){const s=items.find(i=>i.id===3&&num(i.left)>0);if(s)f.tea=3}renderForm();$('#fKind').scrollIntoView({behavior:'smooth',block:'center'});toast(`已帶入「${r[0]}」`)});
 
 const logHtml=l=>`<article class="log"><div>${(()=>{const P=photosOf(l);return P.length?`<span class="lphw"><img class="lph" src="${esc(P[0])}" alt="這杯的照片" data-gal="${esc(l.id)}" loading="lazy">${P.length>1?`<span class="n">+${P.length-1}</span>`:''}</span>`:''})()}<b>${esc(l.teaName)}</b> <span class="m">・${esc(l.date)}</span> ${l.rate?`<span class="st" aria-label="${l.rate} 顆星">${stars(l.rate)}</span>`:''}
- <div class="d">${esc(TEMPS[l.temp]||'')}${esc(KINDS[l.kind]?.[0]||'')}・茶 ${l.pack?esc(r1(l.g/l.pack))+' 包':esc(l.g)+' g'}${l.ml?`・${esc(l.liq)} ${esc(l.ml)} ml`:''}${l.wt?`・${esc(l.wt)}°C`:''}・${l.sg?esc(l.sugar)+' '+esc(l.sg)+' g':'無糖'}${l.cost?`・NT$ ${esc(Math.round(l.cost))}`:''}</div>
+ <div class="d">${esc(TEMPS[l.temp]||'')}${esc(KINDS[l.kind]?.[0]||'')}・茶 ${l.pack?esc(r1(l.g/l.pack))+' 包':esc(l.g)+' g'}${l.ml?`・${esc(l.liq)} ${esc(l.ml)}&nbsp;ml`:''}${l.wt?`・${esc(l.wt)}°C`:''}・${l.sg?esc(l.sugar)+' '+esc(l.sg)+' g':'無糖'}${l.cost?`・NT$&nbsp;${esc(Math.round(l.cost))}`:''}</div>
  ${l.note?`<div class="m">${esc(l.note)}</div>`:''}</div>
- <div class="a"><button data-again="${esc(l.id)}">再泡一杯</button><button data-edlog="${esc(l.id)}">編輯</button><button data-dl="${esc(l.id)}">刪除</button></div>
- ${l.tags&&l.tags.length?`<div class="tg">${l.tags.map(t=>`<span>#${esc(t)}</span>`).join('')}</div>`:''}</article>`;
+ ${l.tags&&l.tags.length?`<div class="tg">${l.tags.map(t=>`<span>#${esc(t)}</span>`).join('')}</div>`:''}
+ <div class="a"><button data-again="${esc(l.id)}">再泡一杯</button><button data-edlog="${esc(l.id)}">編輯</button><button data-dl="${esc(l.id)}">刪除</button></div></article>`;
 function renderRecent(){const a=allLogs().slice(0,4);$('#recent').innerHTML=a.length?a.map(logHtml).join(''):'<div class="empty">還沒有紀錄。泡完第一杯，在上面按「完成紀錄」。</div>'}
 function onLogClick(e){
  const z=e.target.closest('[data-gal]');if(z){const l=allLogs().find(x=>x.id===z.dataset.gal);if(l)openGal(photosOf(l));return}
