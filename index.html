@@ -131,7 +131,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .pre{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .pre .x{min-height:42px;min-width:36px;padding:0;margin-left:-6px;border-radius:999px;color:var(--red)}
 .savepre{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.savepre input{flex:1 1 180px;min-height:42px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--card);color:var(--ink)}
-.done{position:sticky;bottom:12px;z-index:5;display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:0 8px 24px #0002}
+.done{margin-top:18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:0 2px 8px #0001}
 .done .pri{flex:1 1 220px;font-size:17px;min-height:50px}.done span{font-size:14px;color:var(--mute)}
 @media(max-width:700px){.done{bottom:calc(80px + env(safe-area-inset-bottom))}}
 .logs{display:grid;gap:10px;margin-top:10px}
@@ -412,7 +412,7 @@ footer{padding:24px max(5vw,16px);color:#c9d6b8;background:var(--deep);font-size
  </ul></div>
 </div></section>
 </main>
-<footer>我的抹茶道具帳・一碗一碗慢慢來<br><button class="verbtn" id="verBtn">v1.6.0・改版紀錄</button></footer>
+<footer>我的抹茶道具帳・一碗一碗慢慢來<br><button class="verbtn" id="verBtn">v1.6.1・改版紀錄</button></footer>
 <dialog id="cldlg" style="padding:20px 22px"><div class="dhead"><h2 style="margin:0">改版紀錄</h2></div><div id="clBody" style="max-height:65vh;overflow:auto"></div><div class="dacts"><button type="button" class="pri" id="clClose">關閉</button></div></dialog>
 
 <div class="toast" id="toast" hidden role="status"><span id="toastT"></span><button id="toastB" hidden>復原</button></div>
@@ -521,8 +521,9 @@ function hotelFix(){const l=(logs['2026-12']||[]).find(x=>x.id==='hc20261203');i
 function hotelMilk(){let ch=false;for(const l of logs['2026-12']||[]){if(!/^hc2026120[34]$/.test(l.id)||l._mk)continue;
  if(l.liq==='鮮奶')l.liq='明治おいしい牛乳';if(!/明治おいしい牛乳/.test(l.note||''))l.note=(l.note||'')+'（鮮奶：明治おいしい牛乳，12/3 在山形 ヨークベニマル 東根店買，¥213）';l._mk=1;ch=true}return ch}
 /* 版本與改版紀錄：每次更新在最上面加一筆 */
-const VERSION='1.6.0';
+const VERSION='1.6.1';
 const CHANGELOG=[
+ ['1.6.1','2026-12-08',['「完成紀錄」按鈕改為固定在表單最下方，不再懸浮遮住內容']],
  ['1.6.0','2026-12-08',['新增「改版紀錄」，頁尾顯示目前版號']],
  ['1.5.0','2026-12-08',['沖泡紀錄加上「時間」，新增時自動帶入現在時間','歷史依日期＋時間排序（新的在前）','筆記欄依內容自動長高，不用在小框裡捲動']],
  ['1.4.0','2026-12-08',['歷史頁新增關鍵字搜尋：茶款、地點、筆記、標籤、日期、做法都能搜','多個關鍵字用空白分隔，符合文字以底色標示']],
