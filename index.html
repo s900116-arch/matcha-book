@@ -142,6 +142,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .lphw{float:right;position:relative;margin:2px 0 6px 12px}.lphw .n{position:absolute;right:4px;bottom:4px;font-size:12px;background:rgba(0,0,0,.6);color:#fff;border-radius:6px;padding:1px 6px;pointer-events:none}
 .lph{width:88px;height:88px;object-fit:cover;border-radius:10px;cursor:zoom-in;display:block}
 #zoom{padding:0;background:#111;width:min(94vw,900px);max-width:94vw;border-radius:16px}#zoom .gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}#zoom .gal img{flex:none;width:100%;max-height:78vh;object-fit:contain;scroll-snap-align:center}#zoom .gbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;color:#fff}#zoom .gbar button{min-height:40px;background:#333;color:#fff;border:0}
+.hq{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);margin:4px 0 8px}
+mark{background:#e6efc9;color:inherit;border-radius:3px;padding:0 1px}
 .log{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
 .log>div:first-child{display:flow-root}.log .d{margin-top:4px}
 .log b{font-size:16px}.log .m{font-size:13px;color:var(--mute)}.log .d{font-size:14px}.log .st{color:var(--gold);letter-spacing:1px}
@@ -269,7 +271,8 @@ dialog textarea{min-height:70px;resize:vertical}
 
 <section class="band" data-view="hist" hidden><div class="wrap">
  <h2>沖泡歷史</h2>
- <p class="lead">可以依茶款、做法篩選；每筆都能「再泡一杯」或刪除（刪除會把茶粉克數加回去）。</p>
+ <input class="hq" id="hQ" type="search" placeholder="🔍 搜尋茶款、地點、筆記、標籤、日期…" aria-label="搜尋紀錄" enterkeyhint="search">
+ <p class="lead">也可以依茶款、做法篩選；每筆都能「再泡一杯」或刪除（刪除會把茶粉克數加回去）。</p>
  <div class="tools"><select class="sel" id="hTea" aria-label="茶款"></select><select class="sel" id="hKind" aria-label="做法"></select><button id="hReset">重設</button></div>
  <div class="logs" id="hList"></div>
  <button id="hMore" style="margin-top:14px" hidden>顯示更多</button>
@@ -812,12 +815,17 @@ function renderHist(){
  const names=[...new Set(allLogs().map(l=>l.teaName))];
  ht.innerHTML='<option value="">全部茶款</option>'+names.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');ht.value=names.includes(vt)?vt:'';
  hk.innerHTML='<option value="">全部做法</option>'+Object.entries(KINDS).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');hk.value=vk;
- const L=allLogs().filter(l=>(!ht.value||l.teaName===ht.value)&&(!hk.value||l.kind===hk.value));
- $('#hList').innerHTML=L.length?L.slice(0,hShow).map(logHtml).join(''):'<div class="empty">沒有符合的紀錄</div>';
+ const words=($('#hQ').value||'').trim().toLowerCase().split(/\s+/).filter(Boolean);
+ const hay=l=>[l.teaName,l.date,l.note,(l.tags||[]).join(' '),KINDS[l.kind]?.[0],TEMPS[l.temp],l.liq,l.sugar,l.rate?l.rate+'星':''].join(' ').toLowerCase();
+ const L=allLogs().filter(l=>(!ht.value||l.teaName===ht.value)&&(!hk.value||l.kind===hk.value)&&words.every(w=>hay(l).includes(w)));
+ let html=L.slice(0,hShow).map(logHtml).join('');
+ if(words.length){const re=new RegExp('('+words.map(w=>esc(w).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','gi');html=html.replace(/>([^<]+)</g,(m,t)=>'>'+t.replace(re,'<mark>$1</mark>')+'<')}
+ $('#hList').innerHTML=L.length?(words.length?`<div class="meta">找到 ${L.length} 筆</div>`:'')+html:`<div class="empty">${words.length?'找不到含「'+esc(words.join(' '))+'」的紀錄':'沒有符合的紀錄'}</div>`;
  const mb=$('#hMore');mb.hidden=L.length<=hShow;mb.textContent=`顯示更多（還有 ${L.length-hShow} 筆）`;
 }
 $('#hTea').onchange=$('#hKind').onchange=()=>{hShow=20;renderHist()};
-$('#hReset').onclick=()=>{$('#hTea').value='';$('#hKind').value='';hShow=20;renderHist()};
+let hqT;$('#hQ').oninput=()=>{clearTimeout(hqT);hqT=setTimeout(()=>{hShow=20;renderHist()},150)};
+$('#hReset').onclick=()=>{$('#hQ').value='';$('#hTea').value='';$('#hKind').value='';hShow=20;renderHist()};
 $('#hMore').onclick=()=>{hShow+=20;renderHist()};
 
 /* 編輯紀錄 */
