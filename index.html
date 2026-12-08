@@ -135,6 +135,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .done .pri{flex:1 1 220px;font-size:17px;min-height:50px}.done span{font-size:14px;color:var(--mute)}
 @media(max-width:700px){.done{bottom:calc(80px + env(safe-area-inset-bottom))}}
 .logs{display:grid;gap:10px;margin-top:10px}
+.phbox{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.phpick{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:1px dashed var(--line);border-radius:12px;color:var(--mute);cursor:pointer;background:var(--card)}
+.phbox img{width:72px;height:72px;object-fit:cover;border-radius:10px}
+.lph{width:64px;height:64px;object-fit:cover;border-radius:10px;float:right;margin:0 0 6px 10px;cursor:zoom-in}
+#zoom{padding:0;background:transparent;box-shadow:none;width:auto;max-width:94vw}#zoom img{max-width:94vw;max-height:86vh;border-radius:14px;display:block}
 .log{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:start}
 .log b{font-size:16px}.log .m{font-size:13px;color:var(--mute)}.log .d{font-size:14px}.log .st{color:var(--gold);letter-spacing:1px}
 .log .tg{display:flex;flex-wrap:wrap;gap:4px;grid-column:1/-1}.log .tg span{font-size:12px;background:var(--soft);border-radius:999px;padding:2px 9px;color:var(--mute)}
@@ -163,6 +167,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   <div class="q"><h3>液體總量（ml）</h3><div class="chips" id="fMl"></div></div>
   <div class="q"><h3>刷茶水溫（°C）</h3><div class="chips" id="fWt"></div></div>
   <div class="q"><h3>甜度</h3><div class="chips" id="fSugar"></div><div class="chips" id="fSg" style="margin-top:8px"></div></div>
+  <div class="q"><h3>照片 <small>可不填，可以拍照或從相簿選</small></h3><div class="phbox"><label class="phpick"><input type="file" accept="image/*" id="fPhoto" hidden><span>＋ 加照片</span></label><img id="fPhPrev" alt="照片預覽" hidden><button type="button" class="chip" id="fPhDel" hidden>移除</button><span class="meta" id="fPhMsg"></span></div></div>
   <div class="q"><h3>評分與風味</h3><div class="stars" id="fStar" role="group" aria-label="評分"></div><div class="chips" id="fTags" style="margin-top:10px"></div>
    <textarea class="note" id="fNote" placeholder="筆記（可不填）：例如 40 ml 熱水先刷開，泡沫很細" style="margin-top:10px" aria-label="筆記"></textarea></div>
   <div class="done"><button class="pri" id="saveLog">完成紀錄</button><span id="doneHint"></span></div>
@@ -243,6 +248,7 @@ dialog textarea{min-height:70px;resize:vertical}
  <div class="dacts"><button type="button" id="delBtn" style="margin-right:auto;color:var(--red)">刪除</button><button type="button" id="cancel">取消</button><button class="pri" type="submit" id="okBtn">儲存</button></div>
 </form></dialog>
 
+<dialog id="zoom"><img id="zoomImg" alt="照片"></dialog>
 <dialog id="ldlg"><form id="lfrm">
  <h3 style="font-size:22px">編輯紀錄</h3>
  <div style="display:grid;gap:12px">
@@ -252,6 +258,7 @@ dialog textarea{min-height:70px;resize:vertical}
   <div class="row3"><label>水溫 °C<input name="wt" inputmode="numeric" placeholder="不用熱水填 0"></label><label>甜度<select name="sugar" id="lSugar"></select></label><label>糖 g<input name="sg" inputmode="decimal"></label></div>
   <div><span class="meta">風味</span><div class="chips" id="lTags" style="margin-top:6px"></div></div>
   <label>筆記<textarea name="note"></textarea></label>
+  <div><span class="meta">照片</span><div class="phbox" style="margin-top:6px"><label class="phpick"><input type="file" accept="image/*" id="lPhoto" hidden><span>＋ 加／換照片</span></label><img id="lPhPrev" alt="照片預覽" hidden><button type="button" class="chip" id="lPhDel" hidden>移除</button><span class="meta" id="lPhMsg"></span></div></div>
  </div>
  <div class="dacts"><button type="button" id="lCancel">取消</button><button class="pri" type="submit">儲存</button></div>
 </form></dialog>
@@ -672,23 +679,24 @@ $('#saveLog').onclick=()=>{
  const d=new Date();if(f.date==='yday')d.setDate(d.getDate()-1);
  const date=f.date==='custom'?f.custom:ymd(d),m=date.slice(0,7);
  const before={left:t.left,opened:t.opened};
- const log={id:Date.now().toString(36),date,tea:t.id,teaName:t.name,kind:f.kind,temp:f.temp,g:num(f.g),liq:f.liq,ml:num(f.ml),wt:f.wt,sugar:f.sugar,sg:f.sugar==='無糖'?0:f.sg,rate:f.rate,tags:f.tags.slice(),note:f.note.trim(),cost:r1(perG(t)*num(f.g)),...(PK(t)?{pack:PK(t)}:{})};
+ const log={id:Date.now().toString(36),date,tea:t.id,teaName:t.name,kind:f.kind,temp:f.temp,g:num(f.g),liq:f.liq,ml:num(f.ml),wt:f.wt,sugar:f.sugar,sg:f.sugar==='無糖'?0:f.sg,rate:f.rate,tags:f.tags.slice(),note:f.note.trim(),cost:r1(perG(t)*num(f.g)),...(PK(t)?{pack:PK(t)}:{}),...(f.photo?{photo:f.photo}:{})};
  if(num(t.grams))t.left=Math.max(0,r1(num(t.left)-num(f.g)));if(!t.opened)t.opened=date;
  (logs[m]=logs[m]||[]).push(log);saveItems();saveMonth(m);
- f.tags=[];f.note='';f.rate=0;$('#fNote').value='';
+ f.tags=[];f.note='';f.rate=0;$('#fNote').value='';f.photo='';showFPh();
  renderAll();
  toast(`已記錄：${t.name} ${amt(t,log.g)}${num(t.grams)&&num(t.left)<=0?'・這包喝完了！':''}`,()=>{logs[m]=logs[m].filter(x=>x.id!==log.id);Object.assign(t,before);saveItems();saveMonth(m);renderAll()});
 };
 $('#ratios').innerHTML=RATIOS.map((r,i)=>`<button data-ri="${i}"><b>${esc(r[0])}</b><span>${esc(r[1])}</span></button>`).join('');
 $('#ratios').addEventListener('click',e=>{const b=e.target.closest('[data-ri]');if(!b)return;const r=RATIOS[+b.dataset.ri];Object.assign(f,r[2]);if(r[2].kind==='shake'){const s=items.find(i=>i.id===3&&num(i.left)>0);if(s)f.tea=3}renderForm();$('#fKind').scrollIntoView({behavior:'smooth',block:'center'});toast(`已帶入「${r[0]}」`)});
 
-const logHtml=l=>`<article class="log"><div><b>${esc(l.teaName)}</b> <span class="m">・${esc(l.date)}</span> ${l.rate?`<span class="st" aria-label="${l.rate} 顆星">${stars(l.rate)}</span>`:''}
+const logHtml=l=>`<article class="log"><div>${userPhoto(l.photo)?`<img class="lph" src="${esc(l.photo)}" alt="這杯的照片" data-zoom="${esc(l.photo)}" loading="lazy">`:''}<b>${esc(l.teaName)}</b> <span class="m">・${esc(l.date)}</span> ${l.rate?`<span class="st" aria-label="${l.rate} 顆星">${stars(l.rate)}</span>`:''}
  <div class="d">${esc(TEMPS[l.temp]||'')}${esc(KINDS[l.kind]?.[0]||'')}・茶 ${l.pack?esc(r1(l.g/l.pack))+' 包':esc(l.g)+' g'}${l.ml?`・${esc(l.liq)} ${esc(l.ml)} ml`:''}${l.wt?`・${esc(l.wt)}°C`:''}・${l.sg?esc(l.sugar)+' '+esc(l.sg)+' g':'無糖'}${l.cost?`・NT$ ${esc(Math.round(l.cost))}`:''}</div>
  ${l.note?`<div class="m">${esc(l.note)}</div>`:''}</div>
  <div class="a"><button data-again="${esc(l.id)}">再泡一杯</button><button data-edlog="${esc(l.id)}">編輯</button><button data-dl="${esc(l.id)}">刪除</button></div>
  ${l.tags&&l.tags.length?`<div class="tg">${l.tags.map(t=>`<span>#${esc(t)}</span>`).join('')}</div>`:''}</article>`;
 function renderRecent(){const a=allLogs().slice(0,4);$('#recent').innerHTML=a.length?a.map(logHtml).join(''):'<div class="empty">還沒有紀錄。泡完第一杯，在上面按「完成紀錄」。</div>'}
 function onLogClick(e){
+ const z=e.target.closest('[data-zoom]');if(z){$('#zoomImg').src=z.dataset.zoom;try{$('#zoom').showModal()}catch(_){$('#zoom').setAttribute('open','')}return}
  const b=e.target.closest('button');if(!b)return;if(b.dataset.edlog){openLog(b.dataset.edlog);return}
  const id=b.dataset.again||b.dataset.dl;if(!id)return;
  const l=allLogs().find(x=>x.id===id);if(!l)return;
@@ -800,7 +808,7 @@ $('#hReset').onclick=()=>{$('#hTea').value='';$('#hKind').value='';hShow=20;rend
 $('#hMore').onclick=()=>{hShow+=20;renderHist()};
 
 /* 編輯紀錄 */
-let lEdit=null,lTags=[];
+let lEdit=null,lTags=[],lPhoto='';
 const ldlg=$('#ldlg'),lfrm=$('#lfrm');
 function openLog(id){const l=allLogs().find(x=>x.id===id);if(!l)return;lEdit=l;lTags=(l.tags||[]).slice();
  const ts=powders();if(!ts.some(t=>t.id===l.tea))ts.unshift({id:l.tea,name:l.teaName});
@@ -808,7 +816,7 @@ function openLog(id){const l=allLogs().find(x=>x.id===id);if(!l)return;lEdit=l;l
  $('#lKind').innerHTML=Object.entries(KINDS).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');
  const liqs=[...new Set([...OPT.liq,l.liq||''])].filter(Boolean);$('#lLiq').innerHTML=liqs.map(v=>`<option>${esc(v)}</option>`).join('');
  const sugs=[...new Set([...OPT.sugar,l.sugar||''])].filter(Boolean);$('#lSugar').innerHTML=sugs.map(v=>`<option>${esc(v)}</option>`).join('');
- const F=lfrm.elements;F.date.value=l.date;F.tea.value=l.tea;F.kind.value=l.kind;F.temp.value=l.temp||'hot';F.rate.value=l.rate||0;F.g.value=l.g;F.liq.value=l.liq||'';F.ml.value=l.ml||'';F.wt.value=l.wt??'';F.sugar.value=l.sugar||'無糖';F.sg.value=l.sg||'';F.note.value=l.note||'';
+ const F=lfrm.elements;F.date.value=l.date;F.tea.value=l.tea;F.kind.value=l.kind;F.temp.value=l.temp||'hot';F.rate.value=l.rate||0;F.g.value=l.g;F.liq.value=l.liq||'';F.ml.value=l.ml||'';F.wt.value=l.wt??'';F.sugar.value=l.sugar||'無糖';F.sg.value=l.sg||'';F.note.value=l.note||'';lPhoto=l.photo||'';showLPh();
  renderLTags();try{ldlg.showModal()}catch(e){ldlg.setAttribute('open','')}}
 function renderLTags(){const all=[...new Set([...OPT.tags,...lTags])];$('#lTags').innerHTML=all.map(v=>`<button type="button" class="chip" data-lt="${esc(v)}" aria-pressed="${lTags.includes(v)}">#${esc(v)}</button>`).join('')}
 $('#lTags').addEventListener('click',e=>{const b=e.target.closest('[data-lt]');if(!b)return;const v=b.dataset.lt;lTags=lTags.includes(v)?lTags.filter(x=>x!==v):[...lTags,v];renderLTags()});
@@ -818,10 +826,21 @@ lfrm.addEventListener('submit',e=>{e.preventDefault();const l=lEdit;if(!l)return
  const g=num(F.g.value);if(!(g>0)){toast('茶粉克數要大於 0');return}
  if(oldT&&num(oldT.grams))oldT.left=Math.min(num(oldT.grams),r1(num(oldT.left)+num(l.g)));
  if(newT&&num(newT.grams))newT.left=Math.max(0,r1(num(newT.left)-g));
- Object.assign(l,{date:F.date.value,tea:+F.tea.value,teaName:newT?newT.name:l.teaName,kind:F.kind.value,temp:F.temp.value,rate:+F.rate.value,g,liq:F.liq.value,ml:num(F.ml.value),wt:num(F.wt.value),sugar:F.sugar.value,sg:F.sugar.value==='無糖'?0:num(F.sg.value),tags:lTags.slice(),note:F.note.value.trim(),cost:newT?r1(perG(newT)*g):l.cost});
- if(newT&&PK(newT))l.pack=PK(newT);else delete l.pack;
+ Object.assign(l,{date:F.date.value,tea:+F.tea.value,teaName:newT?newT.name:l.teaName,kind:F.kind.value,temp:F.temp.value,rate:+F.rate.value,g,liq:F.liq.value,ml:num(F.ml.value),wt:num(F.wt.value),sugar:F.sugar.value,sg:F.sugar.value==='無糖'?0:num(F.sg.value),tags:lTags.slice(),note:F.note.value.trim(),photo:lPhoto||undefined,cost:newT?r1(perG(newT)*g):l.cost});
+ if(newT&&PK(newT))l.pack=PK(newT);else delete l.pack;if(!l.photo)delete l.photo;
  const newM=l.date.slice(0,7);if(newM!==oldM){logs[oldM]=(logs[oldM]||[]).filter(x=>x.id!==l.id);(logs[newM]=logs[newM]||[]).push(l);saveMonth(oldM)}
  saveMonth(newM);saveItems();ldlg.close();renderAll();toast('已更新紀錄')});
+/* 沖泡照片：Claude 版上傳雲端素材，否則壓成小圖存進紀錄 */
+async function takePhoto(file,msgEl){msgEl.textContent='處理照片中…';
+ try{if(assets){const c=await shrink(file,1200,.85);const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.85));const a=await assets.upload(blob);msgEl.textContent='';return '/_blob/'+a.id}
+  const c=await shrink(file,360,.72);msgEl.textContent='';return c.toDataURL('image/jpeg',.72)}catch(e){msgEl.textContent='照片無法處理，請換一張';return ''}}
+function showFPh(){const u=f.photo,im=$('#fPhPrev');im.hidden=!userPhoto(u);if(userPhoto(u))im.src=u;$('#fPhDel').hidden=!userPhoto(u)}
+function showLPh(){const im=$('#lPhPrev');im.hidden=!userPhoto(lPhoto);if(userPhoto(lPhoto))im.src=lPhoto;$('#lPhDel').hidden=!userPhoto(lPhoto)}
+$('#fPhoto').addEventListener('change',async e=>{const fl=e.target.files[0];if(!fl)return;const u=await takePhoto(fl,$('#fPhMsg'));if(u){f.photo=u;showFPh()}e.target.value=''});
+$('#fPhDel').onclick=()=>{f.photo='';showFPh()};
+$('#lPhoto').addEventListener('change',async e=>{const fl=e.target.files[0];if(!fl)return;const u=await takePhoto(fl,$('#lPhMsg'));if(u){lPhoto=u;showLPh()}e.target.value=''});
+$('#lPhDel').onclick=()=>{lPhoto='';showLPh()};
+$('#zoom').addEventListener('click',()=>$('#zoom').close());
 /* 統計 */
 function range(p,o){
  const t=new Date();t.setHours(0,0,0,0);let a,b,lab,bk=[];
