@@ -500,10 +500,12 @@ function firstCup(){const t=items.find(i=>i.id===2&&/祥雲/.test(i.name||''));i
 /* 東北旅途中的兩杯（隨身條＋搖搖杯） */
 function hotelCups(){const t=items.find(i=>i.id===3&&/隨身條/.test(i.name||''));if(!t||t._hc)return false;const m='2026-12';
  const L=(logs[m]=logs[m]||[]);t._hc=1;const base={tea:3,teaName:t.name,pack:2,g:2,sugar:'無糖',sg:0,cost:0};
- if(!L.some(l=>l.id==='hc20261203'))L.push({...base,id:'hc20261203',date:'2026-12-03',kind:'shake',temp:'',liq:'常溫水',ml:20,wt:0,tags:['旅行','飯店'],note:'東北自駕・銀山溫泉 御宿やなだ屋 別館。第一次用搖搖杯：20 cc 常溫水＋1 條，蓋緊搖約 20 下。'});
- if(!L.some(l=>l.id==='hc20261204'))L.push({...base,id:'hc20261204',date:'2026-12-04',kind:'latte',temp:'',liq:'鮮奶',ml:0,wt:0,tags:['旅行','飯店'],note:'東北自駕・藏王溫泉 名湯舎 創。搖搖杯先搖出抹茶原液（2 g＋20 cc 水），再倒進牛奶做成拿鐵。',photos:['img/cup-1204-latte.jpg','img/cup-1204-top.jpg','img/cup-1204-side.jpg']});
+ if(!L.some(l=>l.id==='hc20261203'))L.push({...base,id:'hc20261203',date:'2026-12-03',kind:'latte',temp:'',liq:'鮮奶',ml:0,wt:0,tags:['旅行','飯店'],note:'東北自駕・銀山溫泉 御宿やなだ屋 別館。第一次用搖搖杯：20 cc 常溫水＋1 條搖約 20 下成抹茶原液，再倒進鮮奶做成抹茶鮮奶。'});
+ if(!L.some(l=>l.id==='hc20261204'))L.push({...base,id:'hc20261204',date:'2026-12-04',kind:'latte',temp:'',liq:'鮮奶',ml:0,wt:0,tags:['旅行','飯店'],note:'東北自駕・藏王溫泉 名湯舎 創。搖搖杯先搖出抹茶原液（2 g＋20 cc 水），再倒進鮮奶做成抹茶鮮奶。',photos:['img/cup-1204-latte.jpg','img/cup-1204-top.jpg','img/cup-1204-side.jpg']});
  if(num(t.grams))t.left=Math.max(0,r1(num(t.left)-4));if(!t.opened)t.opened='2026-12-03';
  return true}
+function hotelFix(){const l=(logs['2026-12']||[]).find(x=>x.id==='hc20261203');if(!l||l._fx)return false;
+ if(l.kind==='shake'){l.kind='latte';l.liq='鮮奶';l.ml=0;l.note='東北自駕・銀山溫泉 御宿やなだ屋 別館。第一次用搖搖杯：20 cc 常溫水＋1 條搖約 20 下成抹茶原液，再倒進鮮奶做成抹茶鮮奶。'}l._fx=1;return true}
 /* 茶粉狀態：低庫存、到期、開封天數、預估喝完 */
 function info(i){
  const g=num(i.grams),lf=num(i.left),d=daysTo(i.exp),o=i.opened?-daysTo(i.opened):null;
@@ -599,7 +601,7 @@ function initDb(){
     const g=snap.docs.find(d=>d.id==='gear');
     if(g){const d=g.data();items=JSON.parse(JSON.stringify(d.items||[]));presets=JSON.parse(JSON.stringify(d.presets||[]));if(MIG())put('gear',{items,presets})}else if(!seeded){seeded=true;put('gear',{items,presets})}
     const nl={};for(const d of snap.docs)if(d.id.startsWith('log-'))nl[d.id.slice(4)]=JSON.parse(JSON.stringify(d.data().logs||[]));
-    logs=nl;if(firstCup()|hotelCups()){put('gear',{items,presets});put('log-2026-12',{logs:logs['2026-12']})}cache();renderAll();setSync(snap.metadata.fromCache?'slow':'cloud',snap.metadata.fromCache?'離線・顯示上次同步的資料':undefined);
+    logs=nl;if(firstCup()|hotelCups()|hotelFix()){put('gear',{items,presets});put('log-2026-12',{logs:logs['2026-12']})}cache();renderAll();setSync(snap.metadata.fromCache?'slow':'cloud',snap.metadata.fromCache?'離線・顯示上次同步的資料':undefined);
    },e=>{clearTimeout(timer);setSync('local','雲端連線失敗：'+(e&&e.code||''))});
   });
  };
@@ -926,7 +928,7 @@ function upgradePhotos(){if(!goodNet())return;document.querySelectorAll('svg[dat
  im.onload=()=>{if(done)return;clearTimeout(t);PHOTO_OK.add(u);swap()};im.onerror=()=>{clearTimeout(t);done=true;PHOTO_BAD.add(u)};im.src=u})}
 window.addEventListener('online',()=>{PHOTO_BAD.clear();upgradePhotos()});
 function renderAll(){if(!items.some(i=>i.id===f.tea&&num(i.left)>0)){f.tea=newForm().tea}renderHead();renderForm();renderRecent();renderCab();renderHist();renderStats();upgradePhotos()}
-loadLocal();if(migrate()|migrate2()|migrate3()|migrate4()|migrate5()|migrate6()|migrate7()|migrate8()|migrate9()|migrate10()|migrate11()|migrate12()|migrate13()|migrate14()|migrate15()|migrate16()|migrate17()|migrate18())cache();if(firstCup()|hotelCups())cache();f=newForm();route();renderAll();setSync('local','連線中…');initDb();
+loadLocal();if(migrate()|migrate2()|migrate3()|migrate4()|migrate5()|migrate6()|migrate7()|migrate8()|migrate9()|migrate10()|migrate11()|migrate12()|migrate13()|migrate14()|migrate15()|migrate16()|migrate17()|migrate18())cache();if(firstCup()|hotelCups()|hotelFix())cache();f=newForm();route();renderAll();setSync('local','連線中…');initDb();
 }
 </script>
 <script type="module" src="firebase.js"></script>
