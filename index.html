@@ -236,6 +236,8 @@ svg.thumb{width:52px;height:72px;border-radius:8px;background:#f2f3ef;flex:none}
 </div></section>
 
 <style>
+dialog .dtop{position:sticky;top:-1px;z-index:3;background:var(--card);display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0 8px;margin-top:-6px}
+.dx{width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;font-size:24px;line-height:1;background:var(--soft);border:1px solid var(--line);color:var(--ink);flex:none}
 dialog{border:0;border-radius:18px;padding:0;width:min(580px,94vw);max-height:90vh;background:var(--card);color:var(--ink);box-shadow:0 20px 60px #0005}
 dialog::backdrop{background:#0b1208aa}
 dialog form{padding:20px;display:grid;gap:12px}
@@ -273,7 +275,7 @@ dialog textarea[name=note],#fNote{min-height:120px;overflow:hidden;resize:none;l
 
 <dialog id="zoom"><div class="gal" id="gal"></div><div class="gbar"><button type="button" id="gPrev" aria-label="上一張">‹</button><span id="gCnt"></span><button type="button" id="gNext" aria-label="下一張">›</button><button type="button" id="gClose">關閉</button></div></dialog>
 <dialog id="ldlg"><form id="lfrm">
- <h3 style="font-size:22px">編輯紀錄</h3>
+ <div class="dtop"><h3 style="font-size:22px;margin:0">編輯紀錄</h3><button type="button" class="dx" data-close aria-label="關閉">×</button></div>
  <div style="display:grid;gap:12px">
   <div class="row2"><label>日期<input name="date" type="date" required></label><label>時間<input name="time" type="time"></label></div>
   <label>茶款<select name="tea" id="lTea"></select></label>
@@ -287,7 +289,7 @@ dialog textarea[name=note],#fNote{min-height:120px;overflow:hidden;resize:none;l
    <label>液體量 ml<span class="step"><button type="button" data-d="-10" aria-label="減少">−</button><input name="ml" inputmode="numeric"><button type="button" data-d="10" aria-label="增加">＋</button></span></label>
   </div>
   <div class="ef"><span class="meta">甜度</span><div class="chips" data-cf="sugar"></div><input type="hidden" name="sugar"></div>
-  <label>糖 g<span class="step"><button type="button" data-d="-1" aria-label="減少">−</button><input name="sg" inputmode="decimal"><button type="button" data-d="1" aria-label="增加">＋</button></span></label>
+  <label id="lSgQ">糖 g<span class="step"><button type="button" data-d="-1" aria-label="減少">−</button><input name="sg" inputmode="decimal"><button type="button" data-d="1" aria-label="增加">＋</button></span></label>
   <div class="ef"><span class="meta">評分</span><div class="chips" data-cf="rate"></div><input type="hidden" name="rate"></div>
   <div><span class="meta">風味</span><div class="chips" id="lTags" style="margin-top:6px"></div></div>
   <label>筆記<textarea name="note"></textarea></label>
@@ -435,7 +437,7 @@ footer{padding:24px max(5vw,16px);color:#c9d6b8;background:var(--deep);font-size
  </ul></div>
 </div></section>
 </main>
-<footer>我的抹茶道具帳・一碗一碗慢慢來<br><button class="verbtn" id="verBtn">v1.15.0・改版紀錄</button></footer>
+<footer>我的抹茶道具帳・一碗一碗慢慢來<br><button class="verbtn" id="verBtn">v1.15.1・改版紀錄</button></footer>
 <dialog id="cldlg" style="padding:20px 22px"><div class="dhead"><h2 style="margin:0">改版紀錄</h2></div><div id="clBody" style="max-height:65vh;overflow:auto"></div><div class="dacts"><button type="button" class="pri" id="clClose">關閉</button></div></dialog>
 
 <div class="toast" id="toast" hidden role="status"><span id="toastT"></span><button id="toastB" hidden>復原</button></div>
@@ -546,8 +548,9 @@ function hotelFix(){const l=(logs['2026-12']||[]).find(x=>x.id==='hc20261203');i
 function hotelMilk(){let ch=false;for(const l of logs['2026-12']||[]){if(!/^hc2026120[34]$/.test(l.id)||l._mk)continue;
  if(l.liq==='鮮奶')l.liq='明治おいしい牛乳';if(!/明治おいしい牛乳/.test(l.note||''))l.note=(l.note||'')+'（鮮奶：明治おいしい牛乳，12/3 在山形 ヨークベニマル 東根店買，¥213）';l._mk=1;ch=true}return ch}
 /* 版本與改版紀錄：每次更新在最上面加一筆 */
-const VERSION='1.15.0';
+const VERSION='1.15.1';
 const CHANGELOG=[
+ ['1.15.1','2026-12-09 02:25',['編輯紀錄選「無糖」時隱藏糖量欄並清空','編輯視窗右上角加 × 關閉按鈕（捲動時固定在上方）','所有彈出視窗點框外空白處即可關閉']],
  ['1.15.0','2026-12-09 02:20',['編輯紀錄的做法、溫度、刷茶水溫、調飲液體、甜度改為點選按鈕＋「其他」，電腦與手機都能直接選，不再用下拉箭頭','茶粉、刷茶水量、液體量、糖量旁加 −／＋ 按鈕（0.1 g、5 ml、10 ml、1 g）','評分改為點星星按鈕','編輯時基底液體選「無」自動隱藏液體量']],
  ['1.14.0','2026-12-09 01:48',['風味標籤擴充並依「正向口感茶韻 → 茶奶比例 → 微調參考」排列：新增不苦不澀、旨味飽滿、草本清香、茶奶平衡、偏苦、奶味偏重；保留「其他」自訂']],
  ['1.13.0','2026-12-09 01:45',['做法自動預設：薄茶 2 g＋65 ml／70°、濃茶 4 g＋35 ml／80°（熱飲、隱藏調飲液體）；抹茶鮮奶 2.5 g＋35 ml／75°＋鮮奶 150 ml、特調 2 g＋35 ml／70°＋氣泡水 180 ml（冰飲）；甜點 3 g＋20 ml 常溫、液體「無」','切換做法一律帶入「專業抹茶組」與「無糖」','道具選搖搖杯自動切為常溫、20 ml、冰飲，避免熱水搖晃','基底液體選「無」時自動隱藏液體量','刷茶水量新增 65 ml 按鈕；甜度選非無糖時預設帶入 5 g；液體量「其他」欄為 0 或預設值時保持空白']],
@@ -938,11 +941,14 @@ $('#lfrm').elements.kind.addEventListener('input',()=>{$('#lMix').hidden=PURE(lK
 const CF={rate:()=>['0','1','2','3','4','5'],kind:()=>KIND_ORDER.map(k=>KINDS[k][0]),temp:()=>['熱','溫','冰'],wt:()=>['常溫','60','65','70','75','80','85'],liq:()=>OPT.liq,sugar:()=>OPT.sugar};
 function renderCF(n){const box=document.querySelector(`#lfrm [data-cf="${n}"]`);if(!box)return;const h=$('#lfrm').elements[n],v=String(h.value??''),os=CF[n]().map(String);
  box.innerHTML=os.map(o=>`<button type="button" class="chip" data-cv="${esc(o)}" aria-pressed="${o===v}">${esc(n==='rate'?(o==='0'?'未評分':'★'.repeat(+o)):n==='wt'&&o!=='常溫'?o+'°':o)}</button>`).join('')+(n==='rate'?'':`<input class="num oth" data-co="${n}" value="${os.includes(v)?'':esc(v)}" placeholder="其他" aria-label="其他">`);
- if(n==='kind')$('#lMix').hidden=PURE(lKindKey());if(n==='liq'){const q=$('#lfrm').elements.ml.closest('label');if(q)q.hidden=v==='無'}}
+ if(n==='kind')$('#lMix').hidden=PURE(lKindKey());if(n==='sugar'){const q=$('#lSgQ');if(q)q.hidden=v==='無糖'||v==='';if(v==='無糖')$('#lfrm').elements.sg.value=''}if(n==='liq'){const q=$('#lfrm').elements.ml.closest('label');if(q)q.hidden=v==='無'}}
 const renderCFs=()=>Object.keys(CF).forEach(renderCF);
 $('#lfrm').addEventListener('click',e=>{const c=e.target.closest('[data-cv]');if(c){const n=c.closest('[data-cf]').dataset.cf;$('#lfrm').elements[n].value=c.dataset.cv;renderCF(n);return}
  const b=e.target.closest('.step button');if(b){const inp=b.parentElement.querySelector('input'),d=+b.dataset.d,dec=String(d).includes('.')?1:0;inp.value=String(Math.max(0,+(num(inp.value)+d).toFixed(dec)))}});
 $('#lfrm').addEventListener('change',e=>{const o=e.target.dataset&&e.target.dataset.co;if(o){const v=e.target.value.trim();if(v){$('#lfrm').elements[o].value=v;renderCF(o)}}});
+/* 對話框：右上角 × 或點框外就關閉 */
+document.addEventListener('click',e=>{const x=e.target.closest('[data-close]');if(x){x.closest('dialog').close();return}
+ const d=e.target;if(d.tagName==='DIALOG'&&d.open){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}});
 let lEdit=null,lTags=[],lPhotos=[],lTools=[];
 function renderLTools(){$('#lTools').innerHTML=TOOLOPT.map(v=>`<button type="button" class="chip" data-ltl="${esc(v)}" aria-pressed="${lTools.includes(v)}">${esc(toolLabel(v))}</button>`).join('')+`<input class="num oth" id="lToolIn" value="${esc(lTools.filter(v=>!TOOLOPT.includes(v)).join('、'))}" placeholder="其他" aria-label="其他道具">`}
 $('#lTools').addEventListener('click',e=>{const b=e.target.closest('[data-ltl]');if(!b)return;const v=b.dataset.ltl;lTools=lTools[0]===v?[]:[v];renderLTools()});
