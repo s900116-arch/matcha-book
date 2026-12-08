@@ -46,4 +46,4 @@
 
 ## 改版紀錄
 
-每次更新內容見 [CHANGELOG.md](CHANGELOG.md)，網頁頁尾也可點「改版紀錄」查看。
+每次更新內容見 [CHANGELOG-變更紀錄.md](CHANGELOG-變更紀錄.md)，功能總覽見 [FEATURES-功能總覽.md](FEATURES-功能總覽.md)，網頁頁尾也可點「改版紀錄」查看。
