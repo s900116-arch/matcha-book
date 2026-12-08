@@ -275,7 +275,7 @@ dialog textarea[name=note],#fNote{min-height:120px;overflow:hidden;resize:none;l
 
 <dialog id="zoom"><div class="gal" id="gal"></div><div class="gbar"><button type="button" id="gPrev" aria-label="上一張">‹</button><span id="gCnt"></span><button type="button" id="gNext" aria-label="下一張">›</button><button type="button" id="gClose">關閉</button></div></dialog>
 <dialog id="ldlg"><form id="lfrm">
- <div class="dtop"><h3 style="font-size:22px;margin:0">編輯紀錄</h3><button type="button" class="dx" data-close aria-label="關閉">×</button></div>
+ <div class="dtop"><h3 style="font-size:22px;margin:0">編輯紀錄</h3><button type="button" class="dx" data-close aria-label="關閉" autofocus>×</button></div>
  <div style="display:grid;gap:12px">
   <div class="row2"><label>日期<input name="date" type="date" required></label><label>時間<input name="time" type="time"></label></div>
   <label>茶款<select name="tea" id="lTea"></select></label>
@@ -437,7 +437,7 @@ footer{padding:24px max(5vw,16px);color:#c9d6b8;background:var(--deep);font-size
  </ul></div>
 </div></section>
 </main>
-<footer>我的抹茶道具帳・一碗一碗慢慢來<br><button class="verbtn" id="verBtn">v1.15.1・改版紀錄</button></footer>
+<footer>我的抹茶道具帳・一碗一碗慢慢來<br><button class="verbtn" id="verBtn">v1.15.2・改版紀錄</button></footer>
 <dialog id="cldlg" style="padding:20px 22px"><div class="dhead"><h2 style="margin:0">改版紀錄</h2></div><div id="clBody" style="max-height:65vh;overflow:auto"></div><div class="dacts"><button type="button" class="pri" id="clClose">關閉</button></div></dialog>
 
 <div class="toast" id="toast" hidden role="status"><span id="toastT"></span><button id="toastB" hidden>復原</button></div>
@@ -548,8 +548,9 @@ function hotelFix(){const l=(logs['2026-12']||[]).find(x=>x.id==='hc20261203');i
 function hotelMilk(){let ch=false;for(const l of logs['2026-12']||[]){if(!/^hc2026120[34]$/.test(l.id)||l._mk)continue;
  if(l.liq==='鮮奶')l.liq='明治おいしい牛乳';if(!/明治おいしい牛乳/.test(l.note||''))l.note=(l.note||'')+'（鮮奶：明治おいしい牛乳，12/3 在山形 ヨークベニマル 東根店買，¥213）';l._mk=1;ch=true}return ch}
 /* 版本與改版紀錄：每次更新在最上面加一筆 */
-const VERSION='1.15.1';
+const VERSION='1.15.2';
 const CHANGELOG=[
+ ['1.15.2','2026-12-09 02:28',['打開「編輯紀錄」不再自動跳出日期選擇器']],
  ['1.15.1','2026-12-09 02:25',['編輯紀錄選「無糖」時隱藏糖量欄並清空','編輯視窗右上角加 × 關閉按鈕（捲動時固定在上方）','所有彈出視窗點框外空白處即可關閉']],
  ['1.15.0','2026-12-09 02:20',['編輯紀錄的做法、溫度、刷茶水溫、調飲液體、甜度改為點選按鈕＋「其他」，電腦與手機都能直接選，不再用下拉箭頭','茶粉、刷茶水量、液體量、糖量旁加 −／＋ 按鈕（0.1 g、5 ml、10 ml、1 g）','評分改為點星星按鈕','編輯時基底液體選「無」自動隱藏液體量']],
  ['1.14.0','2026-12-09 01:48',['風味標籤擴充並依「正向口感茶韻 → 茶奶比例 → 微調參考」排列：新增不苦不澀、旨味飽滿、草本清香、茶奶平衡、偏苦、奶味偏重；保留「其他」自訂']],
@@ -961,7 +962,7 @@ function openLog(id){const l=allLogs().find(x=>x.id===id);if(!l)return;lEdit=l;l
  const liqs=[...new Set([...OPT.liq,l.liq||''])].filter(Boolean);
  const sugs=[...new Set([...OPT.sugar,l.sugar||''])].filter(Boolean);
  const F=lfrm.elements;F.date.value=l.date;F.time.value=l.time||'';F.tea.value=l.tea;F.kind.value=kindName(l.kind);F.temp.value=tempName(l.temp||'hot');F.rate.value=l.rate||0;F.g.value=l.g;F.wml.value=l.wml??'';F.liq.value=l.liq||'';F.ml.value=l.ml||'';F.wt.value=l.wt==null||l.wt===''?'':(num(l.wt)?l.wt:'常溫');F.sugar.value=l.sugar||'無糖';F.sg.value=l.sg||'';F.note.value=l.note||'';lPhotos=photosOf(l).slice();showLPh();
- renderLTags();try{ldlg.showModal()}catch(e){ldlg.setAttribute('open','')}requestAnimationFrame(()=>grow(lfrm.elements.note))}
+ renderLTags();try{ldlg.showModal()}catch(e){ldlg.setAttribute('open','')};setTimeout(()=>{const a=document.activeElement;if(a&&a.matches('input,textarea,select'))a.blur()},0);requestAnimationFrame(()=>grow(lfrm.elements.note))}
 function renderLTags(){const all=[...new Set([...OPT.tags,...lTags])];$('#lTags').innerHTML=all.map(v=>`<button type="button" class="chip" data-lt="${esc(v)}" aria-pressed="${lTags.includes(v)}">#${esc(v)}</button>`).join('')+`<input class="num oth" id="lTagIn" placeholder="其他" aria-label="其他風味">`}
 $('#lTags').addEventListener('change',e=>{if(e.target.id==='lTagIn'){for(const t of splitTxt(e.target.value.replace(/#/g,'')))if(!lTags.includes(t))lTags.push(t);renderLTags()}});
 $('#lTags').addEventListener('click',e=>{const b=e.target.closest('[data-lt]');if(!b)return;const v=b.dataset.lt;lTags=lTags.includes(v)?lTags.filter(x=>x!==v):[...lTags,v];renderLTags()});
