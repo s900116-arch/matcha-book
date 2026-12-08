@@ -121,10 +121,6 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{min-height:42px;border-radius:999px;padding:0 15px;font-size:15px}
 .chip[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
-.chip.rc{border-color:var(--leaf);border-width:2px}
-.chip.rc[aria-pressed=false]::after{content:'建議';font-size:10px;color:var(--leaf);margin-left:4px;vertical-align:super}
-.rec{background:var(--soft);border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;margin-top:6px}
-.rec #recTxt{flex:1;min-width:200px}.rec b{color:var(--deep)}.rec button{min-height:38px;font-size:14px}
 .chip.ghost{border-style:dashed;color:var(--mute)}
 .tea{border-radius:14px;padding:10px 14px;text-align:left;display:grid;gap:2px;min-width:150px}
 .tea b{font-size:15px}.tea span{font-size:13px;color:var(--mute)}.tea[aria-pressed=true] span{color:#d4e2c2}
@@ -181,7 +177,6 @@ mark{background:#e6efc9;color:inherit;border-radius:3px;padding:0 1px}
   <div class="q"><h3>道具 <small>單選</small></h3><div class="chips" id="fTools"></div></div>
   <h3 class="sec">② 怎麼泡</h3>
   <div class="q"><h3>做法</h3><div class="chips" id="fKind"></div></div>
-  <div class="rec" id="recBox"><div id="recTxt"></div><button type="button" id="recApply">套用建議</button></div>
   <div class="q"><h3>溫度</h3><div class="chips" id="fTemp"></div></div>
   <div class="q"><h3>茶粉克數 <small id="costHint"></small></h3><div class="chips" id="fG"></div></div>
   <div class="q"><h3>刷茶水量（ml） <small>刷開抹茶用的水</small></h3><div class="chips" id="fWml"></div></div>
@@ -430,7 +425,7 @@ footer{padding:24px max(5vw,16px);color:#c9d6b8;background:var(--deep);font-size
  </ul></div>
 </div></section>
 </main>
-<footer>我的抹茶道具帳・一碗一碗慢慢來<br><button class="verbtn" id="verBtn">v1.12.0・改版紀錄</button></footer>
+<footer>我的抹茶道具帳・一碗一碗慢慢來<br><button class="verbtn" id="verBtn">v1.12.1・改版紀錄</button></footer>
 <dialog id="cldlg" style="padding:20px 22px"><div class="dhead"><h2 style="margin:0">改版紀錄</h2></div><div id="clBody" style="max-height:65vh;overflow:auto"></div><div class="dacts"><button type="button" class="pri" id="clClose">關閉</button></div></dialog>
 
 <div class="toast" id="toast" hidden role="status"><span id="toastT"></span><button id="toastB" hidden>復原</button></div>
@@ -450,11 +445,11 @@ const DEF_ITEMS=[
  {id:9,name:'竹茶杓',jp:'茶杓・茶撥',img:'img/set-scoop.jpg',imgSet:1,cat:'點茶',st:'own',brand:'四件組內含',price:'',buy:'同四件組',exp:'',use:'舀粉用，一匙約 1 g；薄茶 2 匙、濃茶 4 匙。賣場說明：竹製弧形，取茶、分茶精準不浪費。',tip:'用乾布擦拭，不要泡水。'}
 ];
 const ST={own:'已入手',ship:'運送中',want:'想入手'},CYC={own:'ship',ship:'want',want:'own'};
-const KINDS={latte:['抹茶鮮奶',{g:2.5,wml:35,ml:150,liq:'鮮奶',wt:75,temp:'ice'}],usu:['薄茶',{g:2,wml:70,ml:0,liq:'',wt:70,temp:'hot'}],koi:['濃茶',{g:4,wml:35,ml:0,liq:'',wt:80,temp:'hot'}],shake:['搖搖抹茶',{g:2,wml:20,ml:150,liq:'鮮奶',wt:0,temp:'ice'}],mix:['特調',{g:2,wml:30,ml:150,liq:'氣泡水',wt:70,temp:'ice'}],other:['甜點',{g:3,wml:0,ml:0,liq:'無',wt:0,temp:'hot'}]};
+const KINDS={latte:['抹茶鮮奶',{g:3,wml:30,ml:150,liq:'鮮奶',wt:75,temp:'ice'}],usu:['薄茶',{g:2,wml:70,ml:0,liq:'',wt:70,temp:'hot'}],koi:['濃茶',{g:4,wml:35,ml:0,liq:'',wt:80,temp:'hot'}],shake:['搖搖抹茶',{g:2,wml:20,ml:150,liq:'鮮奶',wt:0,temp:'ice'}],mix:['特調',{g:2,wml:30,ml:200,liq:'氣泡水',wt:70,temp:'ice'}],other:['甜點',{g:3,wml:0,ml:0,liq:'無',wt:0,temp:'hot'}]};
 const KIND_ORDER=['usu','koi','latte','mix','other'];
 const PURE=k=>k==='usu'||k==='koi';
 const TEMPS={ice:'冰',hot:'熱',warm:'溫'};
-const OPT={wml:[0,20,30,35,40,45,55,60,70],g:[1.5,1.8,2,2.5,3,3.5,4,5,6],liq:['鮮奶','燕麥奶','純水','豆奶','氣泡水','無'],ml:[35,70,100,150,180,200,250],wt:[0,60,65,70,75,80,85],sugar:['無糖','和三盆','三溫糖','蔗糖','赤藻糖醇','黑糖'],sg:[3,4,5,8,10],tags:['回甘','順口','鮮甜','奶香濃郁','海苔香','堅果香','刷泡綿密','微苦澀','茶感重','偏淡','有結塊']};
+const OPT={wml:[0,20,30,35,40,45,55,60,70],g:[1.5,1.8,2,2.5,3,3.5,4,5,6],liq:['鮮奶','燕麥奶','純水','豆奶','氣泡水','無'],ml:[35,70,100,150,180,200,250],wt:[0,60,65,70,75,80,85],sugar:['無糖','和三盆','三溫糖','蔗糖','赤藻糖醇','黑糖'],sg:[3,5,8,10],tags:['回甘','順口','鮮甜','奶香濃郁','海苔香','堅果香','刷泡綿密','微苦澀','茶感重','偏淡','有結塊']};
 const RATIOS=[['抹茶水（官網推薦）','隨身條 1～2 條＋水 400 ml，用濾網隨行瓶搖勻',{kind:'mix',tools:['搖搖杯'],g:2,wml:400,ml:0,liq:'無',wt:0,temp:'ice'}],['經典抹茶鮮奶','3 g＋30 ml 80°C 熱水刷開＋鮮奶 150 ml',{kind:'latte',g:3,wml:30,ml:150,liq:'鮮奶',wt:80,temp:'ice'}],['日式標準薄茶','2 g＋75–80°C 純水 70 ml',{kind:'usu',g:2,wml:70,ml:0,liq:'',wt:78,temp:'hot'}],['鏡面濃茶','4 g＋80°C 純水 30–40 ml，慢慢揉',{kind:'koi',g:4,wml:35,ml:0,liq:'',wt:80,temp:'hot'}],['搖搖抹茶原液','2 g（一條隨身條）＋常溫以下的水 20 ml，搖 20 下，再加水或牛奶；不可用熱水',{kind:'latte',tools:['搖搖杯'],g:2,wml:20,ml:150,liq:'鮮奶',wt:0,temp:'ice'}]];
 const PAL=['#3f6d1c','#9cc94a','#c9a227','#c8442f','#6b8f71','#8a6d3b'];
 let items=[],logs={},presets=[],cabF='all',editing=null,mode='edit',f=null,col=null,seeded=false,per='month',off=0,hShow=20;
@@ -541,9 +536,10 @@ function hotelFix(){const l=(logs['2026-12']||[]).find(x=>x.id==='hc20261203');i
 function hotelMilk(){let ch=false;for(const l of logs['2026-12']||[]){if(!/^hc2026120[34]$/.test(l.id)||l._mk)continue;
  if(l.liq==='鮮奶')l.liq='明治おいしい牛乳';if(!/明治おいしい牛乳/.test(l.note||''))l.note=(l.note||'')+'（鮮奶：明治おいしい牛乳，12/3 在山形 ヨークベニマル 東根店買，¥213）';l._mk=1;ch=true}return ch}
 /* 版本與改版紀錄：每次更新在最上面加一筆 */
-const VERSION='1.12.0';
+const VERSION='1.12.1';
 const CHANGELOG=[
- ['1.12.0','2026-12-09 01:45',['「怎麼泡」新增泡法建議框：依做法（與搖搖杯）顯示推薦克數、水量、水溫、液體與手法，可一鍵「套用建議」','推薦的按鈕加上綠框與「建議」小字，一眼看出適合的選項','改茶粉克數時自動換算刷茶水量（薄茶約 1:35、濃茶約 1:9、鮮奶／特調約 1:13），自己點過水量就不再自動改','選甜度自動帶入建議糖量：和三盆、三溫糖、黑糖 4 g，蔗糖、赤藻糖醇 5 g','預設微調：抹茶鮮奶 2.5 g＋35 ml、特調液體 150 ml；改回專業抹茶組時恢復該做法水溫與水量']],
+ ['1.12.1','2026-12-09 01:38',['取消 v1.12.0 的泡法建議框、「建議」標記與自動換算，恢復為 v1.11.0 的記一杯行為']],
+ ['1.12.0','2026-12-09 01:36',['（已於 v1.12.1 取消）泡法建議框、推薦標記、克數自動換算水量、甜度自動帶糖量']],
  ['1.11.0','2026-12-09 01:35',['刷茶水溫按鈕改為：常溫、60、65、70、75、80、85＋其他（非熱水一律稱「常溫」）','切換做法自動帶入水溫：薄茶 70°、濃茶 80°、抹茶鮮奶 75°、特調 70°、甜點常溫；道具選搖搖杯自動帶入常溫','編輯視窗水溫可選或輸入「常溫」，卡片無熱水時顯示「常溫」']],
  ['1.10.1','2026-12-09 01:30',['液體量為 0 或已選預設按鈕時，「其他」輸入框保持空白；只有自訂數值才顯示並選中']],
  ['1.10.0','2026-12-09 01:25',['做法選項改為：薄茶、濃茶、抹茶鮮奶、特調、甜點＋其他（取消「搖搖抹茶」，搖搖杯改在道具區選；「甜點／其他」改名「甜點」）','薄茶／濃茶自動帶入專業抹茶組並隱藏調飲液體；抹茶鮮奶／特調顯示調飲液體；甜點預設無液體','舊紀錄的「搖搖抹茶」名稱保留，歷史篩選會列出舊紀錄用過的做法','常用黃金比例的搖搖杯配方改為「抹茶鮮奶／特調＋搖搖杯」','甜度選項確認為：無糖、和三盆、三溫糖、蔗糖、赤藻糖醇、黑糖＋其他']],
@@ -723,22 +719,6 @@ const brewTxt=l=>{let t='';const w=l.wml;
 function wmlFix(){let ch=false;for(const l of Object.values(logs).flat()){if('wml' in l)continue;
  if(/^hc2026120[34]$/.test(l.id)){l.wml=20;l.wt=0}else if(PURE(l.kind)){l.wml=num(l.ml)||null;l.ml=0;l.liq=''}else l.wml=null;ch=true}
  for(const p of presets){if(!('wml' in p)){if(PURE(p.kind)){p.wml=p.ml;p.ml=0;p.liq=''}else p.wml=KINDS[p.kind]?.[1].wml??null;ch=true}}return ch}
-/* 泡法建議：依做法與道具給出推薦範圍，並在按鈕上標「建議」 */
-const SGREC={和三盆:4,三溫糖:4,蔗糖:5,赤藻糖醇:5,黑糖:4};
-const REC={
- usu:{g:[1.8,2],wml:[60,70],wt:[70,75,80],sugar:['無糖'],t:'<b>薄茶</b>：茶 1.8–2 g＋60–70 ml、70–80°C；茶筅 M 字快刷 15–20 秒，起細綿泡。怕苦先用 70°C。'},
- koi:{g:[3.5,4],wml:[30,35,40],wt:[80],sugar:['無糖'],t:'<b>濃茶</b>：茶 3.5–4 g＋30–40 ml、80°C；先少量水慢慢揉開，不打泡，呈濃稠光澤。'},
- latte:{g:[2,2.5,3],wml:[30,35,40],wt:[70,75],liq:['鮮奶','燕麥奶'],ml:[150,180],sugar:['無糖','和三盆'],t:'<b>抹茶鮮奶</b>：茶 2–3 g＋30–40 ml、70–75°C 刷開成濃茶液，再加鮮奶 150–180 ml；甜味建議和三盆 3–5 g。'},
- mix:{g:[2],wml:[30],wt:[70],liq:['氣泡水','純水'],ml:[150,180],sugar:['無糖','蔗糖'],t:'<b>特調</b>：茶 2 g＋30 ml、70°C 刷開，倒入冰塊與氣泡水 150 ml；可加檸檬或少量蔗糖。'},
- other:{g:[3],sugar:['無糖'],t:'<b>甜點</b>：一般用 2–3 g 撒粉或拌入，不需要刷茶水。'}};
-const SHAKEREC={wml:[20],wt:[0],t:'<b>搖搖杯</b>：一條 2 g＋常溫或冷水 20 ml，蓋緊搖約 20 下成原液，再加牛奶或水；不可用熱水。'};
-function curRec(){const r=REC[f.kind];if(!r)return null;return (f.tools||[])[0]==='搖搖杯'?{...r,...SHAKEREC,t:SHAKEREC.t+'<br>'+r.t}:r}
-function autoWml(){if(f.wmlUser||(f.tools||[])[0]==='搖搖杯')return;const g=num(f.g),k=f.kind;
- const near=x=>OPT.wml.slice().sort((a,b)=>Math.abs(a-x)-Math.abs(b-x))[0];
- if(k==='usu')f.wml=near(g*35);else if(k==='koi')f.wml=near(g*8.75);else if(k==='latte'||k==='mix')f.wml=near(g*13)}
-function markRec(){const r=curRec();$('#recBox').hidden=!r;if(!r)return;$('#recTxt').innerHTML=r.t;
- const M={fG:'g',fWml:'wml',fWt:'wt',fLiq:'liq',fMl:'ml',fSugar:'sugar'};
- for(const[id,k]of Object.entries(M)){const vs=(r[k]||[]).map(String);for(const b of document.querySelectorAll('#'+id+' .chip'))b.classList.toggle('rc',vs.includes(String(b.dataset.v)))}}
 const chip=(k,v,label,on,cls='')=>`<button class="chip ${cls}" data-k="${k}" data-v="${esc(v)}" aria-pressed="${on}">${esc(label)}</button>`;
 function renderForm(){
  $('#fPre').innerHTML=presets.map((p,ix)=>chip('pre',ix,p.name,false)+`<button class="x" data-k="predel" data-v="${ix}" aria-label="刪除配方 ${esc(p.name)}">×</button>`).join('')+chip('presave','1','＋ 存目前配方',false,'ghost');
@@ -763,20 +743,17 @@ function renderForm(){
  $('#costHint').textContent=c?`這杯茶粉成本約 NT$ ${Math.round(c)}`:'';
  $('#saveLog').textContent=`完成紀錄（扣除 ${amt(tp,f.g)}）`;
  $('#doneHint').textContent=t?`${t.name}・${tempName(f.temp)}${kindName(f.kind)}${num(f.g)>num(t.left)?`・剩 ${amt(t,t.left)}，不夠這杯`:''}`:'請先選茶款';
- markRec();
 }
 $('#form').addEventListener('click',e=>{
  const b=e.target.closest('[data-k]');if(!b)return;
  const k=b.dataset.k,v=b.dataset.v;
  if(k==='tea'){f.tea=+v;const pt=items.find(i=>i.id===f.tea);if(PK(pt)&&f.g%PK(pt))f.g=PK(pt)}
- else if(k==='kind'){f.kind=v;Object.assign(f,KINDS[v][1]);f.tools=toolsFor(v);f.wmlUser=0}
- else if(k==='tools'){f.tools=(f.tools||[])[0]===v?[]:[v];if(f.tools[0]==='搖搖杯'){f.wt=0;f.wml=20;f.wmlUser=0}else if(v==='專業抹茶組'&&KINDS[f.kind]){f.wt=KINDS[f.kind][1].wt;f.wml=KINDS[f.kind][1].wml}}
- else if(k==='g'){f.g=+v;autoWml()}
- else if(k==='wml'){f.wml=+v;f.wmlUser=1}
- else if(['ml','wt','sg'].includes(k))f[k]=+v;
+ else if(k==='kind'){f.kind=v;Object.assign(f,KINDS[v][1]);f.tools=toolsFor(v)}
+ else if(k==='tools'){f.tools=(f.tools||[])[0]===v?[]:[v];if(f.tools[0]==='搖搖杯')f.wt=0}
+ else if(['g','wml','ml','wt','sg'].includes(k))f[k]=+v;
  else if(k==='rate')f.rate=f.rate===+v?0:+v;
  else if(k==='tags')f.tags=f.tags.includes(v)?f.tags.filter(x=>x!==v):[...f.tags,v];
- else if(k==='sugar'){f.sugar=v;f.sg=v==='無糖'?0:(SGREC[v]||f.sg||5)}
+ else if(k==='sugar'){f.sugar=v;f.sg=v==='無糖'?0:(f.sg||5)}
  else if(k==='pre'){const p=presets[+v];if(p){const ok=items.some(i=>i.id===p.tea&&num(i.left)>0);Object.assign(f,{...p,tea:ok?p.tea:f.tea});delete f.name;toast(`已套用「${p.name}」`)}}
  else if(k==='predel'){const ix=+v,p=presets[ix];presets.splice(ix,1);saveItems();toast(`已刪除配方「${p.name}」`,()=>{presets.splice(ix,0,p);saveItems();renderForm()})}
  else if(k==='presave'){$('#preBox').hidden=false;const t=items.find(i=>i.id===f.tea);$('#preName').value=(t?t.name.replace('抹茶 ',''):'')+tempName(f.temp)+kindName(f.kind);$('#preName').focus();return}
@@ -784,13 +761,11 @@ $('#form').addEventListener('click',e=>{
  renderForm();
 });
 $('#preSave').onclick=()=>{const n=$('#preName').value.trim();if(!n)return;presets.push({name:n,tea:f.tea,kind:f.kind,temp:f.temp,g:f.g,wml:f.wml,liq:f.liq,ml:f.ml,wt:f.wt,sugar:f.sugar,sg:f.sg});saveItems();$('#preBox').hidden=true;renderForm();toast('已存成常用配方')};
-$('#recApply').onclick=()=>{const r=curRec();if(!r)return;const mid=a=>a&&a.length?a[Math.floor((a.length-1)/2)]:undefined;
- for(const k of ['g','wml','wt','ml']){const v=mid(r[k]);if(v!==undefined)f[k]=v}if(r.liq)f.liq=r.liq[0];f.wmlUser=0;renderForm();toast('已套用建議泡法')};
 $('#preCancel').onclick=()=>{$('#preBox').hidden=true};
 $('#form').addEventListener('change',e=>{
  if(e.target.id==='gIn'&&num(e.target.value)>0){f.g=num(e.target.value);renderForm()}
  if(e.target.id==='mlIn'&&num(e.target.value)>=0){f.ml=num(e.target.value);renderForm()}
- if(e.target.id==='wmlIn'&&e.target.value.trim()!==''&&num(e.target.value)>=0){f.wml=num(e.target.value);f.wmlUser=1;renderForm()}
+ if(e.target.id==='wmlIn'&&e.target.value.trim()!==''&&num(e.target.value)>=0){f.wml=num(e.target.value);renderForm()}
  if(e.target.id==='fCustom'&&e.target.value)f.custom=e.target.value;
  const v=e.target.value.trim(),id=e.target.id;
  if(id==='toolIn'){f.tools=v?[v]:(f.tools||[]).filter(x=>TOOLOPT.includes(x));renderForm()}
