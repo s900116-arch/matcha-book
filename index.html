@@ -425,7 +425,7 @@ footer{padding:24px max(5vw,16px);color:#c9d6b8;background:var(--deep);font-size
  </ul></div>
 </div></section>
 </main>
-<footer>我的抹茶道具帳・一碗一碗慢慢來<br><button class="verbtn" id="verBtn">v1.10.0・改版紀錄</button></footer>
+<footer>我的抹茶道具帳・一碗一碗慢慢來<br><button class="verbtn" id="verBtn">v1.10.1・改版紀錄</button></footer>
 <dialog id="cldlg" style="padding:20px 22px"><div class="dhead"><h2 style="margin:0">改版紀錄</h2></div><div id="clBody" style="max-height:65vh;overflow:auto"></div><div class="dacts"><button type="button" class="pri" id="clClose">關閉</button></div></dialog>
 
 <div class="toast" id="toast" hidden role="status"><span id="toastT"></span><button id="toastB" hidden>復原</button></div>
@@ -536,8 +536,9 @@ function hotelFix(){const l=(logs['2026-12']||[]).find(x=>x.id==='hc20261203');i
 function hotelMilk(){let ch=false;for(const l of logs['2026-12']||[]){if(!/^hc2026120[34]$/.test(l.id)||l._mk)continue;
  if(l.liq==='鮮奶')l.liq='明治おいしい牛乳';if(!/明治おいしい牛乳/.test(l.note||''))l.note=(l.note||'')+'（鮮奶：明治おいしい牛乳，12/3 在山形 ヨークベニマル 東根店買，¥213）';l._mk=1;ch=true}return ch}
 /* 版本與改版紀錄：每次更新在最上面加一筆 */
-const VERSION='1.10.0';
+const VERSION='1.10.1';
 const CHANGELOG=[
+ ['1.10.1','2026-12-09 01:30',['液體量為 0 或已選預設按鈕時，「其他」輸入框保持空白；只有自訂數值才顯示並選中']],
  ['1.10.0','2026-12-09 01:25',['做法選項改為：薄茶、濃茶、抹茶鮮奶、特調、甜點＋其他（取消「搖搖抹茶」，搖搖杯改在道具區選；「甜點／其他」改名「甜點」）','薄茶／濃茶自動帶入專業抹茶組並隱藏調飲液體；抹茶鮮奶／特調顯示調飲液體；甜點預設無液體','舊紀錄的「搖搖抹茶」名稱保留，歷史篩選會列出舊紀錄用過的做法','常用黃金比例的搖搖杯配方改為「抹茶鮮奶／特調＋搖搖杯」','甜度選項確認為：無糖、和三盆、三溫糖、蔗糖、赤藻糖醇、黑糖＋其他']],
  ['1.9.2','2026-12-09 01:20',['甜度選項改為最適合日本抹茶的順序：無糖、和三盆、三溫糖、蔗糖、赤藻糖醇、黑糖（取消蜂蜜、楓糖，仍可用「其他」自填）']],
  ['1.9.1','2026-12-09 00:55',['道具「專業抹茶組」後面列出組內道具：鷹嘴抹茶碗、百本立茶筅、竹茶杓、茶濾網、茶筅立（依茶櫃已入手自動顯示）']],
@@ -729,7 +730,7 @@ function renderForm(){
  $('#fLiq').innerHTML=OPT.liq.map(v=>chip('liq',v,v,f.liq===v)).join('')+other('liqIn',OPT.liq.includes(f.liq)?'':f.liq,'其他');
  $('#fWml').innerHTML=OPT.wml.map(v=>chip('wml',v,v,f.wml===v)).join('')+other('wmlIn',OPT.wml.includes(f.wml)?'':(f.wml??''),'其他',1);
  $('#mixBox').hidden=PURE(f.kind);
- $('#fMl').innerHTML=OPT.ml.map(v=>chip('ml',v,v,f.ml===v)).join('')+`<input class="num" id="mlIn" inputmode="numeric" value="${OPT.ml.includes(f.ml)?'':esc(f.ml)}" placeholder="其他" aria-label="自訂液體量">`;
+ $('#fMl').innerHTML=OPT.ml.map(v=>chip('ml',v,v,f.ml===v)).join('')+`<input class="num" id="mlIn" inputmode="numeric" value="${num(f.ml)>0&&!OPT.ml.includes(num(f.ml))?esc(f.ml):''}" placeholder="其他" aria-label="自訂液體量">`;
  $('#fWt').innerHTML=OPT.wt.map(v=>chip('wt',v,v?v+'°':'常溫',f.wt===v)).join('')+other('wtIn',OPT.wt.includes(f.wt)?'':f.wt,'其他',1);
  $('#fSugar').innerHTML=OPT.sugar.map(v=>chip('sugar',v,v,f.sugar===v)).join('')+other('sugarIn',OPT.sugar.includes(f.sugar)?'':f.sugar,'其他');
  $('#fSg').innerHTML=f.sugar==='無糖'?'':OPT.sg.map(v=>chip('sg',v,v+' g',f.sg===v)).join('')+other('sgIn',OPT.sg.includes(f.sg)?'':f.sg,'其他',1);
