@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>我的抹茶道具帳</title>
+<title>鈞鈞抹茶帳🍵</title>
 <link rel="icon" type="image/svg+xml" href="icons/matcha-icon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -62,7 +62,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <header class="band hero">
  <div class="wrap top">
   <div>
-   <h1>我的抹茶道具帳</h1>
+   <h1>鈞鈞抹茶帳🍵</h1>
    <div class="pills"><span class="pill" id="sync"><i></i><span>連線中…</span></span><button class="pill authb" id="authBtn" hidden>Google 登入</button><span class="pill" id="today"></span><span class="pill" id="streak"></span></div>
   </div>
   <svg class="bowl" viewBox="0 0 500 380" role="img" aria-label="盛著抹茶泡沫的茶碗與茶筅">
@@ -437,7 +437,7 @@ footer{padding:24px max(5vw,16px);color:#c9d6b8;background:var(--deep);font-size
  </ul></div>
 </div></section>
 </main>
-<footer>我的抹茶道具帳・一碗一碗慢慢來<br><button class="verbtn" id="verBtn">v1.15.2・改版紀錄</button></footer>
+<footer>鈞鈞抹茶帳🍵・一碗一碗慢慢來<br><button class="verbtn" id="verBtn">v1.15.3・改版紀錄</button></footer>
 <dialog id="cldlg" style="padding:20px 22px"><div class="dhead"><h2 style="margin:0">改版紀錄</h2></div><div id="clBody" style="max-height:65vh;overflow:auto"></div><div class="dacts"><button type="button" class="pri" id="clClose">關閉</button></div></dialog>
 
 <div class="toast" id="toast" hidden role="status"><span id="toastT"></span><button id="toastB" hidden>復原</button></div>
@@ -548,8 +548,9 @@ function hotelFix(){const l=(logs['2026-12']||[]).find(x=>x.id==='hc20261203');i
 function hotelMilk(){let ch=false;for(const l of logs['2026-12']||[]){if(!/^hc2026120[34]$/.test(l.id)||l._mk)continue;
  if(l.liq==='鮮奶')l.liq='明治おいしい牛乳';if(!/明治おいしい牛乳/.test(l.note||''))l.note=(l.note||'')+'（鮮奶：明治おいしい牛乳，12/3 在山形 ヨークベニマル 東根店買，¥213）';l._mk=1;ch=true}return ch}
 /* 版本與改版紀錄：每次更新在最上面加一筆 */
-const VERSION='1.15.2';
+const VERSION='1.15.3';
 const CHANGELOG=[
+ ['1.15.3','2026-12-09 12:33',['網頁標題改為「鈞鈞抹茶帳🍵」']],
  ['1.15.2','2026-12-09 02:28',['打開「編輯紀錄」不再自動跳出日期選擇器']],
  ['1.15.1','2026-12-09 02:25',['編輯紀錄選「無糖」時隱藏糖量欄並清空','編輯視窗右上角加 × 關閉按鈕（捲動時固定在上方）','所有彈出視窗點框外空白處即可關閉']],
  ['1.15.0','2026-12-09 02:20',['編輯紀錄的做法、溫度、刷茶水溫、調飲液體、甜度改為點選按鈕＋「其他」，電腦與手機都能直接選，不再用下拉箭頭','茶粉、刷茶水量、液體量、糖量旁加 −／＋ 按鈕（0.1 g、5 ml、10 ml、1 g）','評分改為點星星按鈕','編輯時基底液體選「無」自動隱藏液體量']],
