@@ -275,6 +275,16 @@ dialog textarea[name=note],#fNote{min-height:120px;overflow:hidden;resize:none;l
 </form></dialog>
 
 <dialog id="zoom"><div class="gal" id="gal"></div><div class="gbar"><button type="button" id="gPrev" aria-label="上一張">‹</button><span id="gCnt"></span><button type="button" id="gNext" aria-label="下一張">›</button><button type="button" id="gClose">關閉</button></div></dialog>
+<dialog id="ghdlg"><form id="ghfrm">
+ <div class="dtop"><h3 style="font-size:22px;margin:0">GitHub 雲端同步</h3><button type="button" class="dx" data-close aria-label="關閉" autofocus>×</button></div>
+ <p class="meta" style="margin:0 0 12px">資料會存在你自己的 GitHub 私人 repo（data.json 與 photos 資料夾），手機、電腦填同一組就會同步。每台裝置只要設定一次。</p>
+ <div style="display:grid;gap:12px">
+  <label>私人 repo（帳號/名稱）<input name="repo" autocomplete="off" spellcheck="false" placeholder="s900116-arch/matcha-data"></label>
+  <label>存取權杖（Fine-grained token）<input name="token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…"></label>
+  <span class="meta" id="ghMsg"></span>
+ </div>
+ <div class="dacts"><button type="button" id="ghOff" hidden>停止同步</button><button class="pri" type="submit">連線並同步</button></div>
+</form></dialog>
 <dialog id="ldlg"><form id="lfrm">
  <div class="dtop"><h3 style="font-size:22px;margin:0">編輯紀錄</h3><button type="button" class="dx" data-close aria-label="關閉" autofocus>×</button></div>
  <div style="display:grid;gap:12px">
@@ -438,7 +448,7 @@ footer{padding:24px max(5vw,16px);color:#c9d6b8;background:var(--deep);font-size
  </ul></div>
 </div></section>
 </main>
-<footer>鈞鈞抹茶帳🍵・一碗一碗慢慢來<br><button class="verbtn" id="verBtn">v1.16.1・改版紀錄</button></footer>
+<footer>鈞鈞抹茶帳🍵・一碗一碗慢慢來<br><button class="verbtn" id="verBtn">v2.0.0・改版紀錄</button></footer>
 <dialog id="cldlg" style="padding:20px 22px"><div class="dhead"><h2 style="margin:0">改版紀錄</h2></div><div id="clBody" style="max-height:65vh;overflow:auto"></div><div class="dacts"><button type="button" class="pri" id="clClose">關閉</button></div></dialog>
 
 <div class="toast" id="toast" hidden role="status"><span id="toastT"></span><button id="toastB" hidden>復原</button></div>
@@ -502,7 +512,7 @@ const DRAW={
 };
 const ICONMAP={'img/senun-pack.jpg':['bag','仙雲の昔'],'img/shoun-pack.jpg':['bag','祥雲'],'img/sticks.jpg':['stick'],'img/set-bowl.jpg':['bowl'],'img/set-whisk.jpg':['whisk'],'img/set-stand.jpg':['stand'],'img/set-scoop.jpg':['scoop'],'img/strainer.jpg':['strainer'],'img/mini-shaker.jpg':['shaker'],'img/premium-set.jpg':['shaker']};
 const COVERMAP={'img/senun-banner.jpg':['tea','仙雲の昔','','both'],'img/shoun-banner.jpg':['tea','祥雲','','usu'],'img/set-cover.jpg':['set']};
-const userPhoto=u=>typeof u==='string'&&(u.startsWith('/_blob/')||/^img\/cup-[\w-]+\.jpg$/.test(u)||/^data:image\/(jpeg|png|webp);base64,/.test(u));
+const userPhoto=u=>typeof u==='string'&&(u.startsWith('/_blob/')||u.startsWith('gh:photos/')||/^img\/cup-[\w-]+\.jpg$/.test(u)||/^data:image\/(jpeg|png|webp);base64,/.test(u));
 function iconFor(i){if(!i)return null;if(ICONMAP[i.img]){const m=ICONMAP[i.img];return m[0]==='bag'?[m[0],m[1],teaType(i)]:m}
  if(i.cat==='茶粉')return PK(i)?['stick']:['bag',String(i.name||'').replace(/^抹茶\s*/,'').slice(0,5),teaType(i)];
  const n=i.name||'';return /茶碗/.test(n)?['bowl']:/茶筅立|くせ直し/.test(n)?['stand']:/茶筅/.test(n)?['whisk']:/茶杓|茶撥/.test(n)?['scoop']:/濾網|茶こし|篩/.test(n)?['strainer']:/搖搖|シェイカー|SHAKER/i.test(n)?['shaker']:null}
@@ -549,8 +559,9 @@ function hotelFix(){const l=(logs['2026-12']||[]).find(x=>x.id==='hc20261203');i
 function hotelMilk(){let ch=false;for(const l of logs['2026-12']||[]){if(!/^hc2026120[34]$/.test(l.id)||l._mk)continue;
  if(l.liq==='鮮奶')l.liq='明治おいしい牛乳';if(!/明治おいしい牛乳/.test(l.note||''))l.note=(l.note||'')+'（鮮奶：明治おいしい牛乳，12/3 在山形 ヨークベニマル 東根店買，¥213）';l._mk=1;ch=true}return ch}
 /* 版本與改版紀錄：每次更新在最上面加一筆 */
-const VERSION='1.16.1';
+const VERSION='2.0.0';
 const CHANGELOG=[
+ ['2.0.0','2026-12-10 00:10',['改用 GitHub 雲端同步：資料存在自己的 GitHub 私人 repo（data.json＋photos），不需 Google 帳號或 Claude','頁首「GitHub 同步」填一次 repo 與權杖，手機、電腦自動合併同步；回到網頁時自動拉最新資料','新照片直接上傳到 GitHub；舊的本機小圖第一次同步時自動搬上去','移除 Firebase／Google 登入']],
  ['1.16.1','2026-12-09 18:05',['新增 12/9 公司下午茶紀錄：隨身條＋搖搖杯＋瑞穗全脂鮮乳冰抹茶鮮奶（5 張照片），隨身條扣 1 包']],
  ['1.16.0','2026-12-09 12:40',['茶櫃卡片點封面或小圖即可放大，同一張卡片的圖片可左右滑動切換']],
  ['1.15.3','2026-12-09 12:33',['網頁標題改為「鈞鈞抹茶帳🍵」']],
@@ -661,34 +672,77 @@ function loadLocal(){
  try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.isArray(d.items)){items=d.items;logs=d.logs||{};presets=d.presets||[];return}}catch(e){}
  items=JSON.parse(JSON.stringify(DEF_ITEMS));logs={};presets=[];
 }
-const queue={};
-function put(k,body){if(!col)return;queue[k]=(queue[k]||Promise.resolve()).then(()=>col.doc(k).set(body)).catch(e=>{if(e&&e.code==='quota_exceeded')toast('雲端空間已滿，請刪除部分舊紀錄');else setSync('local','雲端暫時無法寫入，已存在本機')})}
-function saveItems(){cache();put('gear',{items,presets})}
-function saveMonth(m){cache();put('log-'+m,{logs:logs[m]||[]})}
-function setSync(s,t){const el=$('#sync');el.className='pill '+s;el.lastElementChild.textContent=t||{cloud:'雲端同步・Google 帳號',local:'只存在這台裝置',slow:'雲端較慢，先顯示本機資料'}[s]}
-const MIG=()=>migrate()|migrate2()|migrate3()|migrate4()|migrate5()|migrate6()|migrate7()|migrate8()|migrate9()|migrate10()|migrate11()|migrate12()|migrate13()|migrate14()|migrate15();
+/* ===== GitHub 雲端同步：資料存在你自己的 GitHub 私人 repo（data.json＋photos/） ===== */
+const GHK='matcha-gh';
+const ghCfg=()=>{try{return JSON.parse(localStorage.getItem(GHK))||null}catch(e){return null}};
+let ghSha=null,ghSnap=null,ghBusy=false,ghAgain=false,ghTimer=null,ghDel={};
+const b64e=str=>{const b=new TextEncoder().encode(str);let s='';for(let i=0;i<b.length;i+=0x8000)s+=String.fromCharCode(...b.subarray(i,i+0x8000));return btoa(s)};
+const b64d=b64=>new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+async function gh(path,opt={}){const c=ghCfg();if(!c)throw new Error('未設定');
+ const r=await fetch(`https://api.github.com/repos/${c.repo}/contents/${path}`,{...opt,headers:{Authorization:'Bearer '+c.token,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(opt.headers||{})},cache:'no-store'});
+ if(r.status===404&&(!opt.method||opt.method==='GET'))return null;
+ if(!r.ok){const e=new Error('GitHub '+r.status);e.status=r.status;throw e}return r.json()}
+/* 照片：gh:photos/xxx.jpg 由 API 讀取後轉成本機網址 */
+const ghImg={},ghWait={};
+async function ghBlob(u){if(ghImg[u])return ghImg[u];if(ghWait[u])return ghWait[u];const c=ghCfg();if(!c)return '';
+ ghWait[u]=fetch(`https://api.github.com/repos/${c.repo}/contents/${u.slice(3)}`,{headers:{Authorization:'Bearer '+c.token,Accept:'application/vnd.github.raw'}}).then(r=>r.ok?r.blob():null).then(b=>b?(ghImg[u]=URL.createObjectURL(b)):'').catch(()=>'');return ghWait[u]}
+function fixGhImgs(root){(root.querySelectorAll?root:document).querySelectorAll('img[src^="gh:"]').forEach(im=>{const u=im.getAttribute('src');im.dataset.gh=u;im.removeAttribute('src');ghBlob(u).then(x=>{if(x)im.src=x})})}
+new MutationObserver(ms=>{for(const m of ms){if(m.type==='attributes'){const t=m.target;if(t.tagName==='IMG'&&(t.getAttribute('src')||'').startsWith('gh:'))fixGhImgs(t.parentNode||document)}else m.addedNodes.forEach(n=>{if(n.nodeType===1)(n.tagName==='IMG'?fixGhImgs(n.parentNode||document):fixGhImgs(n))})}}).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['src']});
+async function ghUpload(dataUrlOrBlob){let b64;if(typeof dataUrlOrBlob==='string')b64=dataUrlOrBlob.split(',')[1];else{b64=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result.split(',')[1]);fr.readAsDataURL(dataUrlOrBlob)})}
+ const path=`photos/${Date.now().toString(36)}${Math.random().toString(36).slice(2,6)}.jpg`;await gh(path,{method:'PUT',body:JSON.stringify({message:'照片 '+path,content:b64})});return 'gh:'+path}
+/* 變更追蹤：和上次同步的快照比對，改過的紀錄蓋上時間戳，刪除的記下來 */
+const flatLogs=L=>Object.values(L||{}).flat();
+function stamp(){const now=Date.now();if(!ghSnap)return;
+ const si=new Map(ghSnap.items.map(x=>[x.id,JSON.stringify(x)])),sl=new Map(ghSnap.logs.map(x=>[x.id,JSON.stringify(x)]));
+ const strip=o=>{const{_t,...r}=o;return JSON.stringify(r)},sstrip=j=>{try{const{_t,...r}=JSON.parse(j);return JSON.stringify(r)}catch(e){return ''}};
+ for(const x of items)if(!si.has(x.id)||sstrip(si.get(x.id))!==strip(x))x._t=now;
+ for(const x of flatLogs(logs))if(!sl.has(x.id)||sstrip(sl.get(x.id))!==strip(x))x._t=now;
+ const ci=new Set(items.map(x=>x.id)),cl=new Set(flatLogs(logs).map(x=>x.id));
+ for(const id of si.keys())if(!ci.has(id))ghDel['i:'+id]=now;for(const id of sl.keys())if(!cl.has(id))ghDel['l:'+id]=now;
+ if(JSON.stringify(presets)!==JSON.stringify(ghSnap.presets))ghSnap.presetsT=now}
+function takeSnap(){ghSnap={items:JSON.parse(JSON.stringify(items)),logs:JSON.parse(JSON.stringify(flatLogs(logs))),presets:JSON.parse(JSON.stringify(presets)),presetsT:0}}
+function mergeRemote(R){const del={...(R.del||{}),...ghDel};for(const k in R.del||{})if((ghDel[k]||0)<R.del[k])del[k]=R.del[k];ghDel=del;
+ const pick=(loc,rem,pre)=>{const m=new Map();for(const x of rem)m.set(x.id,x);for(const x of loc){const r=m.get(x.id);if(!r||(x._t||0)>(r._t||0))m.set(x.id,x)}
+  return [...m.values()].filter(x=>!((del[pre+x.id]||0)>(x._t||0)))};
+ items=pick(items,R.items||[],'i:');const ls=pick(flatLogs(logs),flatLogs(R.logs),'l:');
+ logs={};for(const l of ls){const m=String(l.date||'').slice(0,7)||'other';(logs[m]=logs[m]||[]).push(l)}
+ if(!(ghSnap&&ghSnap.presetsT>(R.presetsT||0)))presets=R.presets||presets}
+async function ghPull(){const d=await gh('data.json');if(!d){ghSha=null;return null}ghSha=d.sha;
+ if(d.content)return JSON.parse(b64d(d.content));
+ const c=ghCfg();const r=await fetch(`https://api.github.com/repos/${c.repo}/contents/data.json`,{headers:{Authorization:'Bearer '+c.token,Accept:'application/vnd.github.raw'},cache:'no-store'});return r.json()}
+async function liftPhotos(){let ch=false;for(const l of flatLogs(logs)){const P=l.photos||(l.photo?[l.photo]:[]);for(let k=0;k<P.length;k++)if(/^data:image\//.test(P[k])){P[k]=await ghUpload(P[k]);ch=true}if(ch&&!l.photos){l.photos=P;delete l.photo}}
+ for(const i of items)if(/^data:image\//.test(i.img||'')){i.img=await ghUpload(i.img);ch=true}return ch}
+async function ghSync(){if(!ghCfg())return;if(ghBusy){ghAgain=true;return}ghBusy=true;setSync('slow','同步中…');
+ try{for(let n=0;n<3;n++){stamp();const R=await ghPull();if(R)mergeRemote(R);
+   if(MIG()|firstCup()|hotelCups()|hotelFix()|hotelMilk()|toolFix()|wmlFix()|officeCup())stamp();
+   await liftPhotos();
+   const body={v:1,app:'鈞鈞抹茶帳',savedAt:new Date().toISOString(),items,presets,presetsT:ghSnap?ghSnap.presetsT||0:0,logs,del:ghDel};
+   const txt=JSON.stringify(body);
+   if(R&&JSON.stringify({...R,savedAt:''})===JSON.stringify({...body,savedAt:''})){takeSnap();break}
+   try{const res=await gh('data.json',{method:'PUT',body:JSON.stringify({message:'同步紀錄 '+new Date().toLocaleString('zh-TW'),content:b64e(txt),...(ghSha?{sha:ghSha}:{})})});ghSha=res.content.sha;takeSnap();break}
+   catch(e){if(e.status===409||e.status===422)continue;throw e}}
+  cache();renderAll();setSync('cloud','GitHub 雲端已同步')}
+ catch(e){setSync('local',e.status===401||e.status===403?'GitHub 權杖無效或沒有權限':'GitHub 暫時無法連線，已存在本機')}
+ finally{ghBusy=false;if(ghAgain){ghAgain=false;ghSync()}}}
+function put(){if(!ghCfg())return;clearTimeout(ghTimer);ghTimer=setTimeout(ghSync,1500)}
+function saveItems(){cache();put()}
+function saveMonth(m){cache();put()}
+function setSync(s,t){const el=$('#sync');el.className='pill '+s;el.lastElementChild.textContent=t||{cloud:'GitHub 雲端已同步',local:'只存在這台裝置',slow:'同步中…'}[s]}
+const MIG=()=>migrate()|migrate2()|migrate3()|migrate4()|migrate5()|migrate6()|migrate7()|migrate8()|migrate9()|migrate10()|migrate11()|migrate12()|migrate13()|migrate14()|migrate15()|migrate16()|migrate17()|migrate18();
+function openGhDlg(){const c=ghCfg()||{};const d=$('#ghdlg');d.querySelector('[name=repo]').value=c.repo||'s900116-arch/matcha-data';d.querySelector('[name=token]').value=c.token||'';$('#ghOff').hidden=!c.token;try{d.showModal()}catch(e){d.setAttribute('open','')}}
 function initDb(){
- const go=()=>{const C=window.MB_CLOUD;if(!C){setSync('local','只存在這台裝置（尚未設定 Firebase）');return}
-  const ab=$('#authBtn');ab.hidden=false;let unsub=null;
-  ab.onclick=async()=>{try{if(C.user())await C.signOut();else await C.signIn()}catch(e){toast('登入失敗：'+(e&&e.code||'請再試一次'))}};
-  C.onUser(u=>{
-   if(unsub){unsub();unsub=null}
-   if(!u){col=null;ab.textContent='Google 登入';ab.classList.remove('in');setSync('local','未登入・只存在這台裝置');return}
-   ab.textContent='登出 '+(u.displayName||u.email||'').split(' ')[0];ab.classList.add('in');
-   col=C.col(u.uid);seeded=false;setSync('slow','同步中…');
-   const timer=setTimeout(()=>setSync('slow'),10000);
-   unsub=col.onSnapshot(snap=>{
-    if(snap.metadata.fromCache&&snap.empty)return;
-    clearTimeout(timer);
-    if(snap.empty){if(!seeded){seeded=true;put('gear',{items,presets});for(const m in logs)put('log-'+m,{logs:logs[m]})}setSync('cloud');return}
-    const g=snap.docs.find(d=>d.id==='gear');
-    if(g){const d=g.data();items=JSON.parse(JSON.stringify(d.items||[]));presets=JSON.parse(JSON.stringify(d.presets||[]));if(MIG())put('gear',{items,presets})}else if(!seeded){seeded=true;put('gear',{items,presets})}
-    const nl={};for(const d of snap.docs)if(d.id.startsWith('log-'))nl[d.id.slice(4)]=JSON.parse(JSON.stringify(d.data().logs||[]));
-    logs=nl;if(firstCup()|hotelCups()|hotelFix()|hotelMilk()|toolFix()|wmlFix()|officeCup()){put('gear',{items,presets});put('log-2026-12',{logs:logs['2026-12']})}cache();renderAll();setSync(snap.metadata.fromCache?'slow':'cloud',snap.metadata.fromCache?'離線・顯示上次同步的資料':undefined);
-   },e=>{clearTimeout(timer);setSync('local','雲端連線失敗：'+(e&&e.code||''))});
-  });
- };
- if(window.MB_CLOUD_DONE)go();else{let t=setTimeout(()=>{t=null;go()},12000);window.addEventListener('mb-cloud-ready',()=>{if(t){clearTimeout(t);go()}},{once:true})}
+ const ab=$('#authBtn');ab.hidden=false;
+ const upd=()=>{const c=ghCfg();ab.textContent=c?'GitHub 同步中':'GitHub 同步';ab.classList.toggle('in',!!c);if(!c)setSync('local','只存在這台裝置・按「GitHub 同步」設定')};
+ ab.onclick=openGhDlg;upd();
+ $('#ghfrm').addEventListener('submit',async e=>{e.preventDefault();const F=e.target.elements;const repo=F.repo.value.trim().replace(/^https?:\/\/github\.com\//,'').replace(/\.git$|\/$/g,''),token=F.token.value.trim();
+  if(!/^[\w.-]+\/[\w.-]+$/.test(repo)||!token){toast('請填 repo（帳號/名稱）和權杖');return}
+  localStorage.setItem(GHK,JSON.stringify({repo,token}));$('#ghMsg').textContent='連線測試中…';
+  try{const r=await fetch(`https://api.github.com/repos/${repo}`,{headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json'}});if(!r.ok)throw new Error(r.status===404?'找不到這個 repo，或權杖沒有它的權限':'權杖無效（'+r.status+'）');
+   $('#ghMsg').textContent='';$('#ghdlg').close();upd();ghSnap=null;await ghSync();toast('已連上 GitHub，之後會自動同步')}
+  catch(err){localStorage.removeItem(GHK);$('#ghMsg').textContent='連不上：'+err.message;upd()}});
+ $('#ghOff').onclick=()=>{if(!confirm('停止這台裝置的 GitHub 同步？（雲端資料不會刪除）'))return;localStorage.removeItem(GHK);$('#ghdlg').close();upd()};
+ if(ghCfg())ghSync();
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&ghCfg()&&!ghBusy)ghSync()});
 }
 
 /* 頁首 */
@@ -915,7 +969,8 @@ function shrink(file,max,q){return new Promise((res,rej)=>{const fr=new FileRead
 $('#imgIn').addEventListener('change',async e=>{
  const file=e.target.files[0];if(!file)return;$('#phMsg').textContent='處理照片中…';
  try{
-  if(assets){const c=await shrink(file,900,.85);const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.85));const a=await assets.upload(blob);frm.elements.img.value='/_blob/'+a.id;$('#phMsg').textContent='已上傳'}
+  if(ghCfg()){const c=await shrink(file,900,.85);frm.elements.img.value=await ghUpload(c.toDataURL('image/jpeg',.85));$('#phMsg').textContent='已上傳到 GitHub'}
+  else if(assets){const c=await shrink(file,900,.85);const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.85));const a=await assets.upload(blob);frm.elements.img.value='/_blob/'+a.id;$('#phMsg').textContent='已上傳'}
   else{const c=await shrink(file,240,.7);frm.elements.img.value=c.toDataURL('image/jpeg',.7);$('#phMsg').textContent='已壓縮成小圖存入'}
  }catch(err){$('#phMsg').textContent='照片無法處理，請換一張試試'}
  showPh();
@@ -988,7 +1043,8 @@ lfrm.addEventListener('submit',e=>{e.preventDefault();const l=lEdit;if(!l)return
  saveMonth(newM);saveItems();ldlg.close();renderAll();toast('已更新紀錄')});
 /* 沖泡照片：Claude 版上傳雲端素材，否則壓成小圖存進紀錄 */
 async function takePhoto(file,msgEl){msgEl.textContent='處理照片中…';
- try{if(assets){const c=await shrink(file,1200,.85);const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.85));const a=await assets.upload(blob);msgEl.textContent='';return '/_blob/'+a.id}
+ try{if(ghCfg()){msgEl.textContent='上傳到 GitHub…';const c=await shrink(file,1200,.82);const u=await ghUpload(c.toDataURL('image/jpeg',.82));msgEl.textContent='';return u}
+  if(assets){const c=await shrink(file,1200,.85);const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.85));const a=await assets.upload(blob);msgEl.textContent='';return '/_blob/'+a.id}
   const c=await shrink(file,360,.72);msgEl.textContent='';return c.toDataURL('image/jpeg',.72)}catch(e){msgEl.textContent='照片無法處理，請換一張';return ''}}
 const MAXPH=6;
 const photosOf=l=>(Array.isArray(l.photos)&&l.photos.length?l.photos:(l.photo?[l.photo]:[])).filter(userPhoto);
@@ -1077,9 +1133,9 @@ function upgradePhotos(){if(!goodNet())return;document.querySelectorAll('svg[dat
 window.addEventListener('online',()=>{PHOTO_BAD.clear();upgradePhotos()});
 function renderAll(){if(!items.some(i=>i.id===f.tea&&num(i.left)>0)){f.tea=newForm().tea}renderHead();renderForm();renderRecent();renderCab();renderHist();renderStats();upgradePhotos()}
 loadLocal();if(migrate()|migrate2()|migrate3()|migrate4()|migrate5()|migrate6()|migrate7()|migrate8()|migrate9()|migrate10()|migrate11()|migrate12()|migrate13()|migrate14()|migrate15()|migrate16()|migrate17()|migrate18())cache();if(firstCup()|hotelCups()|hotelFix()|hotelMilk()|toolFix()|wmlFix()|officeCup())cache();f=newForm();route();renderAll();setSync('local','連線中…');initDb();
+window.__mb={get items(){return items},get logs(){return logs},saveMonth,saveItems,renderAll,allLogs};
 }
 </script>
-<script type="module" src="firebase.js"></script>
 <script>if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </body>
 </html>

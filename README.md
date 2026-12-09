@@ -1,6 +1,6 @@
 # 鈞鈞抹茶帳🍵
 
-記錄抹茶道具、沖泡紀錄與統計的 PWA。Google 登入後資料存在 Firebase Firestore，手機、電腦同步；沒登入或離線時資料先存在這台裝置。
+記錄抹茶道具、沖泡紀錄與統計的 PWA。資料存在自己的 GitHub 私人 repo，手機、電腦自動同步；離線時先存在這台裝置，連線後再同步。
 
 網址：https://s900116-arch.github.io/matcha-book/
 
@@ -9,32 +9,27 @@
 | 檔案 | 用途 |
 |---|---|
 | `index.html` | 網頁本體（紀錄、茶櫃、歷史、統計、指南） |
-| `firebase.js` | Google 登入與 Firestore 介接 |
-| `firebase-config.js` | Firebase 專案設定（要自己貼上） |
-| `firestore.rules` | 資料庫權限：每人只能讀寫自己的資料 |
 | `manifest.webmanifest`、`sw.js` | PWA：加到主畫面、離線使用 |
 | `icons/` | App 圖示與 favicon |
 | `img/` | 道具照片（網路差時改用程式插畫） |
 
-## Firebase 設定（第一次，約 10 分鐘）
 
-1. 到 https://console.firebase.google.com 建立專案，例如 `matcha-book`（Google Analytics 可關閉）。
-2. **新增網頁應用程式**：專案總覽 → `</>` 圖示 → 暱稱填 `matcha-book` → 不用勾 Firebase Hosting → 註冊。
-3. 複製畫面上的 `firebaseConfig`，貼到 `firebase-config.js` 取代 `PASTE_...` 那幾行。
-4. **開啟 Google 登入**：Authentication → 開始使用 → 登入方式 → Google → 啟用 → 選支援信箱 → 儲存。
-5. **加入授權網域**：Authentication → 設定 → 授權網域 → 新增 `s900116-arch.github.io`。
-6. **建立資料庫**：Firestore Database → 建立資料庫 → 位置選 `asia-east1`（台灣）→ 以「正式版模式」啟動。
-7. **貼上權限規則**：Firestore → 規則 → 把 `firestore.rules` 的內容整段貼上 → 發布。
+## 雲端同步（GitHub）
 
-完成後重新整理網頁，按頁首的「Google 登入」即可。
+資料存在你自己的 GitHub 私人 repo，不需要 Google 帳號，手機、電腦填同一組設定就會自動同步。
 
-> `firebaseConfig` 裡的 apiKey 是公開識別碼，不是密碼，放在公開 repo 沒問題；資料安全由第 7 步的規則保護。
+1. 建立私人 repo：到 https://github.com/new ，名稱填 `matcha-data`，選 **Private**，勾選 **Add a README file**，按 Create repository。
+2. 建立權杖：GitHub 右上角頭像 → Settings → Developer settings → Personal access tokens → **Fine-grained tokens** → Generate new token。
+   - Token name：`鈞鈞抹茶帳`
+   - Expiration：自訂（建議 1 年，到期再換）
+   - Repository access：**Only select repositories** → 選 `matcha-data`
+   - Permissions → Repository permissions → **Contents：Read and write**
+   - 產生後複製 `github_pat_…` 開頭的權杖（只會顯示一次）
+3. 打開網頁 → 頁首「GitHub 同步」→ repo 填 `s900116-arch/matcha-data`、貼上權杖 → 連線並同步。
+   - 先在資料最完整的那台裝置設定，再設定其他裝置。
+   - 每台裝置只要設定一次；權杖只存在那台裝置的瀏覽器裡。
 
-## 從 Claude 版搬資料
-
-1. 在 Claude 版：茶櫃 → 最下方「進階：備份／還原」→ 複製備份。
-2. 在這個網站先用 Google 登入。
-3. 茶櫃 → 「進階：備份／還原」→ 查看／還原備份 → 把剛才複製的內容整段貼上 → 用這份資料還原。
+雲端內容：`data.json`（茶櫃、紀錄、常用配方）與 `photos/`（紀錄照片）。多台裝置同時修改會依每筆的修改時間自動合併。
 
 ## 加到 iPhone 主畫面
 
