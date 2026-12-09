@@ -448,7 +448,7 @@ footer{padding:24px max(5vw,16px);color:#c9d6b8;background:var(--deep);font-size
  </ul></div>
 </div></section>
 </main>
-<footer>鈞鈞抹茶帳🍵・一碗一碗慢慢來<br><button class="verbtn" id="verBtn">v2.0.0・改版紀錄</button></footer>
+<footer>鈞鈞抹茶帳🍵・一碗一碗慢慢來<br><button class="verbtn" id="verBtn">v2.0.1・改版紀錄</button></footer>
 <dialog id="cldlg" style="padding:20px 22px"><div class="dhead"><h2 style="margin:0">改版紀錄</h2></div><div id="clBody" style="max-height:65vh;overflow:auto"></div><div class="dacts"><button type="button" class="pri" id="clClose">關閉</button></div></dialog>
 
 <div class="toast" id="toast" hidden role="status"><span id="toastT"></span><button id="toastB" hidden>復原</button></div>
@@ -512,7 +512,7 @@ const DRAW={
 };
 const ICONMAP={'img/senun-pack.jpg':['bag','仙雲の昔'],'img/shoun-pack.jpg':['bag','祥雲'],'img/sticks.jpg':['stick'],'img/set-bowl.jpg':['bowl'],'img/set-whisk.jpg':['whisk'],'img/set-stand.jpg':['stand'],'img/set-scoop.jpg':['scoop'],'img/strainer.jpg':['strainer'],'img/mini-shaker.jpg':['shaker'],'img/premium-set.jpg':['shaker']};
 const COVERMAP={'img/senun-banner.jpg':['tea','仙雲の昔','','both'],'img/shoun-banner.jpg':['tea','祥雲','','usu'],'img/set-cover.jpg':['set']};
-const userPhoto=u=>typeof u==='string'&&(u.startsWith('/_blob/')||u.startsWith('gh:photos/')||/^img\/cup-[\w-]+\.jpg$/.test(u)||/^data:image\/(jpeg|png|webp);base64,/.test(u));
+const userPhoto=u=>typeof u==='string'&&(u.startsWith('gh:photos/')||/^img\/cup-[\w-]+\.jpg$/.test(u)||/^data:image\/(jpeg|png|webp);base64,/.test(u));
 function iconFor(i){if(!i)return null;if(ICONMAP[i.img]){const m=ICONMAP[i.img];return m[0]==='bag'?[m[0],m[1],teaType(i)]:m}
  if(i.cat==='茶粉')return PK(i)?['stick']:['bag',String(i.name||'').replace(/^抹茶\s*/,'').slice(0,5),teaType(i)];
  const n=i.name||'';return /茶碗/.test(n)?['bowl']:/茶筅立|くせ直し/.test(n)?['stand']:/茶筅/.test(n)?['whisk']:/茶杓|茶撥/.test(n)?['scoop']:/濾網|茶こし|篩/.test(n)?['strainer']:/搖搖|シェイカー|SHAKER/i.test(n)?['shaker']:null}
@@ -559,8 +559,9 @@ function hotelFix(){const l=(logs['2026-12']||[]).find(x=>x.id==='hc20261203');i
 function hotelMilk(){let ch=false;for(const l of logs['2026-12']||[]){if(!/^hc2026120[34]$/.test(l.id)||l._mk)continue;
  if(l.liq==='鮮奶')l.liq='明治おいしい牛乳';if(!/明治おいしい牛乳/.test(l.note||''))l.note=(l.note||'')+'（鮮奶：明治おいしい牛乳，12/3 在山形 ヨークベニマル 東根店買，¥213）';l._mk=1;ch=true}return ch}
 /* 版本與改版紀錄：每次更新在最上面加一筆 */
-const VERSION='2.0.0';
+const VERSION='2.0.1';
 const CHANGELOG=[
+ ['2.0.1','2026-12-10 00:20',['最後一次從 Claude 版同步：12/8 第一杯的 5 張照片搬進網站，之後只維護 GitHub 版']],
  ['2.0.0','2026-12-10 00:10',['改用 GitHub 雲端同步：資料存在自己的 GitHub 私人 repo（data.json＋photos），不需 Google 帳號或 Claude','頁首「GitHub 同步」填一次 repo 與權杖，手機、電腦自動合併同步；回到網頁時自動拉最新資料','新照片直接上傳到 GitHub；舊的本機小圖第一次同步時自動搬上去','移除 Firebase／Google 登入']],
  ['1.16.1','2026-12-09 18:05',['新增 12/9 公司下午茶紀錄：隨身條＋搖搖杯＋瑞穗全脂鮮乳冰抹茶鮮奶（5 張照片），隨身條扣 1 包']],
  ['1.16.0','2026-12-09 12:40',['茶櫃卡片點封面或小圖即可放大，同一張卡片的圖片可左右滑動切換']],
@@ -600,6 +601,12 @@ function officeCup(){const t=items.find(i=>i.id===3&&/隨身條/.test(i.name||''
  if(!L.some(l=>l.id==='oc20261209'))L.push({id:'oc20261209',date:'2026-12-09',tea:3,teaName:t.name,pack:2,g:2,kind:'latte',temp:'ice',tools:['搖搖杯'],wml:20,wt:0,liq:'瑞穗鮮乳（全脂）',ml:0,sugar:'無糖',sg:0,cost:0,tags:['公司下午茶'],note:'公司下午茶。隨身條 1 條＋20 ml 常溫水用搖搖杯搖開，倒進加了冰塊的瑞穗全脂鮮乳，做成冰抹茶鮮奶（綠白分層）。',photos:['img/cup-1209-layer.jpg','img/cup-1209-layer2.jpg','img/cup-1209-ice.jpg','img/cup-1209-shake.jpg','img/cup-1209-set.jpg']});
  if(num(t.grams))t.left=Math.max(0,r1(num(t.left)-2));
  return true}
+/* 從 Claude 版搬過來：12/8 第一杯的 5 張照片（原本存在 Claude，GitHub 版看不到） */
+const BLOBMAP={'/_blob/8023b7f56045daf0ca2d3c9e932cf082':'img/cup-1208-1.jpg','/_blob/789a54785ae0583cfa7320ee86a168c3':'img/cup-1208-2.jpg','/_blob/cadabcaa848842ceb47598e3d658fd44':'img/cup-1208-3.jpg','/_blob/fa056d5ce38062445f7649f3e9b75058':'img/cup-1208-4.jpg','/_blob/5c72edea5eb510276e9fa3d4343ca18e':'img/cup-1208-5.jpg'};
+function claudePhotos(){let ch=false;for(const l of Object.values(logs).flat()){
+ if(Array.isArray(l.photos)&&l.photos.some(u=>BLOBMAP[u])){l.photos=l.photos.map(u=>BLOBMAP[u]||u);ch=true}
+ if(l.id==='fc20261208'&&!l._cp){l._cp=1;const P=(l.photos||[]).filter(u=>!String(u).startsWith('/_blob/'));if(!P.some(u=>/cup-1208/.test(u)))l.photos=[...Object.values(BLOBMAP),...P].slice(0,6);ch=true}}
+ return ch}
 /* 茶粉狀態：低庫存、到期、開封天數、預估喝完 */
 function info(i){
  const g=num(i.grams),lf=num(i.left),d=daysTo(i.exp),o=i.opened?-daysTo(i.opened):null;
@@ -714,7 +721,7 @@ async function liftPhotos(){let ch=false;for(const l of flatLogs(logs)){const P=
  for(const i of items)if(/^data:image\//.test(i.img||'')){i.img=await ghUpload(i.img);ch=true}return ch}
 async function ghSync(){if(!ghCfg())return;if(ghBusy){ghAgain=true;return}ghBusy=true;setSync('slow','同步中…');
  try{for(let n=0;n<3;n++){stamp();const R=await ghPull();if(R)mergeRemote(R);
-   if(MIG()|firstCup()|hotelCups()|hotelFix()|hotelMilk()|toolFix()|wmlFix()|officeCup())stamp();
+   if(MIG()|firstCup()|hotelCups()|hotelFix()|hotelMilk()|toolFix()|wmlFix()|officeCup()|claudePhotos())stamp();
    await liftPhotos();
    const body={v:1,app:'鈞鈞抹茶帳',savedAt:new Date().toISOString(),items,presets,presetsT:ghSnap?ghSnap.presetsT||0:0,logs,del:ghDel};
    const txt=JSON.stringify(body);
@@ -1132,7 +1139,7 @@ function upgradePhotos(){if(!goodNet())return;document.querySelectorAll('svg[dat
  im.onload=()=>{if(done)return;clearTimeout(t);PHOTO_OK.add(u);swap()};im.onerror=()=>{clearTimeout(t);done=true;PHOTO_BAD.add(u)};im.src=u})}
 window.addEventListener('online',()=>{PHOTO_BAD.clear();upgradePhotos()});
 function renderAll(){if(!items.some(i=>i.id===f.tea&&num(i.left)>0)){f.tea=newForm().tea}renderHead();renderForm();renderRecent();renderCab();renderHist();renderStats();upgradePhotos()}
-loadLocal();if(migrate()|migrate2()|migrate3()|migrate4()|migrate5()|migrate6()|migrate7()|migrate8()|migrate9()|migrate10()|migrate11()|migrate12()|migrate13()|migrate14()|migrate15()|migrate16()|migrate17()|migrate18())cache();if(firstCup()|hotelCups()|hotelFix()|hotelMilk()|toolFix()|wmlFix()|officeCup())cache();f=newForm();route();renderAll();setSync('local','連線中…');initDb();
+loadLocal();if(migrate()|migrate2()|migrate3()|migrate4()|migrate5()|migrate6()|migrate7()|migrate8()|migrate9()|migrate10()|migrate11()|migrate12()|migrate13()|migrate14()|migrate15()|migrate16()|migrate17()|migrate18())cache();if(firstCup()|hotelCups()|hotelFix()|hotelMilk()|toolFix()|wmlFix()|officeCup()|claudePhotos())cache();f=newForm();route();renderAll();setSync('local','連線中…');initDb();
 window.__mb={get items(){return items},get logs(){return logs},saveMonth,saveItems,renderAll,allLogs};
 }
 </script>

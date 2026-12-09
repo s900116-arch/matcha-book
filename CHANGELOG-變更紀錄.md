@@ -8,7 +8,8 @@
 
 | 時間 | 代碼 | 變更 |
 |---|---|---|
-| 00:10 | — | v2.0.0 改用 GitHub 雲端同步：資料存在私人 repo（data.json＋photos），頁首「GitHub 同步」設定一次權杖，手機、電腦依修改時間自動合併；新照片上傳到 GitHub、舊本機小圖自動搬上去；移除 Firebase／Google 登入 |
+| 00:20 | — | v2.0.1 最後一次從 Claude 版同步：12/8 第一杯的 5 張照片搬進網站；之後只維護 GitHub 版，Claude 版停止更新 |
+| 00:10 | 8670ab2 | v2.0.0 改用 GitHub 雲端同步：資料存在私人 repo（data.json＋photos），頁首「GitHub 同步」設定一次權杖，手機、電腦依修改時間自動合併；新照片上傳到 GitHub、舊本機小圖自動搬上去；移除 Firebase／Google 登入 |
 
 ## 2026-12-09
 
