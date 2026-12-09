@@ -202,6 +202,7 @@ mark{background:#e6efc9;color:inherit;border-radius:3px;padding:0 1px}
 .tools input[type=search]{flex:1 1 220px;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 14px;background:var(--card);color:var(--ink)}
 .fchips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:16px}.fchips .chip{flex:none}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.card img,.card svg[data-photo]{cursor:zoom-in}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 16px 12px;display:flex;flex-direction:column;gap:8px}
 .card header{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
 .card h3{font-size:19px;overflow-wrap:anywhere}.card header>.ttl{flex:1}.jp{color:var(--mute);font-size:14px}
@@ -437,7 +438,7 @@ footer{padding:24px max(5vw,16px);color:#c9d6b8;background:var(--deep);font-size
  </ul></div>
 </div></section>
 </main>
-<footer>鈞鈞抹茶帳🍵・一碗一碗慢慢來<br><button class="verbtn" id="verBtn">v1.15.3・改版紀錄</button></footer>
+<footer>鈞鈞抹茶帳🍵・一碗一碗慢慢來<br><button class="verbtn" id="verBtn">v1.16.0・改版紀錄</button></footer>
 <dialog id="cldlg" style="padding:20px 22px"><div class="dhead"><h2 style="margin:0">改版紀錄</h2></div><div id="clBody" style="max-height:65vh;overflow:auto"></div><div class="dacts"><button type="button" class="pri" id="clClose">關閉</button></div></dialog>
 
 <div class="toast" id="toast" hidden role="status"><span id="toastT"></span><button id="toastB" hidden>復原</button></div>
@@ -548,8 +549,9 @@ function hotelFix(){const l=(logs['2026-12']||[]).find(x=>x.id==='hc20261203');i
 function hotelMilk(){let ch=false;for(const l of logs['2026-12']||[]){if(!/^hc2026120[34]$/.test(l.id)||l._mk)continue;
  if(l.liq==='鮮奶')l.liq='明治おいしい牛乳';if(!/明治おいしい牛乳/.test(l.note||''))l.note=(l.note||'')+'（鮮奶：明治おいしい牛乳，12/3 在山形 ヨークベニマル 東根店買，¥213）';l._mk=1;ch=true}return ch}
 /* 版本與改版紀錄：每次更新在最上面加一筆 */
-const VERSION='1.15.3';
+const VERSION='1.16.0';
 const CHANGELOG=[
+ ['1.16.0','2026-12-09 12:40',['茶櫃卡片點封面或小圖即可放大，同一張卡片的圖片可左右滑動切換']],
  ['1.15.3','2026-12-09 12:33',['網頁標題改為「鈞鈞抹茶帳🍵」']],
  ['1.15.2','2026-12-09 02:28',['打開「編輯紀錄」不再自動跳出日期選擇器']],
  ['1.15.1','2026-12-09 02:25',['編輯紀錄選「無糖」時隱藏糖量欄並清空','編輯視窗右上角加 × 關閉按鈕（捲動時固定在上方）','所有彈出視窗點框外空白處即可關閉']],
@@ -994,6 +996,11 @@ function phClick(e,arr,show,pref){const x=e.target.closest(`[data-${pref}x]`),c=
 $('#fPhList').addEventListener('click',e=>phClick(e,f.photos||(f.photos=[]),showFPh,'f'));
 $('#lPhList').addEventListener('click',e=>phClick(e,lPhotos,showLPh,'l'));
 /* 照片相簿 */
+/* 茶櫃卡片：點圖片放大（封面與小圖都可，同卡片的圖片可左右滑） */
+document.addEventListener('click',e=>{const t=e.target.closest('.card img, .card svg[data-photo]');if(!t||t.closest('button,a'))return;const card=t.closest('.card');
+ const src=el=>el.tagName.toLowerCase()==='img'?el.currentSrc||el.src:el.getAttribute('data-photo');
+ const all=[...card.querySelectorAll('img, svg[data-photo]')].filter(el=>!el.closest('button')).map(src).filter(Boolean);const first=src(t);
+ openGal([first,...all.filter(u=>u!==first)].filter((u,i,a)=>a.indexOf(u)===i))});
 function openGal(P){if(!P.length)return;const g=$('#gal');g.innerHTML=P.map((u,k)=>`<img src="${esc(u)}" alt="第 ${k+1} 張">`).join('');
  const upd=()=>{const k=Math.round(g.scrollLeft/Math.max(1,g.clientWidth));$('#gCnt').textContent=`${k+1} / ${P.length}`;$('#gPrev').disabled=k<=0;$('#gNext').disabled=k>=P.length-1};
  g.onscroll=upd;try{$('#zoom').showModal()}catch(_){$('#zoom').setAttribute('open','')}g.scrollLeft=0;upd()}
