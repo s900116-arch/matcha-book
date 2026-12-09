@@ -438,7 +438,7 @@ footer{padding:24px max(5vw,16px);color:#c9d6b8;background:var(--deep);font-size
  </ul></div>
 </div></section>
 </main>
-<footer>鈞鈞抹茶帳🍵・一碗一碗慢慢來<br><button class="verbtn" id="verBtn">v1.16.0・改版紀錄</button></footer>
+<footer>鈞鈞抹茶帳🍵・一碗一碗慢慢來<br><button class="verbtn" id="verBtn">v1.16.1・改版紀錄</button></footer>
 <dialog id="cldlg" style="padding:20px 22px"><div class="dhead"><h2 style="margin:0">改版紀錄</h2></div><div id="clBody" style="max-height:65vh;overflow:auto"></div><div class="dacts"><button type="button" class="pri" id="clClose">關閉</button></div></dialog>
 
 <div class="toast" id="toast" hidden role="status"><span id="toastT"></span><button id="toastB" hidden>復原</button></div>
@@ -549,8 +549,9 @@ function hotelFix(){const l=(logs['2026-12']||[]).find(x=>x.id==='hc20261203');i
 function hotelMilk(){let ch=false;for(const l of logs['2026-12']||[]){if(!/^hc2026120[34]$/.test(l.id)||l._mk)continue;
  if(l.liq==='鮮奶')l.liq='明治おいしい牛乳';if(!/明治おいしい牛乳/.test(l.note||''))l.note=(l.note||'')+'（鮮奶：明治おいしい牛乳，12/3 在山形 ヨークベニマル 東根店買，¥213）';l._mk=1;ch=true}return ch}
 /* 版本與改版紀錄：每次更新在最上面加一筆 */
-const VERSION='1.16.0';
+const VERSION='1.16.1';
 const CHANGELOG=[
+ ['1.16.1','2026-12-09 18:05',['新增 12/9 公司下午茶紀錄：隨身條＋搖搖杯＋瑞穗全脂鮮乳冰抹茶鮮奶（5 張照片），隨身條扣 1 包']],
  ['1.16.0','2026-12-09 12:40',['茶櫃卡片點封面或小圖即可放大，同一張卡片的圖片可左右滑動切換']],
  ['1.15.3','2026-12-09 12:33',['網頁標題改為「鈞鈞抹茶帳🍵」']],
  ['1.15.2','2026-12-09 02:28',['打開「編輯紀錄」不再自動跳出日期選擇器']],
@@ -582,6 +583,12 @@ const CHANGELOG=[
  ['1.0.0','2026-12-07 20:11',['初版：紀錄／茶櫃／歷史／統計／指南五個分頁','茶櫃收錄仙雲の昔、祥雲、隨身條、搖搖杯、濾網、茶具四件組','程式繪製插畫；網路順暢時改顯示原始照片','雲端同步、抹茶奶綠配色、App 圖示 Logo','另備 GitHub Pages＋Google 登入版本']]
 ];
 function renderChangelog(){return CHANGELOG.map(([v,d,a])=>`<section class="clv"><h3>v${v}<span>${d}</span></h3><ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section>`).join('')}
+/* 12/9 公司下午茶（隨身條＋搖搖杯＋瑞穗鮮乳） */
+function officeCup(){const t=items.find(i=>i.id===3&&/隨身條/.test(i.name||''));if(!t||t._oc)return false;const m='2026-12';
+ const L=(logs[m]=logs[m]||[]);t._oc=1;
+ if(!L.some(l=>l.id==='oc20261209'))L.push({id:'oc20261209',date:'2026-12-09',tea:3,teaName:t.name,pack:2,g:2,kind:'latte',temp:'ice',tools:['搖搖杯'],wml:20,wt:0,liq:'瑞穗鮮乳（全脂）',ml:0,sugar:'無糖',sg:0,cost:0,tags:['公司下午茶'],note:'公司下午茶。隨身條 1 條＋20 ml 常溫水用搖搖杯搖開，倒進加了冰塊的瑞穗全脂鮮乳，做成冰抹茶鮮奶（綠白分層）。',photos:['img/cup-1209-layer.jpg','img/cup-1209-layer2.jpg','img/cup-1209-ice.jpg','img/cup-1209-shake.jpg','img/cup-1209-set.jpg']});
+ if(num(t.grams))t.left=Math.max(0,r1(num(t.left)-2));
+ return true}
 /* 茶粉狀態：低庫存、到期、開封天數、預估喝完 */
 function info(i){
  const g=num(i.grams),lf=num(i.left),d=daysTo(i.exp),o=i.opened?-daysTo(i.opened):null;
@@ -677,7 +684,7 @@ function initDb(){
     const g=snap.docs.find(d=>d.id==='gear');
     if(g){const d=g.data();items=JSON.parse(JSON.stringify(d.items||[]));presets=JSON.parse(JSON.stringify(d.presets||[]));if(MIG())put('gear',{items,presets})}else if(!seeded){seeded=true;put('gear',{items,presets})}
     const nl={};for(const d of snap.docs)if(d.id.startsWith('log-'))nl[d.id.slice(4)]=JSON.parse(JSON.stringify(d.data().logs||[]));
-    logs=nl;if(firstCup()|hotelCups()|hotelFix()|hotelMilk()|toolFix()|wmlFix()){put('gear',{items,presets});put('log-2026-12',{logs:logs['2026-12']})}cache();renderAll();setSync(snap.metadata.fromCache?'slow':'cloud',snap.metadata.fromCache?'離線・顯示上次同步的資料':undefined);
+    logs=nl;if(firstCup()|hotelCups()|hotelFix()|hotelMilk()|toolFix()|wmlFix()|officeCup()){put('gear',{items,presets});put('log-2026-12',{logs:logs['2026-12']})}cache();renderAll();setSync(snap.metadata.fromCache?'slow':'cloud',snap.metadata.fromCache?'離線・顯示上次同步的資料':undefined);
    },e=>{clearTimeout(timer);setSync('local','雲端連線失敗：'+(e&&e.code||''))});
   });
  };
@@ -1069,7 +1076,7 @@ function upgradePhotos(){if(!goodNet())return;document.querySelectorAll('svg[dat
  im.onload=()=>{if(done)return;clearTimeout(t);PHOTO_OK.add(u);swap()};im.onerror=()=>{clearTimeout(t);done=true;PHOTO_BAD.add(u)};im.src=u})}
 window.addEventListener('online',()=>{PHOTO_BAD.clear();upgradePhotos()});
 function renderAll(){if(!items.some(i=>i.id===f.tea&&num(i.left)>0)){f.tea=newForm().tea}renderHead();renderForm();renderRecent();renderCab();renderHist();renderStats();upgradePhotos()}
-loadLocal();if(migrate()|migrate2()|migrate3()|migrate4()|migrate5()|migrate6()|migrate7()|migrate8()|migrate9()|migrate10()|migrate11()|migrate12()|migrate13()|migrate14()|migrate15()|migrate16()|migrate17()|migrate18())cache();if(firstCup()|hotelCups()|hotelFix()|hotelMilk()|toolFix()|wmlFix())cache();f=newForm();route();renderAll();setSync('local','連線中…');initDb();
+loadLocal();if(migrate()|migrate2()|migrate3()|migrate4()|migrate5()|migrate6()|migrate7()|migrate8()|migrate9()|migrate10()|migrate11()|migrate12()|migrate13()|migrate14()|migrate15()|migrate16()|migrate17()|migrate18())cache();if(firstCup()|hotelCups()|hotelFix()|hotelMilk()|toolFix()|wmlFix()|officeCup())cache();f=newForm();route();renderAll();setSync('local','連線中…');initDb();
 }
 </script>
 <script type="module" src="firebase.js"></script>
