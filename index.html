@@ -448,7 +448,7 @@ footer{padding:24px max(5vw,16px);color:#c9d6b8;background:var(--deep);font-size
  </ul></div>
 </div></section>
 </main>
-<footer>鈞鈞抹茶帳🍵・一碗一碗慢慢來<br><button class="verbtn" id="verBtn">v2.0.1・改版紀錄</button></footer>
+<footer>鈞鈞抹茶帳🍵・一碗一碗慢慢來<br><button class="verbtn" id="verBtn">v2.1.0・改版紀錄</button></footer>
 <dialog id="cldlg" style="padding:20px 22px"><div class="dhead"><h2 style="margin:0">改版紀錄</h2></div><div id="clBody" style="max-height:65vh;overflow:auto"></div><div class="dacts"><button type="button" class="pri" id="clClose">關閉</button></div></dialog>
 
 <div class="toast" id="toast" hidden role="status"><span id="toastT"></span><button id="toastB" hidden>復原</button></div>
@@ -472,7 +472,7 @@ const KINDS={latte:['抹茶鮮奶',{g:2.5,wml:35,ml:150,liq:'鮮奶',wt:75,temp:
 const KIND_ORDER=['usu','koi','latte','mix','other'];
 const PURE=k=>k==='usu'||k==='koi';
 const TEMPS={ice:'冰',hot:'熱',warm:'溫'};
-const OPT={wml:[0,20,30,35,40,45,55,60,65,70],g:[1.5,1.8,2,2.5,3,3.5,4,5,6],liq:['鮮奶','燕麥奶','純水','豆奶','氣泡水','無'],ml:[35,70,100,150,180,200,250],wt:[0,60,65,70,75,80,85],sugar:['無糖','和三盆','三溫糖','蔗糖','赤藻糖醇','黑糖'],sg:[3,5,8,10],tags:['回甘','順口','不苦不澀','鮮甜','旨味飽滿','海苔香','草本清香','堅果香','刷泡綿密','茶奶平衡','茶感重','奶香濃郁','微苦澀','偏苦','偏淡','奶味偏重','有結塊']};
+const OPT={wml:[0,20,30,35,40,45,55,60,65,70],g:[1.5,1.8,2,2.5,3,3.5,4,5,6],liq:['鮮奶','燕麥奶','純水','豆奶','氣泡水','無'],ml:[35,70,100,150,180,200,250],wt:[0,60,65,70,75,80,85],sugar:['無糖','和三盆','糖漿（冰糖水）','龍舌蘭糖漿','三溫糖','蔗糖','赤藻糖醇'],sg:[3,5,8,10],tags:['回甘','順口','不苦不澀','鮮甜','旨味飽滿','海苔香','草本清香','堅果香','刷泡綿密','茶奶平衡','茶感重','奶香濃郁','微苦澀','偏苦','偏淡','奶味偏重','有結塊']};
 const RATIOS=[['抹茶水（官網推薦）','隨身條 1～2 條＋水 400 ml，用濾網隨行瓶搖勻',{kind:'mix',tools:['搖搖杯'],g:2,wml:400,ml:0,liq:'無',wt:0,temp:'ice'}],['經典抹茶鮮奶','3 g＋30 ml 80°C 熱水刷開＋鮮奶 150 ml',{kind:'latte',g:3,wml:30,ml:150,liq:'鮮奶',wt:80,temp:'ice'}],['日式標準薄茶','2 g＋75–80°C 純水 70 ml',{kind:'usu',g:2,wml:70,ml:0,liq:'',wt:78,temp:'hot'}],['鏡面濃茶','4 g＋80°C 純水 30–40 ml，慢慢揉',{kind:'koi',g:4,wml:35,ml:0,liq:'',wt:80,temp:'hot'}],['搖搖抹茶原液','2 g（一條隨身條）＋常溫以下的水 20 ml，搖 20 下，再加水或牛奶；不可用熱水',{kind:'latte',tools:['搖搖杯'],g:2,wml:20,ml:150,liq:'鮮奶',wt:0,temp:'ice'}]];
 const PAL=['#3f6d1c','#9cc94a','#c9a227','#c8442f','#6b8f71','#8a6d3b'];
 let items=[],logs={},presets=[],cabF='all',editing=null,mode='edit',f=null,col=null,seeded=false,per='month',off=0,hShow=20;
@@ -559,8 +559,9 @@ function hotelFix(){const l=(logs['2026-12']||[]).find(x=>x.id==='hc20261203');i
 function hotelMilk(){let ch=false;for(const l of logs['2026-12']||[]){if(!/^hc2026120[34]$/.test(l.id)||l._mk)continue;
  if(l.liq==='鮮奶')l.liq='明治おいしい牛乳';if(!/明治おいしい牛乳/.test(l.note||''))l.note=(l.note||'')+'（鮮奶：明治おいしい牛乳，12/3 在山形 ヨークベニマル 東根店買，¥213）';l._mk=1;ch=true}return ch}
 /* 版本與改版紀錄：每次更新在最上面加一筆 */
-const VERSION='2.0.1';
+const VERSION='2.1.0';
 const CHANGELOG=[
+ ['2.1.0','2026-12-10 00:25',['甜度選項依「不搶抹茶味」重新排序：無糖、和三盆、糖漿（冰糖水）、龍舌蘭糖漿、三溫糖、蔗糖、赤藻糖醇＋其他','取消黑糖（香氣太重會蓋過茶味）；楓糖漿、黑糖蜜、煉乳、蜂蜜、椰糖不列入選項，需要時可用「其他」']],
  ['2.0.1','2026-12-10 00:20',['最後一次從 Claude 版同步：12/8 第一杯的 5 張照片搬進網站，之後只維護 GitHub 版']],
  ['2.0.0','2026-12-10 00:10',['改用 GitHub 雲端同步：資料存在自己的 GitHub 私人 repo（data.json＋photos），不需 Google 帳號或 Claude','頁首「GitHub 同步」填一次 repo 與權杖，手機、電腦自動合併同步；回到網頁時自動拉最新資料','新照片直接上傳到 GitHub；舊的本機小圖第一次同步時自動搬上去','移除 Firebase／Google 登入']],
  ['1.16.1','2026-12-09 18:05',['新增 12/9 公司下午茶紀錄：隨身條＋搖搖杯＋瑞穗全脂鮮乳冰抹茶鮮奶（5 張照片），隨身條扣 1 包']],
