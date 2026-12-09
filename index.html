@@ -22,7 +22,8 @@
    LAYOUT: 頁首（今日狀態＋提醒）→ 五個分頁；手機改為底部分頁列 */
 :root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light;--bg:#f6f7ef;--ink:#1d2618;--mute:#56664d;--deep:#24391a;--leaf:#5a8a1c;--froth:#c9e48a;--red:#b8391f;--gold:#9a6b00;--card:#ffffff;--line:#dfe6d0;--soft:#eaf0dc}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+html{background:#e3eccc;overscroll-behavior-y:none}
+body{margin:0;overscroll-behavior-y:none;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Noto Serif TC",serif;line-height:1.15;text-wrap:balance;margin:0}
 h2{font-size:clamp(24px,4vw,32px);margin-bottom:6px}
 .band{padding:clamp(20px,4vw,44px) max(5vw,16px)}.wrap{max-width:1100px;margin:0 auto}
@@ -38,6 +39,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 </style>
 </head>
 <body>
+<div id="ptr">↓ 下拉重新整理</div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gFoil" x1="0" x2="1"><stop offset="0" stop-color="#cfd4d8"/><stop offset=".35" stop-color="#f5f6f7"/><stop offset=".6" stop-color="#aeb5ba"/><stop offset="1" stop-color="#e6e9eb"/></linearGradient><linearGradient id="gSteel" x1="0" x2="1"><stop offset="0" stop-color="#a7aeb3"/><stop offset=".5" stop-color="#eef0f1"/><stop offset="1" stop-color="#9aa2a8"/></linearGradient><pattern id="gMesh" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="3" height="3" fill="#d5d9dc"/><path d="M0 0L3 3M3 0L0 3" stroke="#9aa2a8" stroke-width=".5"/></pattern><linearGradient id="gWashi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f1e6"/><stop offset="1" stop-color="#e9e3cf"/></linearGradient><linearGradient id="gUsu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5f8ea"/><stop offset="1" stop-color="#e2ecc9"/></linearGradient><linearGradient id="gKoi" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b4520"/><stop offset="1" stop-color="#16260f"/></linearGradient><pattern id="gFroth" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.1" fill="#f4fbe2" opacity=".7"/></pattern><radialGradient id="gPowder" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#c9e48a" stop-opacity=".8"/><stop offset="1" stop-color="#6e9a2c" stop-opacity=".4"/></radialGradient></defs></svg>
 
 <style>
@@ -46,6 +48,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .hero h1{font-size:clamp(28px,5vw,44px);font-weight:900;color:#24391a}
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .pill{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:#2f4a22;border:1px solid #a9c08c;background:rgba(255,255,255,.45);border-radius:999px;padding:5px 12px}
+#ptr{position:fixed;left:50%;top:0;z-index:50;transform:translate(-50%,-60px);background:#24391a;color:#fff;border-radius:999px;padding:8px 16px;font-size:14px;box-shadow:0 4px 14px #0003;transition:transform .15s;pointer-events:none;white-space:nowrap}
+.rfb{font:inherit;font-size:14px;cursor:pointer;min-height:34px}
 .authb{font:inherit;font-size:14px;cursor:pointer;min-height:34px}.authb.in{background:#24391a;color:#fff;border-color:#24391a}
 .pill i{width:9px;height:9px;border-radius:50%;background:#9aa58f}.pill.cloud i{background:#5a9a1c}.pill.slow i{background:#d9a21b}.pill.on{background:#24391a;color:#fff;border-color:#24391a}
 .bowl{width:100%;height:auto}
@@ -63,7 +67,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
  <div class="wrap top">
   <div>
    <h1>鈞鈞抹茶帳🍵</h1>
-   <div class="pills"><span class="pill" id="sync"><i></i><span>連線中…</span></span><button class="pill authb" id="authBtn" hidden>Google 登入</button><span class="pill" id="today"></span><span class="pill" id="streak"></span></div>
+   <div class="pills"><span class="pill" id="sync"><i></i><span>連線中…</span></span><button class="pill authb" id="authBtn" hidden>GitHub 同步</button><button class="pill rfb" id="rfBtn" aria-label="重新整理">↻ 重新整理</button><span class="pill" id="today"></span><span class="pill" id="streak"></span></div>
   </div>
   <svg class="bowl" viewBox="0 0 500 380" role="img" aria-label="盛著抹茶泡沫的茶碗與茶筅">
    <defs>
@@ -448,7 +452,7 @@ footer{padding:24px max(5vw,16px);color:#c9d6b8;background:var(--deep);font-size
  </ul></div>
 </div></section>
 </main>
-<footer>鈞鈞抹茶帳🍵・一碗一碗慢慢來<br><button class="verbtn" id="verBtn">v2.1.4・改版紀錄</button></footer>
+<footer>鈞鈞抹茶帳🍵・一碗一碗慢慢來<br><button class="verbtn" id="verBtn">v2.2.0・改版紀錄</button></footer>
 <dialog id="cldlg" style="padding:20px 22px"><div class="dhead"><h2 style="margin:0">改版紀錄</h2></div><div id="clBody" style="max-height:65vh;overflow:auto"></div><div class="dacts"><button type="button" class="pri" id="clClose">關閉</button></div></dialog>
 
 <div class="toast" id="toast" hidden role="status"><span id="toastT"></span><button id="toastB" hidden>復原</button></div>
@@ -559,8 +563,9 @@ function hotelFix(){const l=(logs['2026-12']||[]).find(x=>x.id==='hc20261203');i
 function hotelMilk(){let ch=false;for(const l of logs['2026-12']||[]){if(!/^hc2026120[34]$/.test(l.id)||l._mk)continue;
  if(l.liq==='鮮奶')l.liq='明治おいしい牛乳';if(!/明治おいしい牛乳/.test(l.note||''))l.note=(l.note||'')+'（鮮奶：明治おいしい牛乳，12/3 在山形 ヨークベニマル 東根店買，¥213）';l._mk=1;ch=true}return ch}
 /* 版本與改版紀錄：每次更新在最上面加一筆 */
-const VERSION='2.1.4';
+const VERSION='2.2.0';
 const CHANGELOG=[
+ ['2.2.0','2026-12-10 00:35',['在最上方往下拉即可重新整理（先同步 GitHub 再重新載入最新版）','頁首加「↻ 重新整理」按鈕','修正 iPhone 往下拉過頭出現一大片空白']],
  ['2.1.4','2026-12-10 00:31',['甜度取消「赤藻糖醇」（仍可用「其他」自填）']],
  ['2.1.3','2026-12-10 00:30',['甜度「糖漿（冰糖水）」改名為「冰糖漿」']],
  ['2.1.2','2026-12-10 00:29',['甜度加回「楓糖漿」，放在三溫糖後、赤藻糖醇前（建議用淺色 Golden 等級、少量）']],
@@ -1146,6 +1151,16 @@ function upgradePhotos(){if(!goodNet())return;document.querySelectorAll('svg[dat
 window.addEventListener('online',()=>{PHOTO_BAD.clear();upgradePhotos()});
 function renderAll(){if(!items.some(i=>i.id===f.tea&&num(i.left)>0)){f.tea=newForm().tea}renderHead();renderForm();renderRecent();renderCab();renderHist();renderStats();upgradePhotos()}
 loadLocal();if(migrate()|migrate2()|migrate3()|migrate4()|migrate5()|migrate6()|migrate7()|migrate8()|migrate9()|migrate10()|migrate11()|migrate12()|migrate13()|migrate14()|migrate15()|migrate16()|migrate17()|migrate18())cache();if(firstCup()|hotelCups()|hotelFix()|hotelMilk()|toolFix()|wmlFix()|officeCup()|claudePhotos())cache();f=newForm();route();renderAll();setSync('local','連線中…');initDb();
+/* 重新整理：按鈕或在最上方往下拉 → 先同步 GitHub，再重新載入網頁（拿到最新版） */
+async function refreshAll(){const el=$('#ptr');el.textContent='重新整理中…';el.style.transform='translate(-50%,calc(env(safe-area-inset-top) + 12px))';
+ try{if(ghCfg()){clearTimeout(ghTimer);await ghSync()}}catch(e){}location.reload()}
+$('#rfBtn').onclick=refreshAll;
+(()=>{let y0=null,dy=0;const el=$('#ptr'),TH=80;
+ addEventListener('touchstart',e=>{if(scrollY<=0&&!document.querySelector('dialog[open]'))y0=e.touches[0].clientY;else y0=null;dy=0},{passive:true});
+ addEventListener('touchmove',e=>{if(y0==null)return;dy=e.touches[0].clientY-y0;if(dy<=0||scrollY>0){el.style.transform='translate(-50%,-60px)';return}
+  const t=Math.min(dy*.5,70);el.textContent=dy>TH?'↑ 放開重新整理':'↓ 下拉重新整理';el.style.transform=`translate(-50%,${t-50}px)`},{passive:true});
+ addEventListener('touchend',()=>{if(y0!=null&&dy>TH&&scrollY<=0)refreshAll();else el.style.transform='translate(-50%,-60px)';y0=null;dy=0},{passive:true});
+})();
 window.__mb={get items(){return items},get logs(){return logs},saveMonth,saveItems,renderAll,allLogs};
 }
 </script>
