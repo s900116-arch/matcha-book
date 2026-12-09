@@ -49,7 +49,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .pill{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:#2f4a22;border:1px solid #a9c08c;background:rgba(255,255,255,.45);border-radius:999px;padding:5px 12px}
 #ptr{position:fixed;left:50%;top:0;z-index:50;transform:translate(-50%,-60px);background:#24391a;color:#fff;border-radius:999px;padding:8px 16px;font-size:14px;box-shadow:0 4px 14px #0003;transition:transform .15s;pointer-events:none;white-space:nowrap}
-.rfb{font:inherit;font-size:14px;cursor:pointer;min-height:34px}
+.syncln{display:flex;align-items:center;gap:8px;margin-top:10px}
+.pill.sync{text-align:left;white-space:nowrap;font:inherit;font-size:13px;cursor:pointer;min-height:30px;padding:3px 12px;background:transparent;border-color:#bccfa3;color:#4a6236}
+.rfb{flex:none;width:32px;height:32px;min-height:32px;padding:0;border-radius:50%;font-size:17px;line-height:1;cursor:pointer;border:1px solid #bccfa3;background:rgba(255,255,255,.45);color:#2f4a22}
 .authb{font:inherit;font-size:14px;cursor:pointer;min-height:34px}.authb.in{background:#24391a;color:#fff;border-color:#24391a}
 .pill i{width:9px;height:9px;border-radius:50%;background:#9aa58f}.pill.cloud i{background:#5a9a1c}.pill.slow i{background:#d9a21b}.pill.on{background:#24391a;color:#fff;border-color:#24391a}
 .bowl{width:100%;height:auto}
@@ -67,7 +69,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
  <div class="wrap top">
   <div>
    <h1>鈞鈞抹茶帳🍵</h1>
-   <div class="pills"><span class="pill" id="sync"><i></i><span>連線中…</span></span><button class="pill authb" id="authBtn" hidden>GitHub 同步</button><button class="pill rfb" id="rfBtn" aria-label="重新整理">↻ 重新整理</button><span class="pill" id="today"></span><span class="pill" id="streak"></span></div>
+   <div class="pills"><span class="pill" id="today"></span><span class="pill" id="streak"></span></div>
+   <div class="syncln"><button type="button" class="pill sync" id="sync" title="GitHub 雲端同步設定"><i></i><span>連線中…</span></button><button type="button" class="rfb" id="rfBtn" aria-label="重新整理" title="重新整理">↻</button><button class="pill authb" id="authBtn" hidden>GitHub 同步</button></div>
   </div>
   <svg class="bowl" viewBox="0 0 500 380" role="img" aria-label="盛著抹茶泡沫的茶碗與茶筅">
    <defs>
@@ -452,7 +455,7 @@ footer{padding:24px max(5vw,16px);color:#c9d6b8;background:var(--deep);font-size
  </ul></div>
 </div></section>
 </main>
-<footer>鈞鈞抹茶帳🍵・一碗一碗慢慢來<br><button class="verbtn" id="verBtn">v2.2.0・改版紀錄</button></footer>
+<footer>鈞鈞抹茶帳🍵・一碗一碗慢慢來<br><button class="verbtn" id="verBtn">v2.2.1・改版紀錄</button></footer>
 <dialog id="cldlg" style="padding:20px 22px"><div class="dhead"><h2 style="margin:0">改版紀錄</h2></div><div id="clBody" style="max-height:65vh;overflow:auto"></div><div class="dacts"><button type="button" class="pri" id="clClose">關閉</button></div></dialog>
 
 <div class="toast" id="toast" hidden role="status"><span id="toastT"></span><button id="toastB" hidden>復原</button></div>
@@ -563,8 +566,9 @@ function hotelFix(){const l=(logs['2026-12']||[]).find(x=>x.id==='hc20261203');i
 function hotelMilk(){let ch=false;for(const l of logs['2026-12']||[]){if(!/^hc2026120[34]$/.test(l.id)||l._mk)continue;
  if(l.liq==='鮮奶')l.liq='明治おいしい牛乳';if(!/明治おいしい牛乳/.test(l.note||''))l.note=(l.note||'')+'（鮮奶：明治おいしい牛乳，12/3 在山形 ヨークベニマル 東根店買，¥213）';l._mk=1;ch=true}return ch}
 /* 版本與改版紀錄：每次更新在最上面加一筆 */
-const VERSION='2.2.0';
+const VERSION='2.2.1';
 const CHANGELOG=[
+ ['2.2.1','2026-12-10 00:40',['頁首重新排版：標題下先顯示今日狀態、連續天數；同步狀態縮成一行小字，點它可開 GitHub 設定；旁邊是 ↻ 重新整理圓鈕','移除重複的「GitHub 同步中」按鈕']],
  ['2.2.0','2026-12-10 00:35',['在最上方往下拉即可重新整理（先同步 GitHub 再重新載入最新版）','頁首加「↻ 重新整理」按鈕','修正 iPhone 往下拉過頭出現一大片空白']],
  ['2.1.4','2026-12-10 00:31',['甜度取消「赤藻糖醇」（仍可用「其他」自填）']],
  ['2.1.3','2026-12-10 00:30',['甜度「糖漿（冰糖水）」改名為「冰糖漿」']],
@@ -749,8 +753,8 @@ function setSync(s,t){const el=$('#sync');el.className='pill '+s;el.lastElementC
 const MIG=()=>migrate()|migrate2()|migrate3()|migrate4()|migrate5()|migrate6()|migrate7()|migrate8()|migrate9()|migrate10()|migrate11()|migrate12()|migrate13()|migrate14()|migrate15()|migrate16()|migrate17()|migrate18();
 function openGhDlg(){const c=ghCfg()||{};const d=$('#ghdlg');d.querySelector('[name=repo]').value=c.repo||'s900116-arch/matcha-data';d.querySelector('[name=token]').value=c.token||'';$('#ghOff').hidden=!c.token;try{d.showModal()}catch(e){d.setAttribute('open','')}}
 function initDb(){
- const ab=$('#authBtn');ab.hidden=false;
- const upd=()=>{const c=ghCfg();ab.textContent=c?'GitHub 同步中':'GitHub 同步';ab.classList.toggle('in',!!c);if(!c)setSync('local','只存在這台裝置・按「GitHub 同步」設定')};
+ const ab=$('#authBtn');$('#sync').onclick=openGhDlg;
+ const upd=()=>{const c=ghCfg();ab.textContent=c?'GitHub 同步中':'GitHub 同步';ab.classList.toggle('in',!!c);if(!c)setSync('local','未同步・點此設定 GitHub')};
  ab.onclick=openGhDlg;upd();
  $('#ghfrm').addEventListener('submit',async e=>{e.preventDefault();const F=e.target.elements;const repo=F.repo.value.trim().replace(/^https?:\/\/github\.com\//,'').replace(/\.git$|\/$/g,''),token=F.token.value.trim();
   if(!/^[\w.-]+\/[\w.-]+$/.test(repo)||!token){toast('請填 repo（帳號/名稱）和權杖');return}
