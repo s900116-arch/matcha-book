@@ -456,7 +456,7 @@ footer{padding:24px max(5vw,16px);color:#c9d6b8;background:var(--deep);font-size
  </ul></div>
 </div></section>
 </main>
-<footer>鈞鈞抹茶帳🍵・一碗一碗慢慢來<br><button class="verbtn" id="verBtn">v2.2.3・改版紀錄</button></footer>
+<footer>鈞鈞抹茶帳🍵・一碗一碗慢慢來<br><button class="verbtn" id="verBtn">v2.2.4・改版紀錄</button></footer>
 <dialog id="cldlg" style="padding:20px 22px"><div class="dhead"><h2 style="margin:0">改版紀錄</h2></div><div id="clBody" style="max-height:65vh;overflow:auto"></div><div class="dacts"><button type="button" class="pri" id="clClose">關閉</button></div></dialog>
 
 <div class="toast" id="toast" hidden role="status"><span id="toastT"></span><button id="toastB" hidden>復原</button></div>
@@ -567,8 +567,9 @@ function hotelFix(){const l=(logs['2026-12']||[]).find(x=>x.id==='hc20261203');i
 function hotelMilk(){let ch=false;for(const l of logs['2026-12']||[]){if(!/^hc2026120[34]$/.test(l.id)||l._mk)continue;
  if(l.liq==='鮮奶')l.liq='明治おいしい牛乳';if(!/明治おいしい牛乳/.test(l.note||''))l.note=(l.note||'')+'（鮮奶：明治おいしい牛乳，12/3 在山形 ヨークベニマル 東根店買，¥213）';l._mk=1;ch=true}return ch}
 /* 版本與改版紀錄：每次更新在最上面加一筆 */
-const VERSION='2.2.3';
+const VERSION='2.2.4';
 const CHANGELOG=[
+ ['2.2.4','2026-12-12 00:00',['新增 12/11 早上冰抹茶鮮奶紀錄（隨身條＋搖搖杯＋瑞穗鮮乳），隨身條扣 1 包']],
  ['2.2.3','2026-12-10 01:12',['井ヶ田仙台中央本店加上 Google 評分 ★4.3（303 則，2026/12）']],
  ['2.2.2','2026-12-10 01:10',['指南的お茶の井ヶ田 仙台中央本店資訊更新：郵遞區號、國際電話（可直接撥打）、營業時間、官網、免費試喝與座位區、Google 地圖導航按鈕']],
  ['2.2.1','2026-12-10 00:40',['頁首重新排版：標題下先顯示今日狀態、連續天數；同步狀態縮成一行小字，點它可開 GitHub 設定；旁邊是 ↻ 重新整理圓鈕','移除重複的「GitHub 同步中」按鈕']],
@@ -625,6 +626,12 @@ function claudePhotos(){let ch=false;for(const l of Object.values(logs).flat()){
  if(Array.isArray(l.photos)&&l.photos.some(u=>BLOBMAP[u])){l.photos=l.photos.map(u=>BLOBMAP[u]||u);ch=true}
  if(l.id==='fc20261208'&&!l._cp){l._cp=1;const P=(l.photos||[]).filter(u=>!String(u).startsWith('/_blob/'));if(!P.some(u=>/cup-1208/.test(u)))l.photos=[...Object.values(BLOBMAP),...P].slice(0,6);ch=true}}
  return ch}
+/* 12/11 早上（隨身條＋搖搖杯＋瑞穗鮮乳） */
+function morningCup(){const t=items.find(i=>i.id===3&&/隨身條/.test(i.name||''));if(!t||t._oc2)return false;const m='2026-12';
+ const L=(logs[m]=logs[m]||[]);t._oc2=1;
+ if(!L.some(l=>l.id==='oc20261211'))L.push({id:'oc20261211',date:'2026-12-11',time:'',tea:3,teaName:t.name,pack:2,g:2,kind:'latte',temp:'ice',tools:['搖搖杯'],wml:20,wt:0,liq:'瑞穗鮮乳（全脂）',ml:0,sugar:'無糖',sg:0,cost:0,tags:['公司下午茶'],note:'早上再一杯。隨身條 1 條＋20 ml 常溫水用搖搖杯搖開，倒進加了冰塊的瑞穗全脂鮮乳（綠白分層）。',photos:['img/cup-1211-layer.jpg'],_t:Date.now()});
+ if(num(t.grams))t.left=Math.max(0,r1(num(t.left)-2));t._t=Date.now();
+ return true}
 /* 茶粉狀態：低庫存、到期、開封天數、預估喝完 */
 function info(i){
  const g=num(i.grams),lf=num(i.left),d=daysTo(i.exp),o=i.opened?-daysTo(i.opened):null;
@@ -739,7 +746,7 @@ async function liftPhotos(){let ch=false;for(const l of flatLogs(logs)){const P=
  for(const i of items)if(/^data:image\//.test(i.img||'')){i.img=await ghUpload(i.img);ch=true}return ch}
 async function ghSync(){if(!ghCfg())return;if(ghBusy){ghAgain=true;return}ghBusy=true;setSync('slow','同步中…');
  try{for(let n=0;n<3;n++){stamp();const R=await ghPull();if(R)mergeRemote(R);
-   if(MIG()|firstCup()|hotelCups()|hotelFix()|hotelMilk()|toolFix()|wmlFix()|officeCup()|claudePhotos())stamp();
+   if(MIG()|firstCup()|hotelCups()|hotelFix()|hotelMilk()|toolFix()|wmlFix()|officeCup()|claudePhotos()|morningCup())stamp();
    await liftPhotos();
    const body={v:1,app:'鈞鈞抹茶帳',savedAt:new Date().toISOString(),items,presets,presetsT:ghSnap?ghSnap.presetsT||0:0,logs,del:ghDel};
    const txt=JSON.stringify(body);
@@ -1157,7 +1164,7 @@ function upgradePhotos(){if(!goodNet())return;document.querySelectorAll('svg[dat
  im.onload=()=>{if(done)return;clearTimeout(t);PHOTO_OK.add(u);swap()};im.onerror=()=>{clearTimeout(t);done=true;PHOTO_BAD.add(u)};im.src=u})}
 window.addEventListener('online',()=>{PHOTO_BAD.clear();upgradePhotos()});
 function renderAll(){if(!items.some(i=>i.id===f.tea&&num(i.left)>0)){f.tea=newForm().tea}renderHead();renderForm();renderRecent();renderCab();renderHist();renderStats();upgradePhotos()}
-loadLocal();if(migrate()|migrate2()|migrate3()|migrate4()|migrate5()|migrate6()|migrate7()|migrate8()|migrate9()|migrate10()|migrate11()|migrate12()|migrate13()|migrate14()|migrate15()|migrate16()|migrate17()|migrate18())cache();if(firstCup()|hotelCups()|hotelFix()|hotelMilk()|toolFix()|wmlFix()|officeCup()|claudePhotos())cache();f=newForm();route();renderAll();setSync('local','連線中…');initDb();
+loadLocal();if(migrate()|migrate2()|migrate3()|migrate4()|migrate5()|migrate6()|migrate7()|migrate8()|migrate9()|migrate10()|migrate11()|migrate12()|migrate13()|migrate14()|migrate15()|migrate16()|migrate17()|migrate18())cache();if(firstCup()|hotelCups()|hotelFix()|hotelMilk()|toolFix()|wmlFix()|officeCup()|claudePhotos()|morningCup())cache();f=newForm();route();renderAll();setSync('local','連線中…');initDb();
 /* 重新整理：按鈕或在最上方往下拉 → 先同步 GitHub，再重新載入網頁（拿到最新版） */
 async function refreshAll(){const el=$('#ptr');el.textContent='重新整理中…';el.style.transform='translate(-50%,calc(env(safe-area-inset-top) + 12px))';
  try{if(ghCfg()){clearTimeout(ghTimer);await ghSync()}}catch(e){}location.reload()}
