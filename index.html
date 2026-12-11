@@ -382,7 +382,7 @@ footer{padding:24px max(5vw,16px);color:#c9d6b8;background:var(--deep);font-size
 </style>
 <section class="band" data-view="guide" hidden><div class="wrap">
  <h2>抹茶怎麼泡：正統點法與日常做法</h2>
- <a class="plbtn" href="pricelist.html"><span>📋</span><span><b>丸久小山園 抹茶價目表</b><small>抹茶主力系列 11 個等級，日圓＋台幣（×0.21）、每克比價</small></span><span>›</span></a>
+ <a class="plbtn" href="pricelist.html?v=2.3.6"><span>📋</span><span><b>丸久小山園 抹茶價目表</b><small>抹茶主力系列 11 個等級，日圓＋台幣（×0.21）、每克比價</small></span><span>›</span></a>
  <p class="lead">以下整理自丸久小山園、一保堂、京都府茶業研究所的官方說明，以及咖啡館常用的拿鐵比例。日本老舖的份量本來就有些差異，下面列的是區間，從中間值開始調就好。</p>
 <style>
 .cmp{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 8px}.cmp th,.cmp td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.cmp th{font-size:13px;color:var(--mute);font-weight:500}.cmp td.n{white-space:nowrap}@media(max-width:600px){.cmp td.n{white-space:normal}}
@@ -458,7 +458,7 @@ footer{padding:24px max(5vw,16px);color:#c9d6b8;background:var(--deep);font-size
  </ul></div>
 </div></section>
 </main>
-<footer>鈞鈞抹茶帳🍵・一碗一碗慢慢來<br><button class="verbtn" id="verBtn">v2.3.5・改版紀錄</button></footer>
+<footer>鈞鈞抹茶帳🍵・一碗一碗慢慢來<br><button class="verbtn" id="verBtn">v2.3.6・改版紀錄</button></footer>
 <dialog id="cldlg" style="padding:20px 22px"><div class="dhead"><h2 style="margin:0">改版紀錄</h2></div><div id="clBody" style="max-height:65vh;overflow:auto"></div><div class="dacts"><button type="button" class="pri" id="clClose">關閉</button></div></dialog>
 
 <div class="toast" id="toast" hidden role="status"><span id="toastT"></span><button id="toastB" hidden>復原</button></div>
@@ -569,8 +569,9 @@ function hotelFix(){const l=(logs['2026-12']||[]).find(x=>x.id==='hc20261203');i
 function hotelMilk(){let ch=false;for(const l of logs['2026-12']||[]){if(!/^hc2026120[34]$/.test(l.id)||l._mk)continue;
  if(l.liq==='鮮奶')l.liq='明治おいしい牛乳';if(!/明治おいしい牛乳/.test(l.note||''))l.note=(l.note||'')+'（鮮奶：明治おいしい牛乳，12/3 在山形 ヨークベニマル 東根店買，¥213）';l._mk=1;ch=true}return ch}
 /* 版本與改版紀錄：每次更新在最上面加一筆 */
-const VERSION='2.3.5';
+const VERSION='2.3.6';
 const CHANGELOG=[
+ ['2.3.6','2026-12-12 02:20',['修正離線快取檔被清空，導致手機一直顯示舊版價目表；網頁改為每次向伺服器確認最新版']],
  ['2.3.5','2026-12-12 02:15',['價目表新增「風味位置」圖：依官方分布，由清爽澀味（青嵐）到醇厚溫和（天授），標出適合拿鐵／甜點的 4 款']],
  ['2.3.4','2026-12-12 02:10',['價目表移除風味條，只保留文字介紹']],
  ['2.3.3','2026-12-12 02:05',['價目表金輪、又玄、千木の白、五十鈴、青嵐加上風味條（色澤、香氣、旨味、苦味、回甘，滿分 10），介紹改依實際品飲心得','「怎麼選」補充：青嵐／五十鈴適合冷藏甜點、又玄適合拿鐵、金輪建議純飲']],
