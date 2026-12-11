@@ -458,7 +458,7 @@ footer{padding:24px max(5vw,16px);color:#c9d6b8;background:var(--deep);font-size
  </ul></div>
 </div></section>
 </main>
-<footer>鈞鈞抹茶帳🍵・一碗一碗慢慢來<br><button class="verbtn" id="verBtn">v2.3.1・改版紀錄</button></footer>
+<footer>鈞鈞抹茶帳🍵・一碗一碗慢慢來<br><button class="verbtn" id="verBtn">v2.3.2・改版紀錄</button></footer>
 <dialog id="cldlg" style="padding:20px 22px"><div class="dhead"><h2 style="margin:0">改版紀錄</h2></div><div id="clBody" style="max-height:65vh;overflow:auto"></div><div class="dacts"><button type="button" class="pri" id="clClose">關閉</button></div></dialog>
 
 <div class="toast" id="toast" hidden role="status"><span id="toastT"></span><button id="toastB" hidden>復原</button></div>
@@ -569,8 +569,9 @@ function hotelFix(){const l=(logs['2026-12']||[]).find(x=>x.id==='hc20261203');i
 function hotelMilk(){let ch=false;for(const l of logs['2026-12']||[]){if(!/^hc2026120[34]$/.test(l.id)||l._mk)continue;
  if(l.liq==='鮮奶')l.liq='明治おいしい牛乳';if(!/明治おいしい牛乳/.test(l.note||''))l.note=(l.note||'')+'（鮮奶：明治おいしい牛乳，12/3 在山形 ヨークベニマル 東根店買，¥213）';l._mk=1;ch=true}return ch}
 /* 版本與改版紀錄：每次更新在最上面加一筆 */
-const VERSION='2.3.1';
+const VERSION='2.3.2';
 const CHANGELOG=[
+ ['2.3.2','2026-12-12 01:50',['價目表每個茶名下方加上一句簡單介紹（等級定位、風味、適合用途）']],
  ['2.3.1','2026-12-12 01:45',['價目表只保留抹茶主力系列 11 個等級，加上系列介紹、怎麼選、容量提醒','茶名欄改窄、字體與價格一致，附讀音與「濃／薄・等級」小標','容量依小到大排序（20g→200g），新增「每克」比價欄；左右滑動時表頭與內容對齊']],
  ['2.3.0','2026-12-12 02:35',['新增「丸久小山園完整價目表」頁面：26 類茶品、日圓與台幣（×0.21）對照，分類快速跳轉，從「指南」一鍵打開']],
  ['2.2.4','2026-12-12 00:00',['新增 12/11 早上冰抹茶鮮奶紀錄（隨身條＋搖搖杯＋瑞穗鮮乳），隨身條扣 1 包']],
