@@ -382,8 +382,8 @@ footer{padding:24px max(5vw,16px);color:#c9d6b8;background:var(--deep);font-size
 </style>
 <section class="band" data-view="guide" hidden><div class="wrap">
  <h2>抹茶怎麼泡：正統點法與日常做法</h2>
- <a class="plbtn" href="pricelist-table.html?v=2.8.2"><span>📋</span><span><b>抹茶價目表</b><small>5 家店的價目表格＋簡介，日圓＋台幣（×0.21）</small></span><span>›</span></a>
- <a class="plbtn" href="pricelist.html?v=2.8.2"><span>🔍</span><span><b>抹茶比較表</b><small>5 家 61 款・可搜尋、篩選、依每克比價，附需求推薦</small></span><span>›</span></a>
+ <a class="plbtn" href="pricelist-table.html?v=2.8.3"><span>📋</span><span><b>抹茶價目表</b><small>5 家店的價目表格＋簡介，日圓＋台幣（×0.21）</small></span><span>›</span></a>
+ <a class="plbtn" href="pricelist.html?v=2.8.3"><span>🔍</span><span><b>抹茶比較表</b><small>5 家 61 款・可搜尋、篩選、依每克比價，附需求推薦</small></span><span>›</span></a>
  <p class="lead">以下整理自丸久小山園、一保堂、京都府茶業研究所的官方說明，以及咖啡館常用的拿鐵比例。日本老舖的份量本來就有些差異，下面列的是區間，從中間值開始調就好。</p>
 <style>
 .cmp{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 8px}.cmp th,.cmp td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.cmp th{font-size:13px;color:var(--mute);font-weight:500}.cmp td.n{white-space:nowrap}@media(max-width:600px){.cmp td.n{white-space:normal}}
@@ -459,7 +459,7 @@ footer{padding:24px max(5vw,16px);color:#c9d6b8;background:var(--deep);font-size
  </ul></div>
 </div></section>
 </main>
-<footer>鈞鈞抹茶帳🍵・一碗一碗慢慢來<br><button class="verbtn" id="verBtn">v2.8.2・改版紀錄</button></footer>
+<footer>鈞鈞抹茶帳🍵・一碗一碗慢慢來<br><button class="verbtn" id="verBtn">v2.8.3・改版紀錄</button></footer>
 <dialog id="cldlg" style="padding:20px 22px"><div class="dhead"><h2 style="margin:0">改版紀錄</h2></div><div id="clBody" style="max-height:65vh;overflow:auto"></div><div class="dacts"><button type="button" class="pri" id="clClose">關閉</button></div></dialog>
 
 <div class="toast" id="toast" hidden role="status"><span id="toastT"></span><button id="toastB" hidden>復原</button></div>
@@ -570,8 +570,9 @@ function hotelFix(){const l=(logs['2026-12']||[]).find(x=>x.id==='hc20261203');i
 function hotelMilk(){let ch=false;for(const l of logs['2026-12']||[]){if(!/^hc2026120[34]$/.test(l.id)||l._mk)continue;
  if(l.liq==='鮮奶')l.liq='明治おいしい牛乳';if(!/明治おいしい牛乳/.test(l.note||''))l.note=(l.note||'')+'（鮮奶：明治おいしい牛乳，12/3 在山形 ヨークベニマル 東根店買，¥213）';l._mk=1;ch=true}return ch}
 /* 版本與改版紀錄：每次更新在最上面加一筆 */
-const VERSION='2.8.2';
+const VERSION='2.8.3';
 const CHANGELOG=[
+ ['2.8.3','2026-12-13 00:45',['一保堂祥慶依官方說明更新：2027 羊年新配方、薄濃皆可、國際官網免稅價 ¥2,500']],
  ['2.8.2','2026-12-13 00:30',['丸久購買須知補上：每筆訂單抹茶限 5 件、寄台灣 EMS 約 ¥2,450、賞味期 7 個月']],
  ['2.8.1','2026-12-13 00:25',['丸久國際官網其他抹茶改為只列分類與價格範圍，不逐款列出']],
  ['2.8.0','2026-12-13 00:20',['丸久小山園新增國際官網其他抹茶 42 款：茶道宗家御好、寺院御好、限定茶（含冷水用泡楽・涼雲、低咖啡因）、料理用、加糖','比較表新增「冷水可泡」標籤']],
