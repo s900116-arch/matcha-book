@@ -1,5 +1,5 @@
 // 離線快取：網頁本體先抓網路（拿到最新版），失敗才用快取；圖片先用快取；GitHub API 一律走網路。
-const CACHE = 'matcha-book-v2.7.1';
+const CACHE = 'matcha-book-v2.7.2';
 const SHELL = ['./', './index.html', './pricelist.html', './pricelist-table.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/matcha-icon.svg'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
