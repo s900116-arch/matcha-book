@@ -101,7 +101,7 @@ function match(it){
  if(st.rec!==null)return D.rec[st.rec].ids.includes(it.id);
  if(st.b.size&&!st.b.has(it.b))return false;
  for(const u of st.u){if(u==='cheap'){if(!(it.pg&&it.pg<=20))return false}else if(u==='instock'){if(it.sold)return false}else if(!it.u.includes(u))return false}
- if(st.q){const t=(it.n+' '+it.r+' '+it.lvl+' '+it.d+' '+D.brands[it.b].name+' '+D.brands[it.b].short+' '+it.u.map(x=>U[x][0]).join(' ')).toLowerCase();if(!st.q.split(/\s+/).every(w=>t.includes(w)))return false}
+ if(st.q){const t=(it.n+' '+it.r+' '+it.lvl+' '+it.d+' '+D.brands[it.b].name+' '+D.brands[it.b].short+' '+it.u.map(x=>U[x][0]).join(' ')+(it.bit?' 苦澀'+it.bit:'')).toLowerCase();if(!st.q.split(/\s+/).every(w=>t.includes(w)))return false}
  return true}
 function card(it){
  const b=D.brands[it.b],m=it.s[it.m];
