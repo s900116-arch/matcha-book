@@ -382,9 +382,9 @@ footer{padding:24px max(5vw,16px);color:#c9d6b8;background:var(--deep);font-size
 </style>
 <section class="band" data-view="guide" hidden><div class="wrap">
  <h2>抹茶怎麼泡：正統點法與日常做法</h2>
- <a class="plbtn" href="pricelist-table.html?v=2.14.4"><span>📋</span><span><b>抹茶價目表</b><small>丸久、一保堂、井ヶ田、中村藤吉、星野、辻利兵衛、祇園辻利、辻利茶舗，價目表格＋簡介</small></span><span>›</span></a>
- <a class="plbtn" href="pricelist.html?v=2.14.4"><span>🔍</span><span><b>抹茶比較表</b><small>8 家 94 款・可搜尋、篩選、依每克比價，附需求推薦</small></span><span>›</span></a>
- <a class="plbtn" href="hojicha.html?v=2.14.4"><span>🟤</span><span><b>焙茶價目表</b><small>丸久小山園、HOHO HOJICHA、辻利茶舗，茶葉與焙茶粉</small></span><span>›</span></a>
+ <a class="plbtn" href="pricelist-table.html?v=2.15.0"><span>📋</span><span><b>抹茶價目表</b><small>丸久、一保堂、井ヶ田、中村藤吉、星野、辻利兵衛、祇園辻利、辻利茶舗，價目表格＋簡介</small></span><span>›</span></a>
+ <a class="plbtn" href="pricelist.html?v=2.15.0"><span>🔍</span><span><b>抹茶比較表</b><small>8 家 94 款・可搜尋、篩選、依每克比價，附需求推薦</small></span><span>›</span></a>
+ <a class="plbtn" href="hojicha.html?v=2.15.0"><span>🟤</span><span><b>焙茶價目表</b><small>丸久小山園、HOHO HOJICHA、辻利茶舗，茶葉與焙茶粉</small></span><span>›</span></a>
  <p class="lead">以下整理自丸久小山園、一保堂、京都府茶業研究所的官方說明，以及咖啡館常用的拿鐵比例。日本老舖的份量本來就有些差異，下面列的是區間，從中間值開始調就好。</p>
 <style>
 .cmp{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 8px}.cmp th,.cmp td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.cmp th{font-size:13px;color:var(--mute);font-weight:500}.cmp td.n{white-space:nowrap}@media(max-width:600px){.cmp td.n{white-space:normal}}
@@ -460,7 +460,7 @@ footer{padding:24px max(5vw,16px);color:#c9d6b8;background:var(--deep);font-size
  </ul></div>
 </div></section>
 </main>
-<footer>鈞鈞抹茶帳🍵・一碗一碗慢慢來<br><button class="verbtn" id="verBtn">v2.14.4・改版紀錄</button></footer>
+<footer>鈞鈞抹茶帳🍵・一碗一碗慢慢來<br><button class="verbtn" id="verBtn">v2.15.0・改版紀錄</button></footer>
 <dialog id="cldlg" style="padding:20px 22px"><div class="dhead"><h2 style="margin:0">改版紀錄</h2></div><div id="clBody" style="max-height:65vh;overflow:auto"></div><div class="dacts"><button type="button" class="pri" id="clClose">關閉</button></div></dialog>
 
 <div class="toast" id="toast" hidden role="status"><span id="toastT"></span><button id="toastB" hidden>復原</button></div>
@@ -522,13 +522,13 @@ const DRAW={
  strainer:()=>`<rect x="26" y="4" width="8" height="34" rx="3" fill="url(#gSteel)"/><circle cx="29" cy="12" r="1.6" fill="#fff" opacity=".6"/><circle cx="31" cy="20" r="1.6" fill="#fff" opacity=".6"/><circle cx="29" cy="28" r="1.6" fill="#fff" opacity=".6"/><circle cx="30" cy="54" r="17" fill="url(#gMesh)" stroke="#9aa2a8" stroke-width="3"/><circle cx="30" cy="54" r="17" fill="none" stroke="#d9dde0" stroke-width="1"/><path d="M27 71 h6 v6 a3 3 0 0 1 -6 0z" fill="#b8bec3"/><circle cx="30" cy="76" r="1.4" fill="#f2f3ef"/>`,
  shaker:()=>`<path d="M16 28 h28 l-3 46 q-1 4 -5 4 h-12 q-4 0 -5 -4z" fill="#eef3f5" stroke="#5b6266" stroke-width="1.2"/><path d="M17.6 50 q12 -4 25 0 l-1.6 24 q-1 4 -5 4 h-12 q-4 0 -5 -4z" fill="#a9cf62"/><rect x="13" y="16" width="34" height="12" rx="2" fill="#fff" stroke="#5b6266" stroke-width="1.2"/><path d="M17 16v12M21 16v12M25 16v12M29 16v12M33 16v12M37 16v12M41 16v12" stroke="#5b6266" stroke-width=".8"/><path d="M15 16 q15 -14 30 0z" fill="#fff" stroke="#5b6266" stroke-width="1.2"/>`
 };
-const ICONMAP={'img/senun-pack.jpg':['bag','仙雲の昔'],'img/shoun-pack.jpg':['bag','祥雲'],'img/sticks.jpg':['stick'],'img/set-bowl.jpg':['bowl'],'img/set-whisk.jpg':['whisk'],'img/set-stand.jpg':['stand'],'img/set-scoop.jpg':['scoop'],'img/strainer.jpg':['strainer'],'img/mini-shaker.jpg':['shaker'],'img/premium-set.jpg':['shaker'],'img/tokichi-sho.jpg':['bag','祥の昔'],'img/tokichi-fuji.jpg':['bag','藤の白']};
+const ICONMAP={'img/senun-pack.jpg':['bag','仙雲の昔'],'img/shoun-pack.jpg':['bag','祥雲'],'img/sticks.jpg':['stick'],'img/set-bowl.jpg':['bowl'],'img/set-whisk.jpg':['whisk'],'img/set-stand.jpg':['stand'],'img/set-scoop.jpg':['scoop'],'img/strainer.jpg':['strainer'],'img/mini-shaker.jpg':['shaker'],'img/premium-set.jpg':['shaker'],'img/tokichi-sho.jpg':['bag','祥の昔'],'img/tokichi-fuji.jpg':['bag','藤の白'],'img/muji-spoon.jpg':['scoop']};
 const COVERMAP={'img/senun-banner.jpg':['tea','仙雲の昔','','both'],'img/shoun-banner.jpg':['tea','祥雲','','usu'],'img/set-cover.jpg':['set']};
 const userPhoto=u=>typeof u==='string'&&(u.startsWith('gh:photos/')||/^img\/cup-[\w-]+\.jpg$/.test(u)||/^data:image\/(jpeg|png|webp);base64,/.test(u));
 function iconFor(i){if(!i)return null;if(ICONMAP[i.img]){const m=ICONMAP[i.img];return m[0]==='bag'?[m[0],m[1],teaType(i)]:m}
  if(i.cat==='茶粉')return PK(i)?['stick']:['bag',String(i.name||'').replace(/^抹茶\s*/,'').slice(0,5),teaType(i)];
  const n=i.name||'';return /茶碗/.test(n)?['bowl']:/茶筅立|くせ直し/.test(n)?['stand']:/茶筅/.test(n)?['whisk']:/茶杓|茶撥/.test(n)?['scoop']:/濾網|茶こし|篩/.test(n)?['strainer']:/搖搖|シェイカー|SHAKER/i.test(n)?['shaker']:null}
-const PHOTO_OK=new Set(),PHOTO_BAD=new Set(),PHOTOS=new Set(['img/senun-pack.jpg','img/shoun-pack.jpg','img/sticks.jpg','img/set-bowl.jpg','img/set-whisk.jpg','img/set-stand.jpg','img/set-scoop.jpg','img/strainer.jpg','img/mini-shaker.jpg','img/senun-banner.jpg','img/shoun-banner.jpg','img/set-cover.jpg','img/tokichi-sho.jpg','img/tokichi-fuji.jpg']);
+const PHOTO_OK=new Set(),PHOTO_BAD=new Set(),PHOTOS=new Set(['img/senun-pack.jpg','img/shoun-pack.jpg','img/sticks.jpg','img/set-bowl.jpg','img/set-whisk.jpg','img/set-stand.jpg','img/set-scoop.jpg','img/strainer.jpg','img/mini-shaker.jpg','img/senun-banner.jpg','img/shoun-banner.jpg','img/set-cover.jpg','img/tokichi-sho.jpg','img/tokichi-fuji.jpg','img/muji-spoon.jpg']);
 const goodNet=()=>{if(navigator.onLine===false)return false;const c=navigator.connection;return !(c&&(c.saveData||/(^|-)2g$/.test(c.effectiveType||'')))};
 function pic(i,cls){if(userPhoto(i.img))return`<img class="${cls}" src="${esc(i.img)}" alt="" loading="lazy">`;const ph=PHOTOS.has(i.img)?i.img:'';if(ph&&PHOTO_OK.has(ph))return`<img class="${cls}" src="${ph}" alt="">`;const k=iconFor(i);if(!k)return'';const svg=SV('0 0 60 84',DRAW[k[0]](k[1]||'',k[2]),cls,i.name);return ph?svg.replace('<svg ',`<svg data-photo="${ph}" `):svg}
 
@@ -571,8 +571,9 @@ function hotelFix(){const l=(logs['2026-12']||[]).find(x=>x.id==='hc20261203');i
 function hotelMilk(){let ch=false;for(const l of logs['2026-12']||[]){if(!/^hc2026120[34]$/.test(l.id)||l._mk)continue;
  if(l.liq==='鮮奶')l.liq='明治おいしい牛乳';if(!/明治おいしい牛乳/.test(l.note||''))l.note=(l.note||'')+'（鮮奶：明治おいしい牛乳，12/3 在山形 ヨークベニマル 東根店買，¥213）';l._mk=1;ch=true}return ch}
 /* 版本與改版紀錄：每次更新在最上面加一筆 */
-const VERSION='2.14.4';
+const VERSION='2.15.0';
 const CHANGELOG=[
+ ['2.15.0','2026-12-15 12:31',['茶櫃新增道具：無印良品不鏽鋼長柄計量匙／小（5 ml，NT$69，12/14 入手），附舀量換算與校正方法']],
  ['2.14.4','2026-12-15 09:35',['中村藤吉 global.tokichi.jp 更正為「國際官網」（台幣計價寄台灣），茶櫃、價目表、比較表同步','價目表中村藤吉 100g 袋與別製初昔的國際官網價格更新到最新']],
  ['2.14.3','2026-12-15 02:10',['茶櫃的祥の昔、藤の白換上官網罐子照片；離線或網路不好時自動改用程式插畫','祥の昔標籤改為「両様」（濃薄兩用）']],
  ['2.14.2','2026-12-15 01:55',['祥の昔補上官方資料：裏千家鵬雲斎宗匠御好、風味刻度（旨味 3／苦澀 3／甘味 3／層次 2）、薄茶與濃茶泡法、賞味期 2 個月（茶櫃、價目表、比較表同步）']],
@@ -697,6 +698,9 @@ function tkFix2(){const t=items.find(i=>i.id===2026121501&&/祥の昔/.test(i.na
  t._tk2=1;t.jp='30 g 罐・濃薄兩用・裏千家鵬雲斎宗匠御好';t.flavor='官方風味（1–5）：旨味 3、苦澀 3、甘味 3、層次 2。旨味柔和圓潤、帶淡淡甜，有厚度但不沉重，後段微苦收尾、餘韻清爽，三味非常平衡';t.use='薄茶：茶杓 2 杓（2 g）＋80°C 熱水 70 ml，用茶筅刷勻。濃茶：茶杓 4 杓（4 g）＋80°C 熱水 40 ml，分幾次慢慢加水、用茶筅練開；太稠就再加一點熱水。';t.tip='官方賞味期只有 2 個月，到貨後盡早開、早點喝完。抹茶易結塊，加水前先過篩或用乾茶筅撥鬆。官方建議做濃茶從這一款開始；加牛奶也能保有茶感。';t._t=Date.now();return true}
 function tkImg(){let ch=false;for(const[id,u]of[[2026121501,'img/tokichi-sho.jpg'],[2026121502,'img/tokichi-fuji.jpg']]){const t=items.find(i=>i.id===id);if(!t||t._tki)continue;t._tki=1;if(!t.img||!t.imgSet){t.img=u;t.imgSet=1}if(id===2026121501)t.jp='30 g 罐・濃薄兩用・裏千家鵬雲斎宗匠御好';t._t=Date.now();ch=true}return ch}
 function tkBuy(){let ch=false;for(const t of items){if((t.id===2026121501||t.id===2026121502)&&/台灣官網/.test(t.buy||'')){t.buy=t.buy.replace('中村藤吉本店 台灣官網（global.tokichi.jp）','中村藤吉本店 國際官網（global.tokichi.jp，台幣計價寄台灣）');t._t=Date.now();ch=true}}return ch}
+function mujiSpoon(){if(items.some(i=>i.id===2026121401))return false;
+ items.push({id:2026121401,name:'不鏽鋼長柄計量匙／小',jp:'5 ml・匙內有 1/2 刻度・無印良品',img:'img/muji-spoon.jpg',imgSet:1,cat:'點茶',st:'own',brand:'無印良品（MUJI）・18-8 不鏽鋼・約 3.5 × 18 cm',price:'69',buy:'2026-12-14・無印良品門市',exp:'',use:'舀抹茶用。刮平一匙（5 ml）約 1.5–2.5 g＝一杯薄茶或拿鐵；舀到匙內 1/2 刻度約 1 g。柄長 18 cm，20 g／30 g 小罐挖到底也不沾手，適合帶去公司配搖搖杯。',tip:'5 ml 是容量不是重量：抹茶輕又蓬鬆，第一次用秤量「刮平 3 匙」再除以 3，就知道這罐茶一匙幾克；每罐茶、過篩與否都會不同，舀法固定（舀滿刮平、不壓）才準。用完擦乾，可放洗碗機。'});
+ return true}
 function sundayCup(){const t=items.find(i=>i.id===2&&/祥雲/.test(i.name||''));if(!t||t._sc)return false;const m='2026-12';
  const L=(logs[m]=logs[m]||[]);t._sc=1;
  if(!L.some(l=>l.id==='sc20261213'))L.push({id:'sc20261213',date:'2026-12-13',time:'10:00',tea:2,teaName:t.name,g:2,kind:'latte',temp:'ice',tools:['專業抹茶組'],wml:58,wt:80,liq:'鮮乳',ml:170,sugar:'無糖',sg:0,cost:0,tags:['週日早晨'],note:'週日早晨，親手刷一碗從日本帶回來的祥雲。茶粉過篩後加熱水，刷茶總重 60 g（約 58 ml 水），倒進約 170 ml 冰鮮乳，做成綠白漸層抹茶拿鐵，配年輪蛋糕。',photos:['img/cup-1213-layer.jpg','img/cup-1213-cake.jpg','img/cup-1213-set.jpg','img/cup-1213-sift.jpg','img/cup-1213-water.jpg','img/cup-1213-whisk.jpg','img/cup-1213-foam.jpg','img/cup-1213-pack.jpg','img/cup-1213-milk.jpg'],_t:Date.now()});
@@ -816,7 +820,7 @@ async function liftPhotos(){let ch=false;for(const l of flatLogs(logs)){const P=
  for(const i of items)if(/^data:image\//.test(i.img||'')){i.img=await ghUpload(i.img);ch=true}return ch}
 async function ghSync(){if(!ghCfg())return;if(ghBusy){ghAgain=true;return}ghBusy=true;setSync('slow','同步中…');
  try{for(let n=0;n<3;n++){stamp();const R=await ghPull();if(R)mergeRemote(R);
-   if(MIG()|firstCup()|hotelCups()|hotelFix()|hotelMilk()|toolFix()|wmlFix()|officeCup()|claudePhotos()|morningCup()|sundayCup()|tokichiOrder()|tkFix()|tkFix2()|tkImg()|tkBuy())stamp();
+   if(MIG()|firstCup()|hotelCups()|hotelFix()|hotelMilk()|toolFix()|wmlFix()|officeCup()|claudePhotos()|morningCup()|sundayCup()|tokichiOrder()|tkFix()|tkFix2()|tkImg()|tkBuy()|mujiSpoon())stamp();
    await liftPhotos();
    const body={v:1,app:'鈞鈞抹茶帳',savedAt:new Date().toISOString(),items,presets,presetsT:ghSnap?ghSnap.presetsT||0:0,logs,del:ghDel};
    const txt=JSON.stringify(body);
@@ -1234,7 +1238,7 @@ function upgradePhotos(){if(!goodNet())return;document.querySelectorAll('svg[dat
  im.onload=()=>{if(done)return;clearTimeout(t);PHOTO_OK.add(u);swap()};im.onerror=()=>{clearTimeout(t);done=true;PHOTO_BAD.add(u)};im.src=u})}
 window.addEventListener('online',()=>{PHOTO_BAD.clear();upgradePhotos()});
 function renderAll(){if(!items.some(i=>i.id===f.tea&&num(i.left)>0)){f.tea=newForm().tea}renderHead();renderForm();renderRecent();renderCab();renderHist();renderStats();upgradePhotos()}
-loadLocal();if(migrate()|migrate2()|migrate3()|migrate4()|migrate5()|migrate6()|migrate7()|migrate8()|migrate9()|migrate10()|migrate11()|migrate12()|migrate13()|migrate14()|migrate15()|migrate16()|migrate17()|migrate18())cache();if(firstCup()|hotelCups()|hotelFix()|hotelMilk()|toolFix()|wmlFix()|officeCup()|claudePhotos()|morningCup()|sundayCup()|tokichiOrder()|tkFix()|tkFix2()|tkImg()|tkBuy())cache();f=newForm();route();renderAll();setSync('local','連線中…');initDb();
+loadLocal();if(migrate()|migrate2()|migrate3()|migrate4()|migrate5()|migrate6()|migrate7()|migrate8()|migrate9()|migrate10()|migrate11()|migrate12()|migrate13()|migrate14()|migrate15()|migrate16()|migrate17()|migrate18())cache();if(firstCup()|hotelCups()|hotelFix()|hotelMilk()|toolFix()|wmlFix()|officeCup()|claudePhotos()|morningCup()|sundayCup()|tokichiOrder()|tkFix()|tkFix2()|tkImg()|tkBuy()|mujiSpoon())cache();f=newForm();route();renderAll();setSync('local','連線中…');initDb();
 /* 重新整理：按鈕或在最上方往下拉 → 先同步 GitHub，再重新載入網頁（拿到最新版） */
 async function refreshAll(){const el=$('#ptr');el.textContent='重新整理中…';el.style.transform='translate(-50%,calc(env(safe-area-inset-top) + 12px))';
  try{if(ghCfg()){clearTimeout(ghTimer);await ghSync()}}catch(e){}location.reload()}
