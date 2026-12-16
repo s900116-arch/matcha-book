@@ -317,6 +317,21 @@ dialog textarea[name=note],#fNote{min-height:120px;overflow:hidden;resize:none;l
  </details>
  <div class="dacts"><button type="button" id="ghOff" hidden>停止同步</button><button class="pri" type="submit">連線並同步</button></div>
 </form></dialog>
+<dialog id="pushdlg"><div style="padding:20px">
+ <div class="dtop"><h3 style="font-size:22px;margin:0">🔔 上架通知</h3><button type="button" class="dx" data-close aria-label="關閉">×</button></div>
+ <p class="meta" style="margin:0 0 10px">GitHub 每 10 分鐘幫你看一次官網，追蹤的抹茶從缺貨變有貨，就推播到這台手機。GitHub 尖峰時可能慢 5–15 分鐘。</p>
+ <ol style="margin:0 0 10px;padding-left:20px;line-height:1.7;font-size:14px">
+  <li>iPhone 要 <b>iOS 16.4 以上</b>，而且要從<b>主畫面的圖示</b>打開這個 App（用 Safari 開網頁收不到）。</li>
+  <li>先設定好「GitHub 雲端同步」。</li>
+  <li>按下面的按鈕，跳出詢問時選<b>允許</b>。</li>
+ </ol>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="pri" id="pushOn">開啟這台的通知</button><button type="button" id="pushRefresh">重新整理狀態</button></div>
+ <p class="meta" id="pushMsg" style="margin:8px 0 0"></p>
+ <h4 style="margin:14px 0 6px">追蹤清單</h4>
+ <div id="watchList" class="meta">讀取中…</div>
+ <p class="meta" style="margin:10px 0 0">想追蹤別的茶，跟 Claude 說一聲就能加進清單。</p>
+ <div class="dacts"><button type="button" data-close>關閉</button></div>
+</div></dialog>
 <dialog id="ldlg"><form id="lfrm">
  <div class="dtop"><h3 style="font-size:22px;margin:0">編輯紀錄</h3><button type="button" class="dx" data-close aria-label="關閉" autofocus>×</button></div>
  <div style="display:grid;gap:12px">
@@ -407,11 +422,12 @@ footer{padding:24px max(5vw,16px);color:#c9d6b8;background:var(--deep);font-size
 </style>
 <section class="band" data-view="guide" hidden><div class="wrap">
  <h2>抹茶怎麼泡：正統點法與日常做法</h2>
- <a class="plbtn" href="mytea.html?v=2.28.4"><span>🍵</span><span><b>我的抹茶價目表</b><small>手上有的、運送中的抹茶，依等級排序，自動讀茶櫃狀態</small></span><span>›</span></a>
- <a class="plbtn" href="pricelist-table.html?v=2.28.4"><span>📋</span><span><b>抹茶價目表</b><small>丸久、一保堂、井ヶ田、中村藤吉、星野、辻利兵衛、祇園辻利、辻利茶舗，價目表格＋簡介</small></span><span>›</span></a>
- <a class="plbtn" href="pricelist.html?v=2.28.4"><span>🔍</span><span><b>抹茶比較表</b><small>9 家 98 款・可搜尋、篩選、依每克比價，附需求推薦</small></span><span>›</span></a>
- <a class="plbtn" href="hojicha.html?v=2.28.4"><span>🟤</span><span><b>焙茶價目表</b><small>丸久小山園、HOHO HOJICHA、辻利茶舗，茶葉與焙茶粉</small></span><span>›</span></a>
- <a class="plbtn" href="recipes.html?v=2.28.4"><span>🍳</span><span><b>抹茶料理</b><small>飲品、冰品、免烤甜點、早餐、鹹食，附材料與步驟</small></span><span>›</span></a>
+ <a class="plbtn" href="mytea.html?v=2.29.0"><span>🍵</span><span><b>我的抹茶價目表</b><small>手上有的、運送中的抹茶，依等級排序，自動讀茶櫃狀態</small></span><span>›</span></a>
+ <a class="plbtn" href="pricelist-table.html?v=2.29.0"><span>📋</span><span><b>抹茶價目表</b><small>丸久、一保堂、井ヶ田、中村藤吉、星野、辻利兵衛、祇園辻利、辻利茶舗，價目表格＋簡介</small></span><span>›</span></a>
+ <a class="plbtn" href="pricelist.html?v=2.29.0"><span>🔍</span><span><b>抹茶比較表</b><small>9 家 98 款・可搜尋、篩選、依每克比價，附需求推薦</small></span><span>›</span></a>
+ <a class="plbtn" href="hojicha.html?v=2.29.0"><span>🟤</span><span><b>焙茶價目表</b><small>丸久小山園、HOHO HOJICHA、辻利茶舗，茶葉與焙茶粉</small></span><span>›</span></a>
+ <a class="plbtn" href="recipes.html?v=2.29.0"><span>🍳</span><span><b>抹茶料理</b><small>飲品、冰品、免烤甜點、早餐、鹹食，附材料與步驟</small></span><span>›</span></a>
+ <a class="plbtn" href="#" id="pushOpen"><span>🔔</span><span><b>上架通知</b><small>想要的抹茶一上架，就推播到手機</small></span><span>›</span></a>
  <p class="lead">以下整理自丸久小山園、一保堂、京都府茶業研究所的官方說明，以及咖啡館常用的拿鐵比例。日本老舖的份量本來就有些差異，下面列的是區間，從中間值開始調就好。</p>
 <style>
 .cmp{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 8px}.cmp th,.cmp td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.cmp th{font-size:13px;color:var(--mute);font-weight:500}.cmp td.n{white-space:nowrap}@media(max-width:600px){.cmp td.n{white-space:normal}}
@@ -487,7 +503,7 @@ footer{padding:24px max(5vw,16px);color:#c9d6b8;background:var(--deep);font-size
  </ul></div>
 </div></section>
 </main>
-<footer>鈞鈞抹茶帳🍵・一碗一碗慢慢來<br><button class="verbtn" id="verBtn">v2.28.4・改版紀錄</button></footer>
+<footer>鈞鈞抹茶帳🍵・一碗一碗慢慢來<br><button class="verbtn" id="verBtn">v2.29.0・改版紀錄</button></footer>
 <dialog id="cldlg" style="padding:20px 22px"><div class="dhead"><h2 style="margin:0">改版紀錄</h2></div><div id="clBody" style="max-height:65vh;overflow:auto"></div><div class="dacts"><button type="button" class="pri" id="clClose">關閉</button></div></dialog>
 
 <div class="toast" id="toast" hidden role="status"><span id="toastT"></span><button id="toastB" hidden>復原</button></div>
@@ -598,8 +614,9 @@ function hotelFix(){const l=(logs['2026-12']||[]).find(x=>x.id==='hc20261203');i
 function hotelMilk(){let ch=false;for(const l of logs['2026-12']||[]){if(!/^hc2026120[34]$/.test(l.id)||l._mk)continue;
  if(l.liq==='鮮奶')l.liq='明治おいしい牛乳';if(!/明治おいしい牛乳/.test(l.note||''))l.note=(l.note||'')+'（鮮奶：明治おいしい牛乳，12/3 在山形 ヨークベニマル 東根店買，¥213）';l._mk=1;ch=true}return ch}
 /* 版本與改版紀錄：每次更新在最上面加一筆 */
-const VERSION='2.28.4';
+const VERSION='2.29.0';
 const CHANGELOG=[
+ ['2.29.0','2026-12-17 00:42',['新增「🔔 上架通知」：在指南按「上架通知」→「開啟這台的通知」，追蹤的抹茶從缺貨變有貨就推播到手機（iPhone 需 iOS 16.4 以上、從主畫面圖示打開）','檢查由私人 repo 的 GitHub Actions 每 10 分鐘執行一次，第一個追蹤：丸久 聖夜の白（20g／40g，追蹤到 12/25）','通知視窗可看追蹤清單、各容量有貨／缺貨與價格，點通知直接打開官網商品頁']],
  ['2.28.4','2026-12-17 00:27',['茶櫃的雲鶴、金輪風味換成丸久小山園官方說明：雲鶴＝口感柔和、甘香恰到好處、有醇厚感的代表性上級抹茶，官方也推薦做濃茶；金輪＝新鮮感、圓潤、醇厚兼具的獨特風味','抹茶比較表的雲鶴、金輪說明同步更新']],
  ['2.28.3','2026-12-17 00:18',['抹茶價目表的星野製茶園、祇園辻利、辻利兵衛本店、辻利茶舗台灣加上官網連結，9 家都有了']],
  ['2.28.2','2026-12-17 00:17',['抹茶價目表的お茶の井ヶ田加上官網連結']],
@@ -1339,7 +1356,7 @@ $('#rfBtn').onclick=refreshAll;
   const t=Math.min(dy*.5,70);el.textContent=dy>TH?'↑ 放開重新整理':'↓ 下拉重新整理';el.style.transform=`translate(-50%,${t-50}px)`},{passive:true});
  addEventListener('touchend',()=>{if(y0!=null&&dy>TH&&scrollY<=0)refreshAll();else el.style.transform='translate(-50%,-60px)';y0=null;dy=0},{passive:true});
 })();
-window.__mb={get items(){return items},get logs(){return logs},saveMonth,saveItems,renderAll,allLogs,dbg:{get del(){return ghDel},get snap(){return ghSnap},takeSnap,sync:ghSync,mock(g,p){gh=g;ghPull=p}}};
+window.__mbGH={gh:(...a)=>gh(...a),ghCfg:()=>ghCfg(),esc:v=>esc(v)};window.__mb={get items(){return items},get logs(){return logs},saveMonth,saveItems,renderAll,allLogs,dbg:{get del(){return ghDel},get snap(){return ghSnap},takeSnap,sync:ghSync,mock(g,p){gh=g;ghPull=p}}};
 }
 </script>
 <script>if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
@@ -1348,5 +1365,33 @@ let r='';try{r=(JSON.parse(localStorage.getItem('matcha-gh'))||{}).repo||''}catc
 document.addEventListener('input',e=>{if(e.target&&e.target.name==='repo'&&e.target.closest('#ghfrm'))set(e.target.value)})})()</script>
 <script>document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#ghEye');if(!b)return;const i=document.querySelector('#ghfrm [name=token]');const show=i.type==='password';i.type=show?'text':'password';b.textContent=show?'🙈':'👁'});
 document.addEventListener('close',e=>{if(e.target&&e.target.id==='ghdlg'){const i=document.querySelector('#ghfrm [name=token]');if(i)i.type='password';const b=document.getElementById('ghEye');if(b)b.textContent='👁'}},true)</script>
+<script>/* 上架通知：訂閱推播，訂閱資料存到私人 repo 的 push/subs.json；檢查由 matcha-data 的 GitHub Actions 執行 */
+(()=>{const {gh,ghCfg,esc}=window.__mbGH;const VAPID_PUB='BCfxfC41hOcZ0CGj0Cc8k1h_xkVMBLZBHxstvRFnBPby80pDDf7GxrbWGWb7uDiBF3ftTWqXy05H4fz3ROw_-N0';
+const $p=q=>document.getElementById(q),msg=t=>{$p('pushMsg').textContent=t};
+const u8=b=>{b=b.replace(/-/g,'+').replace(/_/g,'/');b+='='.repeat((4-b.length%4)%4);return Uint8Array.from(atob(b),c=>c.charCodeAt(0))};
+const enc=t=>btoa(unescape(encodeURIComponent(t))),dec=t=>decodeURIComponent(escape(atob(t.replace(/\n/g,''))));
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+async function save(sub){const j=sub.toJSON();const cur=await gh('push/subs.json');let arr=[];if(cur){try{arr=JSON.parse(dec(cur.content))}catch(e){}}
+ arr=arr.filter(x=>x.endpoint!==j.endpoint);arr.push({endpoint:j.endpoint,keys:j.keys,device:(navigator.platform||'')+' '+(standalone()?'App':'網頁'),at:new Date().toISOString()});
+ await gh('push/subs.json',{method:'PUT',body:JSON.stringify({message:'上架通知：更新訂閱',content:enc(JSON.stringify(arr,null,1)),...(cur?{sha:cur.sha}:{})})})}
+async function on(){try{
+ if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window)){msg(standalone()?'這台裝置不支援推播（iPhone 需要 iOS 16.4 以上）。':'請從主畫面的「鈞鈞抹茶帳」圖示打開，再按一次。');return}
+ if(!ghCfg()){msg('請先設定「GitHub 雲端同步」（點最上方的同步按鈕）。');return}
+ msg('設定中…');const p=await Notification.requestPermission();if(p!=='granted'){msg('沒有允許通知。到 iPhone 設定 → 通知 → 鈞鈞抹茶帳，把「允許通知」打開再試一次。');return}
+ const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();
+ if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(VAPID_PUB)});
+ await save(sub);localStorage.setItem('matcha-push','1');msg('✅ 這台已開啟上架通知。');
+}catch(e){msg('設定失敗：'+(e.message||e))}}
+const T=t=>t?new Date(t).toLocaleString('zh-TW',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'';
+async function list(){const el=$p('watchList');if(!ghCfg()){el.textContent='設定 GitHub 雲端同步後才看得到。';return}
+ try{const [w,st]=await Promise.all([gh('watch/watch.json'),gh('watch/status.json')]);const W=w?JSON.parse(dec(w.content)):[];const S=st?JSON.parse(dec(st.content)):{items:{}};
+  el.innerHTML=W.map(x=>{const s=S.items[x.id]||{};const v=s.variants||{};
+   const vs=Object.entries(v).map(([k,y])=>`<span style="display:inline-block;margin:2px 6px 2px 0;padding:1px 8px;border-radius:999px;font-size:12.5px;${y.in?'background:#5a8a2a;color:#fff':'background:#eee;color:#666'}">${esc(k)} ${y.in?'有貨':'缺貨'} ${esc(y.price||'')}</span>`).join('');
+   return `<div style="border:1px solid #e3e8d8;border-radius:10px;padding:8px 10px;margin:6px 0;background:#fff"><b>${esc(x.name)}</b>${x.until?`<small>　追蹤到 ${esc(x.until)}</small>`:''}<div>${vs||(s.ended?'已過追蹤期限':'還沒檢查過')}</div>${s.ok===false?`<div style="color:#a9483b;font-size:12.5px">上次檢查失敗：${esc(s.err||'')}</div>`:''}<div style="font-size:12px;color:#888">狀態更新：${T(S.checked)||'—'}　<a href="${esc(x.url)}" target="_blank" rel="noopener">官網 ↗</a></div></div>`}).join('')||'清單是空的。';
+ }catch(e){el.textContent='讀取失敗：'+(e.message||e)}}
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#pushOpen,#pushOn,#pushRefresh');if(!t)return;e.preventDefault();
+ if(t.id==='pushOpen'){$p('pushdlg').showModal();msg(Notification&&Notification.permission==='granted'&&localStorage.getItem('matcha-push')?'✅ 這台已開啟上架通知。':'');list()}
+ else if(t.id==='pushOn')on();else list()});
+})();</script>
 </body>
 </html>
