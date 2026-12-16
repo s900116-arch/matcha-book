@@ -8,7 +8,8 @@
 
 | 時間 | 代碼 | 變更 |
 |---|---|---|
-| 00:42 | — | v2.29.0 上架通知：Web Push 訂閱（存 matcha-data push/subs.json）、追蹤清單視窗、SW push／notificationclick；檢查程式在 matcha-data Actions
+| 00:43 | — | v2.29.1 上架通知：丸久官網拒絕 GitHub 伺服器（403），暫停排程並在視窗註明
+| 00:42 | f062359 | v2.29.0 上架通知：Web Push 訂閱（存 matcha-data push/subs.json）、追蹤清單視窗、SW push／notificationclick；檢查程式在 matcha-data Actions
 | 00:27 | 29d2742 | v2.28.4 雲鶴、金輪改用官方風味說明（茶櫃 mkOfficial 遷移＋比較表）
 | 00:18 | 60953f0 | v2.28.3 星野、祇園辻利、辻利兵衛、辻利茶舗台灣加官網連結
 | 00:17 | 403a241 | v2.28.2 井ヶ田加官網連結
