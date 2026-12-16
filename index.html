@@ -407,10 +407,10 @@ footer{padding:24px max(5vw,16px);color:#c9d6b8;background:var(--deep);font-size
 </style>
 <section class="band" data-view="guide" hidden><div class="wrap">
  <h2>抹茶怎麼泡：正統點法與日常做法</h2>
- <a class="plbtn" href="mytea.html?v=2.21.0"><span>🍵</span><span><b>我的抹茶價目表</b><small>手上有的、運送中的抹茶，依等級排序，自動讀茶櫃狀態</small></span><span>›</span></a>
- <a class="plbtn" href="pricelist-table.html?v=2.21.0"><span>📋</span><span><b>抹茶價目表</b><small>丸久、一保堂、井ヶ田、中村藤吉、星野、辻利兵衛、祇園辻利、辻利茶舗，價目表格＋簡介</small></span><span>›</span></a>
- <a class="plbtn" href="pricelist.html?v=2.21.0"><span>🔍</span><span><b>抹茶比較表</b><small>8 家 94 款・可搜尋、篩選、依每克比價，附需求推薦</small></span><span>›</span></a>
- <a class="plbtn" href="hojicha.html?v=2.21.0"><span>🟤</span><span><b>焙茶價目表</b><small>丸久小山園、HOHO HOJICHA、辻利茶舗，茶葉與焙茶粉</small></span><span>›</span></a>
+ <a class="plbtn" href="mytea.html?v=2.22.0"><span>🍵</span><span><b>我的抹茶價目表</b><small>手上有的、運送中的抹茶，依等級排序，自動讀茶櫃狀態</small></span><span>›</span></a>
+ <a class="plbtn" href="pricelist-table.html?v=2.22.0"><span>📋</span><span><b>抹茶價目表</b><small>丸久、一保堂、井ヶ田、中村藤吉、星野、辻利兵衛、祇園辻利、辻利茶舗，價目表格＋簡介</small></span><span>›</span></a>
+ <a class="plbtn" href="pricelist.html?v=2.22.0"><span>🔍</span><span><b>抹茶比較表</b><small>8 家 94 款・可搜尋、篩選、依每克比價，附需求推薦</small></span><span>›</span></a>
+ <a class="plbtn" href="hojicha.html?v=2.22.0"><span>🟤</span><span><b>焙茶價目表</b><small>丸久小山園、HOHO HOJICHA、辻利茶舗，茶葉與焙茶粉</small></span><span>›</span></a>
  <p class="lead">以下整理自丸久小山園、一保堂、京都府茶業研究所的官方說明，以及咖啡館常用的拿鐵比例。日本老舖的份量本來就有些差異，下面列的是區間，從中間值開始調就好。</p>
 <style>
 .cmp{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 8px}.cmp th,.cmp td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.cmp th{font-size:13px;color:var(--mute);font-weight:500}.cmp td.n{white-space:nowrap}@media(max-width:600px){.cmp td.n{white-space:normal}}
@@ -486,7 +486,7 @@ footer{padding:24px max(5vw,16px);color:#c9d6b8;background:var(--deep);font-size
  </ul></div>
 </div></section>
 </main>
-<footer>鈞鈞抹茶帳🍵・一碗一碗慢慢來<br><button class="verbtn" id="verBtn">v2.21.0・改版紀錄</button></footer>
+<footer>鈞鈞抹茶帳🍵・一碗一碗慢慢來<br><button class="verbtn" id="verBtn">v2.22.0・改版紀錄</button></footer>
 <dialog id="cldlg" style="padding:20px 22px"><div class="dhead"><h2 style="margin:0">改版紀錄</h2></div><div id="clBody" style="max-height:65vh;overflow:auto"></div><div class="dacts"><button type="button" class="pri" id="clClose">關閉</button></div></dialog>
 
 <div class="toast" id="toast" hidden role="status"><span id="toastT"></span><button id="toastB" hidden>復原</button></div>
@@ -531,7 +531,7 @@ const grow=el=>{if(!el)return;el.style.height='auto';el.style.height=Math.max(12
 document.addEventListener('input',e=>{if(e.target.matches&&e.target.matches('dialog textarea[name=note],#fNote'))grow(e.target)});
 const lkey=l=>l.date+' '+(l.time||'')+' '+l.id;const allLogs=()=>Object.values(logs).flat().sort((a,b)=>lkey(b).localeCompare(lkey(a)));
 const PK=i=>i&&num(i.pack)>0?num(i.pack):0;const amt=(i,g)=>PK(i)?`${r1(num(g)/PK(i))} 包`:`${r1(num(g))} g`;
-const imgOk=u=>typeof u==='string'&&(/^img\/[\w.-]+$/.test(u)||u.startsWith('/_blob/')||/^data:image\/(jpeg|png|webp);base64,/.test(u));
+const imgOk=u=>typeof u==='string'&&(/^gh:photos\/[\w.-]+$/.test(u)||/^img\/[\w.-]+$/.test(u)||u.startsWith('/_blob/')||/^data:image\/(jpeg|png|webp);base64,/.test(u));
 const stars=n=>n?'★'.repeat(n)+'☆'.repeat(5-n):'';
 let tt;function toast(t,undo){$('#toastT').textContent=t;const b=$('#toastB');b.hidden=!undo;b.onclick=()=>{undo&&undo();$('#toast').hidden=true};$('#toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>{$('#toast').hidden=true},undo?6000:2500)}
 
@@ -597,8 +597,9 @@ function hotelFix(){const l=(logs['2026-12']||[]).find(x=>x.id==='hc20261203');i
 function hotelMilk(){let ch=false;for(const l of logs['2026-12']||[]){if(!/^hc2026120[34]$/.test(l.id)||l._mk)continue;
  if(l.liq==='鮮奶')l.liq='明治おいしい牛乳';if(!/明治おいしい牛乳/.test(l.note||''))l.note=(l.note||'')+'（鮮奶：明治おいしい牛乳，12/3 在山形 ヨークベニマル 東根店買，¥213）';l._mk=1;ch=true}return ch}
 /* 版本與改版紀錄：每次更新在最上面加一筆 */
-const VERSION='2.21.0';
+const VERSION='2.22.0';
 const CHANGELOG=[
+ ['2.22.0','2026-12-16 16:54',['茶櫃照片上傳到 GitHub 後，存檔不會再被清掉','刪除後按「復原」，同步後不會又消失','離線打開價目表等頁面不會跑回首頁（忽略網址版本參數）','網站暫時出錯時，不會把錯誤頁存進離線快取','找不到圖片或檔案時，不再回傳首頁內容（只有開網頁時才退回首頁）','雲端照片下載失敗會自動重試，網路恢復時重新載入','抹茶比較表每克價格顯示到小數一位，跟篩選結果一致','「每克 NT$20 以下」改成任一容量符合就列出（例如又玄 100g 袋）']],
  ['2.21.0','2026-12-16 16:29',['同步失敗不再誤顯示「已同步」：衝突重試 3 次仍失敗會顯示「同步失敗」，1 分鐘後自動重試；成功時顯示最後同步時間','離線快取只清除鈞鈞抹茶帳自己的舊版本，不再刪掉同網域其他 App（pdd-calculator、旅行網站）的快取','刪掉的茶或道具不會再被自動補回來','離線編輯／刪除後重開網頁，修改與刪除紀錄會保留，連線後正確同步','本機儲存失敗（空間不足）時會跳出提醒','抹茶比較表「苦澀」標籤重複顯示修正','裝備總花費不再計入「想買」清單的估價','網頁說明更正為 GitHub 同步']],
  ['2.20.0','2026-12-16 15:56',['プレミアム抹茶セット NT$291 改成搖搖杯、隨身條各分一半（NT$145／NT$146），用隨身條泡的 4 杯自動補上成本（每杯約 NT$18）','我的抹茶價目表：原本手動排序的 7 款保留，茶櫃裡新增的抹茶會自動出現在「新加入（等級待排）」區','刪除舊檔「丸久小山園價目表.md」（已由抹茶價目表取代）']],
  ['2.19.0','2026-12-16 15:50',['全站檢查修正：12/13 週日那杯的茶粉成本原本記成 0，改為自動補算（祥雲 2g ≈ NT$19）；之後有成本漏算的紀錄也會自動補','「我的抹茶價目表」加入離線快取、標題補上網站名，實付價改成跟茶櫃一致（仙雲の昔 NT$426、祥雲 NT$291）','抹茶比較表在電腦大螢幕上，篩選標籤和推薦卡片改成自動換行，不會被切掉','App 說明更正為 GitHub 同步（原本還寫 Google 登入）；道具照片壓縮，載入更快']],
@@ -842,18 +843,22 @@ async function gh(path,opt={}){const c=ghCfg();if(!c)throw new Error('未設定'
 /* 照片：gh:photos/xxx.jpg 由 API 讀取後轉成本機網址 */
 const ghImg={},ghWait={};
 async function ghBlob(u){if(ghImg[u])return ghImg[u];if(ghWait[u])return ghWait[u];const c=ghCfg();if(!c)return '';
- ghWait[u]=fetch(`https://api.github.com/repos/${c.repo}/contents/${u.slice(3)}`,{headers:{Authorization:'Bearer '+c.token,Accept:'application/vnd.github.raw'}}).then(r=>r.ok?r.blob():null).then(b=>b?(ghImg[u]=URL.createObjectURL(b)):'').catch(()=>'');return ghWait[u]}
+ ghWait[u]=fetch(`https://api.github.com/repos/${c.repo}/contents/${u.slice(3)}`,{headers:{Authorization:'Bearer '+c.token,Accept:'application/vnd.github.raw'}}).then(r=>r.ok?r.blob():null).then(b=>{if(b)return ghImg[u]=URL.createObjectURL(b);delete ghWait[u];return ''}).catch(()=>{delete ghWait[u];return ''});return ghWait[u]}
+window.addEventListener('online',()=>{for(const k in ghWait)if(!ghImg[k])delete ghWait[k];try{fixGhImgs(document)}catch(e){}});
 function fixGhImgs(root){(root.querySelectorAll?root:document).querySelectorAll('img[src^="gh:"]').forEach(im=>{const u=im.getAttribute('src');im.dataset.gh=u;im.removeAttribute('src');ghBlob(u).then(x=>{if(x)im.src=x})})}
 new MutationObserver(ms=>{for(const m of ms){if(m.type==='attributes'){const t=m.target;if(t.tagName==='IMG'&&(t.getAttribute('src')||'').startsWith('gh:'))fixGhImgs(t.parentNode||document)}else m.addedNodes.forEach(n=>{if(n.nodeType===1)(n.tagName==='IMG'?fixGhImgs(n.parentNode||document):fixGhImgs(n))})}}).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['src']});
 async function ghUpload(dataUrlOrBlob){let b64;if(typeof dataUrlOrBlob==='string')b64=dataUrlOrBlob.split(',')[1];else{b64=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result.split(',')[1]);fr.readAsDataURL(dataUrlOrBlob)})}
  const path=`photos/${Date.now().toString(36)}${Math.random().toString(36).slice(2,6)}.jpg`;await gh(path,{method:'PUT',body:JSON.stringify({message:'照片 '+path,content:b64})});return 'gh:'+path}
 /* 變更追蹤：和上次同步的快照比對，改過的紀錄蓋上時間戳，刪除的記下來 */
 const flatLogs=L=>Object.values(L||{}).flat();
-function stamp(){const now=Date.now();if(!ghSnap)return;
+function stamp(){const now=Date.now();
+ if(!ghSnap){for(const x of items)if(ghDel['i:'+x.id]){x._t=now;delete ghDel['i:'+x.id]}for(const x of flatLogs(logs))if(ghDel['l:'+x.id]){x._t=now;delete ghDel['l:'+x.id]}return}
  const si=new Map(ghSnap.items.map(x=>[x.id,JSON.stringify(x)])),sl=new Map(ghSnap.logs.map(x=>[x.id,JSON.stringify(x)]));
  const strip=o=>{const{_t,...r}=o;return JSON.stringify(r)},sstrip=j=>{try{const{_t,...r}=JSON.parse(j);return JSON.stringify(r)}catch(e){return ''}};
  for(const x of items)if(!si.has(x.id)||sstrip(si.get(x.id))!==strip(x))x._t=now;
  for(const x of flatLogs(logs))if(!sl.has(x.id)||sstrip(sl.get(x.id))!==strip(x))x._t=now;
+ for(const x of items)if(ghDel['i:'+x.id]){x._t=now;delete ghDel['i:'+x.id]}
+ for(const x of flatLogs(logs))if(ghDel['l:'+x.id]){x._t=now;delete ghDel['l:'+x.id]}
  const ci=new Set(items.map(x=>x.id)),cl=new Set(flatLogs(logs).map(x=>x.id));
  for(const id of si.keys())if(!ci.has(id))ghDel['i:'+id]=now;for(const id of sl.keys())if(!cl.has(id))ghDel['l:'+id]=now;
  if(JSON.stringify(presets)!==JSON.stringify(ghSnap.presets))ghSnap.presetsT=now}
