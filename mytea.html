@@ -46,6 +46,7 @@ header h1{margin:2px 0 4px}
 .hrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .hrow .rf{flex:none;padding:5px 12px;border-radius:999px;border:1px solid #bccfa3;background:rgba(255,255,255,.7);color:var(--deep,#2d4a1e);font:600 13px/1.4 inherit;cursor:pointer}.hrow .rf:active{transform:scale(.96)}
 nav.brand{padding-left:max(14px,calc((100% - var(--hw,1000px))/2));padding-right:max(14px,calc((100% - var(--hw,1000px))/2))}
+a.totop{position:fixed;right:14px;bottom:max(16px,env(safe-area-inset-bottom));width:44px;height:44px;border-radius:50%;border:1px solid #bccfa3;background:#fff;color:var(--deep,#2d4a1e);font-size:20px;box-shadow:0 3px 10px #0002;text-decoration:none;display:grid;place-items:center;z-index:20}
 @media(min-width:760px){tr.ds td div{width:auto;max-width:760px;font-size:13px}}</style></head><body>
 <header><div class="hw"><nav class="topnav" aria-label="頁面"><a class="home" href="./#guide">‹ 鈞鈞抹茶帳</a><a href="mytea.html" class="on" aria-current="page">🍵 我的抹茶價目表</a><a href="pricelist-table.html">📋 抹茶價目表</a><a href="pricelist.html">🔍 抹茶比較表</a><a href="hojicha.html">🟤 焙茶價目表</a></nav><div class="hrow"><h1>我的抹茶價目表</h1><button type="button" class="rf" aria-label="重新整理" onclick="location.reload()">↻ 重新整理</button></div><p>手上有的、運送中的抹茶，<b>由高級排到日常</b>。台幣是<b>實際付的價格</b>（日圓依 1 日圓 ＝ 0.21 台幣換算）；狀態和剩餘量會自動讀茶櫃。</p></div></header><script>(()=>{const a=document.querySelector('.topnav a.on');if(a)a.parentElement.scrollLeft=a.offsetLeft-a.parentElement.offsetLeft-60})()</script>
 <main>
@@ -80,4 +81,4 @@ for(const tr of document.querySelectorAll('tr.main')){const st=BOUGHT(tr.dataset
   const st=i.st==='ship'?'<span class="bgt sh">🚚 運送中</span><small class="left">還沒到貨</small>':'<span class="bgt">✅ 已入手</span><small class="left">'+(g?(Number(i.left)>0?'剩 '+i.left+' g':'已喝完'):'')+'</small>';
   return '<tr class="main"><th><span class="rk" style="background:#b9a37a">＋</span><span class="nm">'+esc(base(i.name))+'</span><span class="rd">'+esc(i.jp||'')+'</span></th><td class="pg">'+pg+'</td><td>'+(p?'<b>NT$'+p.toLocaleString()+'</b>':'—')+(g?'<small>'+g+' g</small>':'')+'</td><td><small>'+esc(i.brand||'')+'</small></td><td class="stc">'+st+'</td></tr>'+(i.use||i.flavor?'<tr class="ds"><td colspan="5"><div>'+esc(i.flavor||'')+(i.use?'<br><span style="color:#2d6a1e">👉 '+esc(i.use)+'</span>':'')+(i.buy?'<br><span style="color:#6b5a3e;font-size:12px">🧾 '+esc(i.buy)+'</span>':'')+'</div></td></tr>':'')}).join('')}
 })()</script>
-</body></html>
+<a class="totop" href="#" aria-label="回到頂端">↑</a></body></html>
