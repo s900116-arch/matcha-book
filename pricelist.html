@@ -64,8 +64,15 @@ const T=it.filter(i=>i.cat==='茶粉'&&(i.st==='own'||i.st==='ship'));
 const base=s=>String(s||'').replace(/^抹茶\s*/,'').trim().split(/[\s（(／/]/)[0];
 window.BOUGHT=(k,n)=>{const r=RX[k];if(!r)return null;const b=base(n);if(b==='プレミアム抹茶セット'&&(k==='igeta'||k==='ig'))return it.some(i=>i.st==='own'&&(/MINI-SHAKER|迷你搖搖杯/.test(i.name||'')||i.img==='img/premium-set.jpg'))?'own':null;let f=null;for(const i of T){if(!r.test(i.brand||''))continue;if((k==='marukyu'||k==='mk')&&/井ヶ田/.test(i.brand||''))continue;if(base(i.name)===b){if(i.st==='own')return'own';f='ship'}}return f};
 window.BOUGHT_TAG=s=>s==='own'?'<span class="bgt">✅ 買過</span>':s==='ship'?'<span class="bgt sh">🚚 運送中</span>':'';
-})()</script><style>.bgt{display:inline-block;font-size:11px;font-weight:700;color:#2d6a1e;background:#e3f0d2;border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:middle;white-space:nowrap;letter-spacing:0}.bgt.sh{color:#8a5a00;background:#fff0c8}</style></head><body>
-<header><div class="wrap"><a class="back" href="./#guide">‹ 回鈞鈞抹茶帳</a>　<a class="back" href="pricelist-table.html">📋 抹茶價目表 ›</a><h1>抹茶比較表</h1><p>8 家茶舖、日圓含稅價 × <b>0.21</b> 換台幣（四捨五入；辻利茶舗為台幣定價）・<b>每克</b>方便跨店比價</p></div></header>
+})()</script><style>.bgt{display:inline-block;font-size:11px;font-weight:700;color:#2d6a1e;background:#e3f0d2;border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:middle;white-space:nowrap;letter-spacing:0}.bgt.sh{color:#8a5a00;background:#fff0c8}</style><style id="topnav-css">.hw{max-width:var(--hw,760px);margin:0 auto}
+.topnav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 0 10px;margin:0}.topnav::-webkit-scrollbar{display:none}
+.topnav a{flex:none;padding:5px 11px;border-radius:999px;border:1px solid #bccfa3;background:rgba(255,255,255,.7);color:var(--deep,#2d4a1e);font-weight:600;font-size:13px;line-height:1.4;text-decoration:none;white-space:nowrap}
+.topnav a.home{background:transparent;border-color:transparent;padding-left:0}
+.topnav a.on{background:var(--deep,#2d4a1e);color:#fff;border-color:var(--deep,#2d4a1e);pointer-events:none}
+header h1{margin:2px 0 4px}
+nav.brand{padding-left:max(14px,calc((100% - var(--hw,760px))/2 + 14px));padding-right:max(14px,calc((100% - var(--hw,760px))/2 + 14px))}
+@media(min-width:760px){tr.ds td div{width:auto;max-width:760px;font-size:13px}}</style></head><body>
+<header><div class="hw"><nav class="topnav" aria-label="頁面"><a class="home" href="./#guide">‹ 鈞鈞抹茶帳</a><a href="mytea.html">🍵 我的抹茶價目表</a><a href="pricelist-table.html">📋 抹茶價目表</a><a href="pricelist.html" class="on" aria-current="page">🔍 抹茶比較表</a><a href="hojicha.html">🟤 焙茶價目表</a></nav><h1>抹茶比較表</h1><p>8 家茶舖、日圓含稅價 × <b>0.21</b> 換台幣（四捨五入；辻利茶舗為台幣定價）・<b>每克</b>方便跨店比價</p></div></header><script>(()=>{const a=document.querySelector('.topnav a.on');if(a)a.parentElement.scrollLeft=a.offsetLeft-a.parentElement.offsetLeft-60})()</script>
 <div class="bar"><div class="wrap">
 <div class="srch"><input id="q" type="search" placeholder="🔍 搜尋茶名、讀音、風味…" aria-label="搜尋"><select id="sort" aria-label="排序"><option value="def">依等級</option><option value="pg">每克 低→高</option><option value="pgd">每克 高→低</option><option value="tw">總價 低→高</option></select></div>
 <div class="chips" id="fb"></div>
