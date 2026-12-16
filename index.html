@@ -319,7 +319,7 @@ dialog textarea[name=note],#fNote{min-height:120px;overflow:hidden;resize:none;l
 </form></dialog>
 <dialog id="pushdlg"><div style="padding:20px">
  <div class="dtop"><h3 style="font-size:22px;margin:0">🔔 上架通知</h3><button type="button" class="dx" data-close aria-label="關閉">×</button></div>
- <p class="meta" style="margin:0 0 10px">GitHub 每 10 分鐘幫你看一次官網，追蹤的抹茶從缺貨變有貨，就推播到這台手機。GitHub 尖峰時可能慢 5–15 分鐘。<br><b style="color:#a9483b">⚠ 目前暫停：丸久小山園官網會拒絕 GitHub 伺服器的自動檢查（HTTP 403），所以聖夜の白沒辦法用這個方式追蹤。</b></p>
+ <p class="meta" style="margin:0 0 10px">家裡的 QNAP NAS 幫你看丸久官網（日本平日 9:00–18:00 每 5 分鐘，其他時間每 20 分鐘），追蹤的抹茶從缺貨變有貨，就推播到這台手機。NAS 要開著、連得上網路。</p>
  <ol style="margin:0 0 10px;padding-left:20px;line-height:1.7;font-size:14px">
   <li>iPhone 要 <b>iOS 16.4 以上</b>，而且要從<b>主畫面的圖示</b>打開這個 App（用 Safari 開網頁收不到）。</li>
   <li>先設定好「GitHub 雲端同步」。</li>
@@ -422,11 +422,11 @@ footer{padding:24px max(5vw,16px);color:#c9d6b8;background:var(--deep);font-size
 </style>
 <section class="band" data-view="guide" hidden><div class="wrap">
  <h2>抹茶怎麼泡：正統點法與日常做法</h2>
- <a class="plbtn" href="mytea.html?v=2.29.1"><span>🍵</span><span><b>我的抹茶價目表</b><small>手上有的、運送中的抹茶，依等級排序，自動讀茶櫃狀態</small></span><span>›</span></a>
- <a class="plbtn" href="pricelist-table.html?v=2.29.1"><span>📋</span><span><b>抹茶價目表</b><small>丸久、一保堂、井ヶ田、中村藤吉、星野、辻利兵衛、祇園辻利、辻利茶舗，價目表格＋簡介</small></span><span>›</span></a>
- <a class="plbtn" href="pricelist.html?v=2.29.1"><span>🔍</span><span><b>抹茶比較表</b><small>9 家 98 款・可搜尋、篩選、依每克比價，附需求推薦</small></span><span>›</span></a>
- <a class="plbtn" href="hojicha.html?v=2.29.1"><span>🟤</span><span><b>焙茶價目表</b><small>丸久小山園、HOHO HOJICHA、辻利茶舗，茶葉與焙茶粉</small></span><span>›</span></a>
- <a class="plbtn" href="recipes.html?v=2.29.1"><span>🍳</span><span><b>抹茶料理</b><small>飲品、冰品、免烤甜點、早餐、鹹食，附材料與步驟</small></span><span>›</span></a>
+ <a class="plbtn" href="mytea.html?v=2.30.0"><span>🍵</span><span><b>我的抹茶價目表</b><small>手上有的、運送中的抹茶，依等級排序，自動讀茶櫃狀態</small></span><span>›</span></a>
+ <a class="plbtn" href="pricelist-table.html?v=2.30.0"><span>📋</span><span><b>抹茶價目表</b><small>丸久、一保堂、井ヶ田、中村藤吉、星野、辻利兵衛、祇園辻利、辻利茶舗，價目表格＋簡介</small></span><span>›</span></a>
+ <a class="plbtn" href="pricelist.html?v=2.30.0"><span>🔍</span><span><b>抹茶比較表</b><small>9 家 98 款・可搜尋、篩選、依每克比價，附需求推薦</small></span><span>›</span></a>
+ <a class="plbtn" href="hojicha.html?v=2.30.0"><span>🟤</span><span><b>焙茶價目表</b><small>丸久小山園、HOHO HOJICHA、辻利茶舗，茶葉與焙茶粉</small></span><span>›</span></a>
+ <a class="plbtn" href="recipes.html?v=2.30.0"><span>🍳</span><span><b>抹茶料理</b><small>飲品、冰品、免烤甜點、早餐、鹹食，附材料與步驟</small></span><span>›</span></a>
  <a class="plbtn" href="#" id="pushOpen"><span>🔔</span><span><b>上架通知</b><small>想要的抹茶一上架，就推播到手機</small></span><span>›</span></a>
  <p class="lead">以下整理自丸久小山園、一保堂、京都府茶業研究所的官方說明，以及咖啡館常用的拿鐵比例。日本老舖的份量本來就有些差異，下面列的是區間，從中間值開始調就好。</p>
 <style>
@@ -503,7 +503,7 @@ footer{padding:24px max(5vw,16px);color:#c9d6b8;background:var(--deep);font-size
  </ul></div>
 </div></section>
 </main>
-<footer>鈞鈞抹茶帳🍵・一碗一碗慢慢來<br><button class="verbtn" id="verBtn">v2.29.1・改版紀錄</button></footer>
+<footer>鈞鈞抹茶帳🍵・一碗一碗慢慢來<br><button class="verbtn" id="verBtn">v2.30.0・改版紀錄</button></footer>
 <dialog id="cldlg" style="padding:20px 22px"><div class="dhead"><h2 style="margin:0">改版紀錄</h2></div><div id="clBody" style="max-height:65vh;overflow:auto"></div><div class="dacts"><button type="button" class="pri" id="clClose">關閉</button></div></dialog>
 
 <div class="toast" id="toast" hidden role="status"><span id="toastT"></span><button id="toastB" hidden>復原</button></div>
@@ -614,8 +614,9 @@ function hotelFix(){const l=(logs['2026-12']||[]).find(x=>x.id==='hc20261203');i
 function hotelMilk(){let ch=false;for(const l of logs['2026-12']||[]){if(!/^hc2026120[34]$/.test(l.id)||l._mk)continue;
  if(l.liq==='鮮奶')l.liq='明治おいしい牛乳';if(!/明治おいしい牛乳/.test(l.note||''))l.note=(l.note||'')+'（鮮奶：明治おいしい牛乳，12/3 在山形 ヨークベニマル 東根店買，¥213）';l._mk=1;ch=true}return ch}
 /* 版本與改版紀錄：每次更新在最上面加一筆 */
-const VERSION='2.29.1';
+const VERSION='2.30.0';
 const CHANGELOG=[
+ ['2.30.0','2026-12-17 00:48',['上架通知改由家裡的 QNAP NAS 執行：丸久官網會擋雲端主機，改從家裡網路讀「抹茶列表頁」，一次就能看全部 53 款','日本平日 9:00–18:00 每 5 分鐘、其他時間每 20 分鐘檢查；有貨時再讀商品頁，通知會寫出哪個容量、多少錢','通知視窗的狀態會標示「有貨／目前缺貨」與檢查來源']],
  ['2.29.1','2026-12-17 00:43',['上架通知暫停自動檢查：丸久小山園官網會拒絕 GitHub 伺服器連線（HTTP 403），通知視窗加上說明；推播訂閱功能保留，之後可用在其他店家']],
  ['2.29.0','2026-12-17 00:42',['新增「🔔 上架通知」：在指南按「上架通知」→「開啟這台的通知」，追蹤的抹茶從缺貨變有貨就推播到手機（iPhone 需 iOS 16.4 以上、從主畫面圖示打開）','檢查由私人 repo 的 GitHub Actions 每 10 分鐘執行一次，第一個追蹤：丸久 聖夜の白（20g／40g，追蹤到 12/25）','通知視窗可看追蹤清單、各容量有貨／缺貨與價格，點通知直接打開官網商品頁']],
  ['2.28.4','2026-12-17 00:27',['茶櫃的雲鶴、金輪風味換成丸久小山園官方說明：雲鶴＝口感柔和、甘香恰到好處、有醇厚感的代表性上級抹茶，官方也推薦做濃茶；金輪＝新鮮感、圓潤、醇厚兼具的獨特風味','抹茶比較表的雲鶴、金輪說明同步更新']],
@@ -1388,7 +1389,7 @@ async function list(){const el=$p('watchList');if(!ghCfg()){el.textContent='設�
  try{const [w,st]=await Promise.all([gh('watch/watch.json'),gh('watch/status.json')]);const W=w?JSON.parse(dec(w.content)):[];const S=st?JSON.parse(dec(st.content)):{items:{}};
   el.innerHTML=W.map(x=>{const s=S.items[x.id]||{};const v=s.variants||{};
    const vs=Object.entries(v).map(([k,y])=>`<span style="display:inline-block;margin:2px 6px 2px 0;padding:1px 8px;border-radius:999px;font-size:12.5px;${y.in?'background:#5a8a2a;color:#fff':'background:#eee;color:#666'}">${esc(k)} ${y.in?'有貨':'缺貨'} ${esc(y.price||'')}</span>`).join('');
-   return `<div style="border:1px solid #e3e8d8;border-radius:10px;padding:8px 10px;margin:6px 0;background:#fff"><b>${esc(x.name)}</b>${x.until?`<small>　追蹤到 ${esc(x.until)}</small>`:''}<div>${vs||(s.ended?'已過追蹤期限':'還沒檢查過')}</div>${s.ok===false?`<div style="color:#a9483b;font-size:12.5px">上次檢查失敗：${esc(s.err||'')}</div>`:''}<div style="font-size:12px;color:#888">狀態更新：${T(S.checked)||'—'}　<a href="${esc(x.url)}" target="_blank" rel="noopener">官網 ↗</a></div></div>`}).join('')||'清單是空的。';
+   return `<div style="border:1px solid #e3e8d8;border-radius:10px;padding:8px 10px;margin:6px 0;background:#fff"><b>${esc(x.name)}</b>${x.until?`<small>　追蹤到 ${esc(x.until)}</small>`:''}<div>${vs||(s.ended?'已過追蹤期限':s.ok?(s.anyIn?'✅ 有貨':'目前缺貨'):'還沒檢查過')}</div>${s.ok===false?`<div style="color:#a9483b;font-size:12.5px">上次檢查失敗：${esc(s.err||'')}</div>`:''}<div style="font-size:12px;color:#888">狀態更新：${T(S.checked)||'—'}${S.by==='nas'?'（NAS）':''}　<a href="${esc(x.url)}" target="_blank" rel="noopener">官網 ↗</a></div></div>`}).join('')||'清單是空的。';
  }catch(e){el.textContent='讀取失敗：'+(e.message||e)}}
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#pushOpen,#pushOn,#pushRefresh');if(!t)return;e.preventDefault();
  if(t.id==='pushOpen'){$p('pushdlg').showModal();msg(Notification&&Notification.permission==='granted'&&localStorage.getItem('matcha-push')?'✅ 這台已開啟上架通知。':'');list()}
