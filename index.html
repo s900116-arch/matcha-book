@@ -287,10 +287,24 @@ dialog textarea[name=note],#fNote{min-height:120px;overflow:hidden;resize:none;l
  <p class="meta" style="margin:0 0 12px">資料會存在你自己的 GitHub 私人 repo（data.json 與 photos 資料夾），手機、電腦填同一組就會同步。每台裝置只要設定一次。</p>
  <div style="display:grid;gap:12px">
   <label>私人 repo（帳號/名稱）<input name="repo" autocomplete="off" spellcheck="false" placeholder="s900116-arch/matcha-data"></label>
-  <label>存取權杖（Fine-grained token）<input name="token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…"></label>
+  <label>存取權杖（Fine-grained token）<span style="display:flex;gap:6px"><input name="token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…" style="flex:1;min-width:0"><button type="button" id="ghEye" aria-label="顯示或隱藏權杖" style="flex:none;padding:0 12px">👁</button></span></label>
   <span class="meta" id="ghMsg"></span>
  </div>
 
+ <details class="ghhelp" style="margin-top:14px;border-top:1px solid #e3e8d8;padding-top:10px"><summary style="cursor:pointer;font-weight:700">🔑 存取權杖（token）要去哪裡查？</summary>
+  <ul style="margin:8px 0 0;padding-left:20px;line-height:1.7;font-size:14px">
+   <li><b>已經設定過的裝置</b>：權杖就存在這台，點欄位右邊的 <b>👁</b> 就能看到並複製，貼到另一台裝置即可。</li>
+   <li><b>GitHub 上看不到原本的號碼</b>：GitHub 只在建立當下顯示一次，之後只看得到名稱和期限。</li>
+  </ul>
+  <p style="margin:10px 0 4px;font-size:14px;font-weight:700">忘了或過期，就重新產生一組：</p>
+  <ol style="margin:0;padding-left:20px;line-height:1.7;font-size:14px">
+   <li>電腦或手機瀏覽器登入 GitHub，打開 <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">Settings → Developer settings → Personal access tokens → Fine-grained tokens ↗</a>。</li>
+   <li>點原本那組權杖 → <b>Regenerate token</b>（或按 <b>Generate new token</b> 新建）。</li>
+   <li>新建的話：Repository access 選 <b>Only select repositories</b> → 勾 <b>matcha-data</b>；Permissions → Repository permissions → <b>Contents</b> 設 <b>Read and write</b>；期限可選 1 年或 No expiration。</li>
+   <li>按 Generate，<b>馬上複製</b> github_pat_ 開頭那串（離開頁面就看不到了）。</li>
+   <li>貼到上面「存取權杖」欄位，按「連線並同步」。<b>每台裝置都要換成新的</b>，舊的會失效。</li>
+  </ol>
+ </details>
  <details class="ghhelp" style="margin-top:14px;border-top:1px solid #e3e8d8;padding-top:10px"><summary style="cursor:pointer;font-weight:700">📖 雲端的資料要怎麼看？</summary>
   <ol style="margin:8px 0 0;padding-left:20px;line-height:1.7;font-size:14px">
    <li>先登入 GitHub（手機用瀏覽器或 GitHub App 都可以）。</li>
@@ -393,10 +407,10 @@ footer{padding:24px max(5vw,16px);color:#c9d6b8;background:var(--deep);font-size
 </style>
 <section class="band" data-view="guide" hidden><div class="wrap">
  <h2>抹茶怎麼泡：正統點法與日常做法</h2>
- <a class="plbtn" href="mytea.html?v=2.18.1"><span>🍵</span><span><b>我的抹茶價目表</b><small>手上有的、運送中的抹茶，依等級排序，自動讀茶櫃狀態</small></span><span>›</span></a>
- <a class="plbtn" href="pricelist-table.html?v=2.18.1"><span>📋</span><span><b>抹茶價目表</b><small>丸久、一保堂、井ヶ田、中村藤吉、星野、辻利兵衛、祇園辻利、辻利茶舗，價目表格＋簡介</small></span><span>›</span></a>
- <a class="plbtn" href="pricelist.html?v=2.18.1"><span>🔍</span><span><b>抹茶比較表</b><small>8 家 94 款・可搜尋、篩選、依每克比價，附需求推薦</small></span><span>›</span></a>
- <a class="plbtn" href="hojicha.html?v=2.18.1"><span>🟤</span><span><b>焙茶價目表</b><small>丸久小山園、HOHO HOJICHA、辻利茶舗，茶葉與焙茶粉</small></span><span>›</span></a>
+ <a class="plbtn" href="mytea.html?v=2.18.2"><span>🍵</span><span><b>我的抹茶價目表</b><small>手上有的、運送中的抹茶，依等級排序，自動讀茶櫃狀態</small></span><span>›</span></a>
+ <a class="plbtn" href="pricelist-table.html?v=2.18.2"><span>📋</span><span><b>抹茶價目表</b><small>丸久、一保堂、井ヶ田、中村藤吉、星野、辻利兵衛、祇園辻利、辻利茶舗，價目表格＋簡介</small></span><span>›</span></a>
+ <a class="plbtn" href="pricelist.html?v=2.18.2"><span>🔍</span><span><b>抹茶比較表</b><small>8 家 94 款・可搜尋、篩選、依每克比價，附需求推薦</small></span><span>›</span></a>
+ <a class="plbtn" href="hojicha.html?v=2.18.2"><span>🟤</span><span><b>焙茶價目表</b><small>丸久小山園、HOHO HOJICHA、辻利茶舗，茶葉與焙茶粉</small></span><span>›</span></a>
  <p class="lead">以下整理自丸久小山園、一保堂、京都府茶業研究所的官方說明，以及咖啡館常用的拿鐵比例。日本老舖的份量本來就有些差異，下面列的是區間，從中間值開始調就好。</p>
 <style>
 .cmp{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 8px}.cmp th,.cmp td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.cmp th{font-size:13px;color:var(--mute);font-weight:500}.cmp td.n{white-space:nowrap}@media(max-width:600px){.cmp td.n{white-space:normal}}
@@ -472,7 +486,7 @@ footer{padding:24px max(5vw,16px);color:#c9d6b8;background:var(--deep);font-size
  </ul></div>
 </div></section>
 </main>
-<footer>鈞鈞抹茶帳🍵・一碗一碗慢慢來<br><button class="verbtn" id="verBtn">v2.18.1・改版紀錄</button></footer>
+<footer>鈞鈞抹茶帳🍵・一碗一碗慢慢來<br><button class="verbtn" id="verBtn">v2.18.2・改版紀錄</button></footer>
 <dialog id="cldlg" style="padding:20px 22px"><div class="dhead"><h2 style="margin:0">改版紀錄</h2></div><div id="clBody" style="max-height:65vh;overflow:auto"></div><div class="dacts"><button type="button" class="pri" id="clClose">關閉</button></div></dialog>
 
 <div class="toast" id="toast" hidden role="status"><span id="toastT"></span><button id="toastB" hidden>復原</button></div>
@@ -583,8 +597,9 @@ function hotelFix(){const l=(logs['2026-12']||[]).find(x=>x.id==='hc20261203');i
 function hotelMilk(){let ch=false;for(const l of logs['2026-12']||[]){if(!/^hc2026120[34]$/.test(l.id)||l._mk)continue;
  if(l.liq==='鮮奶')l.liq='明治おいしい牛乳';if(!/明治おいしい牛乳/.test(l.note||''))l.note=(l.note||'')+'（鮮奶：明治おいしい牛乳，12/3 在山形 ヨークベニマル 東根店買，¥213）';l._mk=1;ch=true}return ch}
 /* 版本與改版紀錄：每次更新在最上面加一筆 */
-const VERSION='2.18.1';
+const VERSION='2.18.2';
 const CHANGELOG=[
+ ['2.18.2','2026-12-16 14:06',['雲端同步視窗：權杖欄位加 👁 顯示／隱藏，已設定的裝置可直接看到並複製','新增「🔑 存取權杖要去哪裡查？」：GitHub 只顯示一次、忘了怎麼重新產生（附設定頁連結與權限設定）']],
  ['2.18.1','2026-12-16 13:09',['GitHub 雲端同步視窗新增「📖 雲端的資料要怎麼看？」說明：怎麼打開私人 repo、data.json 與 photos 是什麼、怎麼確認有同步與找回舊版本，並附 repo 直達連結']],
  ['2.18.0','2026-12-16 12:54',['新增「我的抹茶價目表」頁：手上有的、運送中的 7 款抹茶依等級排序（雲鶴→金輪→祥の昔→仙雲の昔→藤の白→祥雲→隨身條），列出實付價、每克、日本定價、用途，狀態與剩餘量自動讀茶櫃','指南新增入口按鈕']],
  ['2.17.2','2026-12-16 12:15',['茶櫃的雲鶴、金輪換成官網單罐照片（雲鶴 20g 罐、金輪 40g 罐，跟訂購容量一致）']],
@@ -1287,5 +1302,7 @@ window.__mb={get items(){return items},get logs(){return logs},saveMonth,saveIte
 <script>(()=>{const a=()=>document.getElementById('ghView');const set=r=>{const el=a();if(!el)return;r=(r||'').trim().replace(/^https?:\/\/github\.com\//,'').replace(/\/$/,'');if(/^[\w.-]+\/[\w.-]+$/.test(r)){el.href='https://github.com/'+r;el.textContent='github.com/'+r+' ↗'}else{el.href='https://github.com/';el.textContent='github.com/（填好 repo 後會出現連結）'}};
 let r='';try{r=(JSON.parse(localStorage.getItem('matcha-gh'))||{}).repo||''}catch(e){}set(r);
 document.addEventListener('input',e=>{if(e.target&&e.target.name==='repo'&&e.target.closest('#ghfrm'))set(e.target.value)})})()</script>
+<script>document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#ghEye');if(!b)return;const i=document.querySelector('#ghfrm [name=token]');const show=i.type==='password';i.type=show?'text':'password';b.textContent=show?'🙈':'👁'});
+document.addEventListener('close',e=>{if(e.target&&e.target.id==='ghdlg'){const i=document.querySelector('#ghfrm [name=token]');if(i)i.type='password';const b=document.getElementById('ghEye');if(b)b.textContent='👁'}},true)</script>
 </body>
 </html>
