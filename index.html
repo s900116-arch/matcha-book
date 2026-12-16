@@ -290,6 +290,17 @@ dialog textarea[name=note],#fNote{min-height:120px;overflow:hidden;resize:none;l
   <label>存取權杖（Fine-grained token）<input name="token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…"></label>
   <span class="meta" id="ghMsg"></span>
  </div>
+
+ <details class="ghhelp" style="margin-top:14px;border-top:1px solid #e3e8d8;padding-top:10px"><summary style="cursor:pointer;font-weight:700">📖 雲端的資料要怎麼看？</summary>
+  <ol style="margin:8px 0 0;padding-left:20px;line-height:1.7;font-size:14px">
+   <li>先登入 GitHub（手機用瀏覽器或 GitHub App 都可以）。</li>
+   <li>打開你的私人 repo：<a id="ghView" href="https://github.com/" target="_blank" rel="noopener">github.com/（填好 repo 後會出現連結）</a>。私人 repo 只有你自己看得到。</li>
+   <li><b>data.json</b>：茶櫃、沖泡紀錄、常用配方都在這個檔案（JSON 格式），點進去就能看內容。</li>
+   <li><b>photos 資料夾</b>：紀錄和茶櫃上傳的照片。</li>
+   <li><b>確認有沒有同步</b>：repo 首頁最上面會顯示最後一次更新時間；點檔案右上的 <b>History</b>，可以看每次同步改了什麼，也能找回舊版本。</li>
+  </ol>
+  <p class="meta" style="margin:8px 0 0">⚠️ 權杖只存在這台裝置，不會上傳到 repo；不要把權杖傳給別人，也不要貼到聊天裡。建議不要在 GitHub 上直接改 data.json，改錯格式可能讓網頁讀不到資料。</p>
+ </details>
  <div class="dacts"><button type="button" id="ghOff" hidden>停止同步</button><button class="pri" type="submit">連線並同步</button></div>
 </form></dialog>
 <dialog id="ldlg"><form id="lfrm">
@@ -382,10 +393,10 @@ footer{padding:24px max(5vw,16px);color:#c9d6b8;background:var(--deep);font-size
 </style>
 <section class="band" data-view="guide" hidden><div class="wrap">
  <h2>抹茶怎麼泡：正統點法與日常做法</h2>
- <a class="plbtn" href="mytea.html?v=2.18.0"><span>🍵</span><span><b>我的抹茶價目表</b><small>手上有的、運送中的抹茶，依等級排序，自動讀茶櫃狀態</small></span><span>›</span></a>
- <a class="plbtn" href="pricelist-table.html?v=2.18.0"><span>📋</span><span><b>抹茶價目表</b><small>丸久、一保堂、井ヶ田、中村藤吉、星野、辻利兵衛、祇園辻利、辻利茶舗，價目表格＋簡介</small></span><span>›</span></a>
- <a class="plbtn" href="pricelist.html?v=2.18.0"><span>🔍</span><span><b>抹茶比較表</b><small>8 家 94 款・可搜尋、篩選、依每克比價，附需求推薦</small></span><span>›</span></a>
- <a class="plbtn" href="hojicha.html?v=2.18.0"><span>🟤</span><span><b>焙茶價目表</b><small>丸久小山園、HOHO HOJICHA、辻利茶舗，茶葉與焙茶粉</small></span><span>›</span></a>
+ <a class="plbtn" href="mytea.html?v=2.18.1"><span>🍵</span><span><b>我的抹茶價目表</b><small>手上有的、運送中的抹茶，依等級排序，自動讀茶櫃狀態</small></span><span>›</span></a>
+ <a class="plbtn" href="pricelist-table.html?v=2.18.1"><span>📋</span><span><b>抹茶價目表</b><small>丸久、一保堂、井ヶ田、中村藤吉、星野、辻利兵衛、祇園辻利、辻利茶舗，價目表格＋簡介</small></span><span>›</span></a>
+ <a class="plbtn" href="pricelist.html?v=2.18.1"><span>🔍</span><span><b>抹茶比較表</b><small>8 家 94 款・可搜尋、篩選、依每克比價，附需求推薦</small></span><span>›</span></a>
+ <a class="plbtn" href="hojicha.html?v=2.18.1"><span>🟤</span><span><b>焙茶價目表</b><small>丸久小山園、HOHO HOJICHA、辻利茶舗，茶葉與焙茶粉</small></span><span>›</span></a>
  <p class="lead">以下整理自丸久小山園、一保堂、京都府茶業研究所的官方說明，以及咖啡館常用的拿鐵比例。日本老舖的份量本來就有些差異，下面列的是區間，從中間值開始調就好。</p>
 <style>
 .cmp{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 8px}.cmp th,.cmp td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.cmp th{font-size:13px;color:var(--mute);font-weight:500}.cmp td.n{white-space:nowrap}@media(max-width:600px){.cmp td.n{white-space:normal}}
@@ -461,7 +472,7 @@ footer{padding:24px max(5vw,16px);color:#c9d6b8;background:var(--deep);font-size
  </ul></div>
 </div></section>
 </main>
-<footer>鈞鈞抹茶帳🍵・一碗一碗慢慢來<br><button class="verbtn" id="verBtn">v2.18.0・改版紀錄</button></footer>
+<footer>鈞鈞抹茶帳🍵・一碗一碗慢慢來<br><button class="verbtn" id="verBtn">v2.18.1・改版紀錄</button></footer>
 <dialog id="cldlg" style="padding:20px 22px"><div class="dhead"><h2 style="margin:0">改版紀錄</h2></div><div id="clBody" style="max-height:65vh;overflow:auto"></div><div class="dacts"><button type="button" class="pri" id="clClose">關閉</button></div></dialog>
 
 <div class="toast" id="toast" hidden role="status"><span id="toastT"></span><button id="toastB" hidden>復原</button></div>
@@ -572,8 +583,9 @@ function hotelFix(){const l=(logs['2026-12']||[]).find(x=>x.id==='hc20261203');i
 function hotelMilk(){let ch=false;for(const l of logs['2026-12']||[]){if(!/^hc2026120[34]$/.test(l.id)||l._mk)continue;
  if(l.liq==='鮮奶')l.liq='明治おいしい牛乳';if(!/明治おいしい牛乳/.test(l.note||''))l.note=(l.note||'')+'（鮮奶：明治おいしい牛乳，12/3 在山形 ヨークベニマル 東根店買，¥213）';l._mk=1;ch=true}return ch}
 /* 版本與改版紀錄：每次更新在最上面加一筆 */
-const VERSION='2.18.0';
+const VERSION='2.18.1';
 const CHANGELOG=[
+ ['2.18.1','2026-12-16 13:09',['GitHub 雲端同步視窗新增「📖 雲端的資料要怎麼看？」說明：怎麼打開私人 repo、data.json 與 photos 是什麼、怎麼確認有同步與找回舊版本，並附 repo 直達連結']],
  ['2.18.0','2026-12-16 12:54',['新增「我的抹茶價目表」頁：手上有的、運送中的 7 款抹茶依等級排序（雲鶴→金輪→祥の昔→仙雲の昔→藤の白→祥雲→隨身條），列出實付價、每克、日本定價、用途，狀態與剩餘量自動讀茶櫃','指南新增入口按鈕']],
  ['2.17.2','2026-12-16 12:15',['茶櫃的雲鶴、金輪換成官網單罐照片（雲鶴 20g 罐、金輪 40g 罐，跟訂購容量一致）']],
  ['2.17.1','2026-12-16 12:12',['茶櫃金輪更正為「両様」：丸久把金輪列為可做濃茶的入門款，補上濃茶泡法與風味','抹茶價目表、比較表的丸久購買說明補上：台灣暫停時的結帳頁訊息、12/14 暫停 12/16 恢復、EMS 出貨最多等 2 週、超過約 NT$2,000 可能要繳稅']],
@@ -1272,5 +1284,8 @@ window.__mb={get items(){return items},get logs(){return logs},saveMonth,saveIte
 }
 </script>
 <script>if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+<script>(()=>{const a=()=>document.getElementById('ghView');const set=r=>{const el=a();if(!el)return;r=(r||'').trim().replace(/^https?:\/\/github\.com\//,'').replace(/\/$/,'');if(/^[\w.-]+\/[\w.-]+$/.test(r)){el.href='https://github.com/'+r;el.textContent='github.com/'+r+' ↗'}else{el.href='https://github.com/';el.textContent='github.com/（填好 repo 後會出現連結）'}};
+let r='';try{r=(JSON.parse(localStorage.getItem('matcha-gh'))||{}).repo||''}catch(e){}set(r);
+document.addEventListener('input',e=>{if(e.target&&e.target.name==='repo'&&e.target.closest('#ghfrm'))set(e.target.value)})})()</script>
 </body>
 </html>
