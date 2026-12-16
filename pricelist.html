@@ -58,7 +58,7 @@ details.bd svg{display:block;max-width:360px;margin:4px auto 12px}
 .foot{font-size:12px;color:var(--mute);text-align:center;margin-top:24px}
 </style><script>/* 依茶櫃標記買過的茶 */(()=>{const RX={marukyu:/丸久/,mk:/丸久/,ippodo:/一保堂/,ip:/一保堂/,igeta:/井ヶ田/,ig:/井ヶ田/,tokichi:/中村藤吉/,nt:/中村藤吉/,hoshino:/星野/,hs:/星野/,tsujiri:/辻利兵衛/,tj:/辻利兵衛/,gion:/祇園辻利/,gt:/祇園辻利/,tsujirits:/辻利茶舗/,ts:/辻利茶舗/};
 let it=[];try{it=(JSON.parse(localStorage.getItem('matcha-book-v3'))||{}).items||[]}catch(e){}
-if(!it.some(i=>i.cat==='茶粉'))it=[['仙雲の昔','井ヶ田','own'],['祥雲','井ヶ田','own'],['祥の昔','中村藤吉','ship'],['藤の白','中村藤吉','ship']].map(([n,b,st])=>({name:n,brand:b,st,cat:'茶粉'}));
+if(!it.some(i=>i.cat==='茶粉'))it=[['仙雲の昔','井ヶ田','own'],['祥雲','井ヶ田','own'],['祥の昔','中村藤吉','ship'],['藤の白','中村藤吉','ship'],['雲鶴','丸久小山園','ship'],['金輪','丸久小山園','ship']].map(([n,b,st])=>({name:n,brand:b,st,cat:'茶粉'}));
 const T=it.filter(i=>i.cat==='茶粉'&&(i.st==='own'||i.st==='ship'));
 const base=s=>String(s||'').replace(/^抹茶\s*/,'').trim().split(/[\s（(／/]/)[0];
 window.BOUGHT=(k,n)=>{const r=RX[k];if(!r)return null;const b=base(n);if(b==='プレミアム抹茶セット'&&(k==='igeta'||k==='ig'))return it.some(i=>i.st==='own'&&(/MINI-SHAKER|迷你搖搖杯/.test(i.name||'')||i.img==='img/premium-set.jpg'))?'own':null;let f=null;for(const i of T){if(!r.test(i.brand||''))continue;if((k==='marukyu'||k==='mk')&&/井ヶ田/.test(i.brand||''))continue;if(base(i.name)===b){if(i.st==='own')return'own';f='ship'}}return f};
