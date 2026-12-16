@@ -407,10 +407,10 @@ footer{padding:24px max(5vw,16px);color:#c9d6b8;background:var(--deep);font-size
 </style>
 <section class="band" data-view="guide" hidden><div class="wrap">
  <h2>抹茶怎麼泡：正統點法與日常做法</h2>
- <a class="plbtn" href="mytea.html?v=2.23.0"><span>🍵</span><span><b>我的抹茶價目表</b><small>手上有的、運送中的抹茶，依等級排序，自動讀茶櫃狀態</small></span><span>›</span></a>
- <a class="plbtn" href="pricelist-table.html?v=2.23.0"><span>📋</span><span><b>抹茶價目表</b><small>丸久、一保堂、井ヶ田、中村藤吉、星野、辻利兵衛、祇園辻利、辻利茶舗，價目表格＋簡介</small></span><span>›</span></a>
- <a class="plbtn" href="pricelist.html?v=2.23.0"><span>🔍</span><span><b>抹茶比較表</b><small>8 家 94 款・可搜尋、篩選、依每克比價，附需求推薦</small></span><span>›</span></a>
- <a class="plbtn" href="hojicha.html?v=2.23.0"><span>🟤</span><span><b>焙茶價目表</b><small>丸久小山園、HOHO HOJICHA、辻利茶舗，茶葉與焙茶粉</small></span><span>›</span></a>
+ <a class="plbtn" href="mytea.html?v=2.23.1"><span>🍵</span><span><b>我的抹茶價目表</b><small>手上有的、運送中的抹茶，依等級排序，自動讀茶櫃狀態</small></span><span>›</span></a>
+ <a class="plbtn" href="pricelist-table.html?v=2.23.1"><span>📋</span><span><b>抹茶價目表</b><small>丸久、一保堂、井ヶ田、中村藤吉、星野、辻利兵衛、祇園辻利、辻利茶舗，價目表格＋簡介</small></span><span>›</span></a>
+ <a class="plbtn" href="pricelist.html?v=2.23.1"><span>🔍</span><span><b>抹茶比較表</b><small>8 家 94 款・可搜尋、篩選、依每克比價，附需求推薦</small></span><span>›</span></a>
+ <a class="plbtn" href="hojicha.html?v=2.23.1"><span>🟤</span><span><b>焙茶價目表</b><small>丸久小山園、HOHO HOJICHA、辻利茶舗，茶葉與焙茶粉</small></span><span>›</span></a>
  <p class="lead">以下整理自丸久小山園、一保堂、京都府茶業研究所的官方說明，以及咖啡館常用的拿鐵比例。日本老舖的份量本來就有些差異，下面列的是區間，從中間值開始調就好。</p>
 <style>
 .cmp{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 8px}.cmp th,.cmp td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.cmp th{font-size:13px;color:var(--mute);font-weight:500}.cmp td.n{white-space:nowrap}@media(max-width:600px){.cmp td.n{white-space:normal}}
@@ -486,7 +486,7 @@ footer{padding:24px max(5vw,16px);color:#c9d6b8;background:var(--deep);font-size
  </ul></div>
 </div></section>
 </main>
-<footer>鈞鈞抹茶帳🍵・一碗一碗慢慢來<br><button class="verbtn" id="verBtn">v2.23.0・改版紀錄</button></footer>
+<footer>鈞鈞抹茶帳🍵・一碗一碗慢慢來<br><button class="verbtn" id="verBtn">v2.23.1・改版紀錄</button></footer>
 <dialog id="cldlg" style="padding:20px 22px"><div class="dhead"><h2 style="margin:0">改版紀錄</h2></div><div id="clBody" style="max-height:65vh;overflow:auto"></div><div class="dacts"><button type="button" class="pri" id="clClose">關閉</button></div></dialog>
 
 <div class="toast" id="toast" hidden role="status"><span id="toastT"></span><button id="toastB" hidden>復原</button></div>
@@ -597,8 +597,9 @@ function hotelFix(){const l=(logs['2026-12']||[]).find(x=>x.id==='hc20261203');i
 function hotelMilk(){let ch=false;for(const l of logs['2026-12']||[]){if(!/^hc2026120[34]$/.test(l.id)||l._mk)continue;
  if(l.liq==='鮮奶')l.liq='明治おいしい牛乳';if(!/明治おいしい牛乳/.test(l.note||''))l.note=(l.note||'')+'（鮮奶：明治おいしい牛乳，12/3 在山形 ヨークベニマル 東根店買，¥213）';l._mk=1;ch=true}return ch}
 /* 版本與改版紀錄：每次更新在最上面加一筆 */
-const VERSION='2.23.0';
+const VERSION='2.23.1';
 const CHANGELOG=[
+ ['2.23.1','2026-12-16 17:16',['價目頁的店家按鈕在平板、電腦上改成跟標題和內容左右切齊，不再往內縮一截']],
  ['2.23.0','2026-12-16 17:13',['四個價目頁的最上方統一成同一組頁籤：‹ 鈞鈞抹茶帳｜我的抹茶價目表｜抹茶價目表｜抹茶比較表｜焙茶價目表，順序跟指南一致，目前所在頁會反白（手機上會自動捲到目前頁）','電腦大螢幕上標題、頁籤、店家按鈕改成跟內容同寬置中，不再貼左邊、撐滿整個螢幕','價目表的說明文字在大螢幕上改成整行顯示，不再擠在左邊窄窄一欄']],
  ['2.22.0','2026-12-16 16:54',['茶櫃照片上傳到 GitHub 後，存檔不會再被清掉','刪除後按「復原」，同步後不會又消失','離線打開價目表等頁面不會跑回首頁（忽略網址版本參數）','網站暫時出錯時，不會把錯誤頁存進離線快取','找不到圖片或檔案時，不再回傳首頁內容（只有開網頁時才退回首頁）','雲端照片下載失敗會自動重試，網路恢復時重新載入','抹茶比較表每克價格顯示到小數一位，跟篩選結果一致','「每克 NT$20 以下」改成任一容量符合就列出（例如又玄 100g 袋）']],
  ['2.21.0','2026-12-16 16:29',['同步失敗不再誤顯示「已同步」：衝突重試 3 次仍失敗會顯示「同步失敗」，1 分鐘後自動重試；成功時顯示最後同步時間','離線快取只清除鈞鈞抹茶帳自己的舊版本，不再刪掉同網域其他 App（pdd-calculator、旅行網站）的快取','刪掉的茶或道具不會再被自動補回來','離線編輯／刪除後重開網頁，修改與刪除紀錄會保留，連線後正確同步','本機儲存失敗（空間不足）時會跳出提醒','抹茶比較表「苦澀」標籤重複顯示修正','裝備總花費不再計入「想買」清單的估價','網頁說明更正為 GitHub 同步']],
