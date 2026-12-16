@@ -8,7 +8,8 @@
 
 | 時間 | 代碼 | 變更 |
 |---|---|---|
-| 00:48 | — | v2.30.0 上架通知改由 QNAP NAS 執行（matcha-data nas/），讀丸久抹茶列表頁；視窗文字與狀態顯示更新
+| 01:12 | — | v2.31.0 上架通知「立即檢查」（寫 watch/request.json，NAS 每 30 秒輪詢）；NAS 程式自動更新
+| 00:48 | 707c9b1 | v2.30.0 上架通知改由 QNAP NAS 執行（matcha-data nas/），讀丸久抹茶列表頁；視窗文字與狀態顯示更新
 | 00:43 | e877277 | v2.29.1 上架通知：丸久官網拒絕 GitHub 伺服器（403），暫停排程並在視窗註明
 | 00:42 | f062359 | v2.29.0 上架通知：Web Push 訂閱（存 matcha-data push/subs.json）、追蹤清單視窗、SW push／notificationclick；檢查程式在 matcha-data Actions
 | 00:27 | 29d2742 | v2.28.4 雲鶴、金輪改用官方風味說明（茶櫃 mkOfficial 遷移＋比較表）
