@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#dfeac6">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="抹茶道具帳">
-<meta name="description" content="記錄抹茶道具、沖泡紀錄與統計，Google 登入跨裝置同步。">
+<meta name="description" content="鈞鈞的抹茶茶櫃、沖泡日誌、品飲統計與各家抹茶價目表；資料存在自己的 GitHub 私人 repo，跨裝置同步、可離線使用。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet">
 <style>
@@ -407,10 +407,10 @@ footer{padding:24px max(5vw,16px);color:#c9d6b8;background:var(--deep);font-size
 </style>
 <section class="band" data-view="guide" hidden><div class="wrap">
  <h2>抹茶怎麼泡：正統點法與日常做法</h2>
- <a class="plbtn" href="mytea.html?v=2.20.0"><span>🍵</span><span><b>我的抹茶價目表</b><small>手上有的、運送中的抹茶，依等級排序，自動讀茶櫃狀態</small></span><span>›</span></a>
- <a class="plbtn" href="pricelist-table.html?v=2.20.0"><span>📋</span><span><b>抹茶價目表</b><small>丸久、一保堂、井ヶ田、中村藤吉、星野、辻利兵衛、祇園辻利、辻利茶舗，價目表格＋簡介</small></span><span>›</span></a>
- <a class="plbtn" href="pricelist.html?v=2.20.0"><span>🔍</span><span><b>抹茶比較表</b><small>8 家 94 款・可搜尋、篩選、依每克比價，附需求推薦</small></span><span>›</span></a>
- <a class="plbtn" href="hojicha.html?v=2.20.0"><span>🟤</span><span><b>焙茶價目表</b><small>丸久小山園、HOHO HOJICHA、辻利茶舗，茶葉與焙茶粉</small></span><span>›</span></a>
+ <a class="plbtn" href="mytea.html?v=2.21.0"><span>🍵</span><span><b>我的抹茶價目表</b><small>手上有的、運送中的抹茶，依等級排序，自動讀茶櫃狀態</small></span><span>›</span></a>
+ <a class="plbtn" href="pricelist-table.html?v=2.21.0"><span>📋</span><span><b>抹茶價目表</b><small>丸久、一保堂、井ヶ田、中村藤吉、星野、辻利兵衛、祇園辻利、辻利茶舗，價目表格＋簡介</small></span><span>›</span></a>
+ <a class="plbtn" href="pricelist.html?v=2.21.0"><span>🔍</span><span><b>抹茶比較表</b><small>8 家 94 款・可搜尋、篩選、依每克比價，附需求推薦</small></span><span>›</span></a>
+ <a class="plbtn" href="hojicha.html?v=2.21.0"><span>🟤</span><span><b>焙茶價目表</b><small>丸久小山園、HOHO HOJICHA、辻利茶舗，茶葉與焙茶粉</small></span><span>›</span></a>
  <p class="lead">以下整理自丸久小山園、一保堂、京都府茶業研究所的官方說明，以及咖啡館常用的拿鐵比例。日本老舖的份量本來就有些差異，下面列的是區間，從中間值開始調就好。</p>
 <style>
 .cmp{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 8px}.cmp th,.cmp td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.cmp th{font-size:13px;color:var(--mute);font-weight:500}.cmp td.n{white-space:nowrap}@media(max-width:600px){.cmp td.n{white-space:normal}}
@@ -486,7 +486,7 @@ footer{padding:24px max(5vw,16px);color:#c9d6b8;background:var(--deep);font-size
  </ul></div>
 </div></section>
 </main>
-<footer>鈞鈞抹茶帳🍵・一碗一碗慢慢來<br><button class="verbtn" id="verBtn">v2.20.0・改版紀錄</button></footer>
+<footer>鈞鈞抹茶帳🍵・一碗一碗慢慢來<br><button class="verbtn" id="verBtn">v2.21.0・改版紀錄</button></footer>
 <dialog id="cldlg" style="padding:20px 22px"><div class="dhead"><h2 style="margin:0">改版紀錄</h2></div><div id="clBody" style="max-height:65vh;overflow:auto"></div><div class="dacts"><button type="button" class="pri" id="clClose">關閉</button></div></dialog>
 
 <div class="toast" id="toast" hidden role="status"><span id="toastT"></span><button id="toastB" hidden>復原</button></div>
@@ -597,8 +597,9 @@ function hotelFix(){const l=(logs['2026-12']||[]).find(x=>x.id==='hc20261203');i
 function hotelMilk(){let ch=false;for(const l of logs['2026-12']||[]){if(!/^hc2026120[34]$/.test(l.id)||l._mk)continue;
  if(l.liq==='鮮奶')l.liq='明治おいしい牛乳';if(!/明治おいしい牛乳/.test(l.note||''))l.note=(l.note||'')+'（鮮奶：明治おいしい牛乳，12/3 在山形 ヨークベニマル 東根店買，¥213）';l._mk=1;ch=true}return ch}
 /* 版本與改版紀錄：每次更新在最上面加一筆 */
-const VERSION='2.20.0';
+const VERSION='2.21.0';
 const CHANGELOG=[
+ ['2.21.0','2026-12-16 16:29',['同步失敗不再誤顯示「已同步」：衝突重試 3 次仍失敗會顯示「同步失敗」，1 分鐘後自動重試；成功時顯示最後同步時間','離線快取只清除鈞鈞抹茶帳自己的舊版本，不再刪掉同網域其他 App（pdd-calculator、旅行網站）的快取','刪掉的茶或道具不會再被自動補回來','離線編輯／刪除後重開網頁，修改與刪除紀錄會保留，連線後正確同步','本機儲存失敗（空間不足）時會跳出提醒','抹茶比較表「苦澀」標籤重複顯示修正','裝備總花費不再計入「想買」清單的估價','網頁說明更正為 GitHub 同步']],
  ['2.20.0','2026-12-16 15:56',['プレミアム抹茶セット NT$291 改成搖搖杯、隨身條各分一半（NT$145／NT$146），用隨身條泡的 4 杯自動補上成本（每杯約 NT$18）','我的抹茶價目表：原本手動排序的 7 款保留，茶櫃裡新增的抹茶會自動出現在「新加入（等級待排）」區','刪除舊檔「丸久小山園價目表.md」（已由抹茶價目表取代）']],
  ['2.19.0','2026-12-16 15:50',['全站檢查修正：12/13 週日那杯的茶粉成本原本記成 0，改為自動補算（祥雲 2g ≈ NT$19）；之後有成本漏算的紀錄也會自動補','「我的抹茶價目表」加入離線快取、標題補上網站名，實付價改成跟茶櫃一致（仙雲の昔 NT$426、祥雲 NT$291）','抹茶比較表在電腦大螢幕上，篩選標籤和推薦卡片改成自動換行，不會被切掉','App 說明更正為 GitHub 同步（原本還寫 Google 登入）；道具照片壓縮，載入更快']],
  ['2.18.2','2026-12-16 14:06',['雲端同步視窗：權杖欄位加 👁 顯示／隱藏，已設定的裝置可直接看到並複製','新增「🔑 存取權杖要去哪裡查？」：GitHub 只顯示一次、忘了怎麼重新產生（附設定頁連結與權限設定）']],
@@ -725,7 +726,7 @@ function morningCup(){const t=items.find(i=>i.id===3&&/隨身條/.test(i.name||'
  if(!L.some(l=>l.id==='oc20261211'))L.push({id:'oc20261211',date:'2026-12-11',time:'',tea:3,teaName:t.name,pack:2,g:2,kind:'latte',temp:'ice',tools:['搖搖杯'],wml:20,wt:0,liq:'瑞穗鮮乳（全脂）',ml:0,sugar:'無糖',sg:0,cost:0,tags:['公司下午茶'],note:'早上再一杯。隨身條 1 條＋20 ml 常溫水用搖搖杯搖開，倒進加了冰塊的瑞穗全脂鮮乳（綠白分層）。',photos:['img/cup-1211-layer.jpg'],_t:Date.now()});
  if(num(t.grams))t.left=Math.max(0,r1(num(t.left)-2));t._t=Date.now();
  return true}
-function tokichiOrder(){if(items.some(i=>i._tk===1||i.id===2026121501))return false;
+function tokichiOrder(){if(items.some(i=>i._tk===1||i.id===2026121501)||ghDel['i:2026121501'])return false;
  const buy='2026-12-15・中村藤吉本店 國際官網（global.tokichi.jp，台幣計價寄台灣）・訂單 IAYPC86CT・運費 NT$350（含關稅）';
  items.unshift({id:2026121501,_tk:1,name:'抹茶 祥の昔',img:'img/tokichi-sho.jpg',imgSet:1,jp:'30 g 罐・濃薄兩用・裏千家鵬雲斎宗匠御好',cat:'茶粉',st:'ship',brand:'京都宇治・中村藤吉本店（安政元年創業）',price:'1113',grams:30,left:30,opened:'',buy,exp:'',flavor:'官方風味（1–5）：旨味 3、苦澀 3、甘味 3、層次 2。旨味柔和圓潤、帶淡淡甜，有厚度但不沉重，後段微苦收尾、餘韻清爽，三味非常平衡',use:'薄茶：茶杓 2 杓（2 g）＋80°C 熱水 70 ml，用茶筅刷勻。濃茶：茶杓 4 杓（4 g）＋80°C 熱水 40 ml，分幾次慢慢加水、用茶筅練開；太稠就再加一點熱水。',tip:'官方賞味期只有 2 個月，到貨後盡早開、早點喝完。抹茶易結塊，加水前先過篩或用乾茶筅撥鬆。官方建議做濃茶從這一款開始；加牛奶也能保有茶感。'},
   {id:2026121502,_tk:1,name:'抹茶 藤の白',img:'img/tokichi-fuji.jpg',imgSet:1,jp:'30 g 罐・ふじのしろ・裏千家鵬雲斎宗匠御好',cat:'茶粉',st:'ship',brand:'京都宇治・中村藤吉本店（安政元年創業）',price:'699',grams:30,left:30,opened:'',buy,exp:'',flavor:'官方風味（1–5）：旨味 2、苦澀 4、甘味 2、層次 1。茶香直率、微苦帶適度澀，尾韻清爽輕盈、喝不膩',use:'官方泡法（薄茶）：茶杓 2 杓（2 g）＋80°C 熱水 70 ml，用茶筅刷勻。也推薦做拿鐵、甜點；放公司用搖搖杯做拿鐵。',tip:'官方賞味期只有 2 個月，到貨後盡早開、早點喝完。抹茶易結塊，加水前先過篩或用乾茶筅撥鬆。加牛奶能柔化苦澀，加燕麥奶多一點穀物香。'});
@@ -736,13 +737,13 @@ function tkFix2(){const t=items.find(i=>i.id===2026121501&&/祥の昔/.test(i.na
  t._tk2=1;t.jp='30 g 罐・濃薄兩用・裏千家鵬雲斎宗匠御好';t.flavor='官方風味（1–5）：旨味 3、苦澀 3、甘味 3、層次 2。旨味柔和圓潤、帶淡淡甜，有厚度但不沉重，後段微苦收尾、餘韻清爽，三味非常平衡';t.use='薄茶：茶杓 2 杓（2 g）＋80°C 熱水 70 ml，用茶筅刷勻。濃茶：茶杓 4 杓（4 g）＋80°C 熱水 40 ml，分幾次慢慢加水、用茶筅練開；太稠就再加一點熱水。';t.tip='官方賞味期只有 2 個月，到貨後盡早開、早點喝完。抹茶易結塊，加水前先過篩或用乾茶筅撥鬆。官方建議做濃茶從這一款開始；加牛奶也能保有茶感。';t._t=Date.now();return true}
 function tkImg(){let ch=false;for(const[id,u]of[[2026121501,'img/tokichi-sho.jpg'],[2026121502,'img/tokichi-fuji.jpg']]){const t=items.find(i=>i.id===id);if(!t||t._tki)continue;t._tki=1;if(!t.img||!t.imgSet){t.img=u;t.imgSet=1}if(id===2026121501)t.jp='30 g 罐・濃薄兩用・裏千家鵬雲斎宗匠御好';t._t=Date.now();ch=true}return ch}
 function tkBuy(){let ch=false;for(const t of items){if((t.id===2026121501||t.id===2026121502)&&/台灣官網/.test(t.buy||'')){t.buy=t.buy.replace('中村藤吉本店 台灣官網（global.tokichi.jp）','中村藤吉本店 國際官網（global.tokichi.jp，台幣計價寄台灣）');t._t=Date.now();ch=true}}return ch}
-function mujiSpoon(){if(items.some(i=>i.id===2026121401))return false;
+function mujiSpoon(){if(items.some(i=>i.id===2026121401)||ghDel['i:2026121401'])return false;
  items.push({id:2026121401,name:'不鏽鋼長柄計量匙／小',jp:'5 ml・匙內有 1/2 刻度・無印良品',img:'img/muji-spoon.jpg',imgSet:1,cat:'點茶',st:'own',brand:'無印良品（MUJI）・18-8 不鏽鋼・約 3.5 × 18 cm',price:'69',buy:'2026-12-14・汐止 無印良品門市・NT$69',exp:'',use:'舀抹茶用。刮平一匙（5 ml）約 1.5–2.5 g＝一杯薄茶或拿鐵；舀到匙內 1/2 刻度約 1 g。柄長 18 cm，20 g／30 g 小罐挖到底也不沾手，適合帶去公司配搖搖杯。',tip:'5 ml 是容量不是重量：抹茶輕又蓬鬆，第一次用秤量「刮平 3 匙」再除以 3，就知道這罐茶一匙幾克；每罐茶、過篩與否都會不同，舀法固定（舀滿刮平、不壓）才準。用完擦乾，可放洗碗機。'});
  return true}
 function mujiBuy(){const t=items.find(i=>i.id===2026121401);if(!t||t.buy!=='2026-12-14・無印良品門市')return false;t.buy='2026-12-14・汐止 無印良品門市・NT$69';t._t=Date.now();return true}
-function poyaBrush(){if(items.some(i=>i.id===2026121402))return false;
+function poyaBrush(){if(items.some(i=>i.id===2026121402)||ghDel['i:2026121402'])return false;
  items.push({id:2026121402,name:'原木咖啡刷／大',jp:'豬鬃毛・原木柄・品木屋 UdiLife',img:'img/coffee-brush.jpg',imgSet:1,cat:'保養',st:'own',brand:'品木屋 UdiLife・約 18 × 2 cm・越南製',price:'79',buy:'2026-12-14・汐止 寶雅・NT$79（原價 NT$99）',exp:'',use:'刷掉茶濾網、計量匙、茶罐口和秤盤上殘留的抹茶粉；過篩時也能用來輕輕把粉刷過濾網。原本是清咖啡機、磨豆機粉屑用的刷子。',tip:'只能乾刷：官方說明不可整支泡水、不可放洗碗機或烘碗機，也不要大力搓刷毛。刷完拍一拍、放通風處，避免抹茶粉受潮結塊。'});return true}
-function mkOrder(){if(items.some(i=>i.id===2026121601))return false;
+function mkOrder(){if(items.some(i=>i.id===2026121601)||ghDel['i:2026121601'])return false;
  const buy='2026-12-16・丸久小山園 國際官網・訂單 133042・EMS ¥2,450（總計 ¥11,870，Apple Pay）';
  items.unshift({id:2026121601,name:'抹茶 雲鶴',img:'img/marukyu-unkaku.jpg',imgSet:1,jp:'20 g 罐・うんかく・濃薄兩用・丸久小山園主力款',cat:'茶粉',st:'ship',brand:'京都宇治・丸久小山園',price:'777',grams:20,left:20,opened:'',buy,exp:'',flavor:'官方：口感柔和滑順、甜香、風味濃郁；丸久最受歡迎的主力抹茶之一',use:'濃茶、薄茶都適合。薄茶 2 g＋75–80°C 熱水 70 ml；濃茶 4 g＋30–40 ml 分次慢慢練。可以跟祥の昔、仙雲の昔並排比三家的濃茶。',tip:'賞味期 7 個月（官方），不用急著開；手上中村藤吉兩罐只有 2 個月，先喝那兩罐。'},
   {id:2026121602,name:'抹茶 金輪',img:'img/marukyu-kinrin.jpg',imgSet:1,jp:'40 g 罐・きんりん・濃薄兩用・丸久小山園主力款',cat:'茶粉',st:'ship',brand:'京都宇治・丸久小山園',price:'1201',grams:40,left:40,opened:'',buy,exp:'',flavor:'官方：清爽而濃郁、尾韻滑順；丸久最受歡迎的主力抹茶之一。等級：濃茶入門（金輪以上可做濃茶）',use:'丸久把金輪列為「可做濃茶的入門款」，薄茶純喝也很好：薄茶 2 g＋75–80°C 熱水 70 ml；濃茶 4 g＋30–40 ml 分次慢慢練。苦味柔和，尾韻帶淡淡花香與奶香，適合配和菓子；加奶會蓋掉風味，建議留著純喝。',tip:'賞味期 7 個月（官方）。40 g 量多，開封後放冰箱密封、2 個月內喝完香氣最好。'});
@@ -822,7 +823,7 @@ function migrate2(){let ch=false;const D=id=>DEF_ITEMS.find(x=>x.id===id);
  return ch}
 function migrate(){let ch=false;for(const id in PATCH){const s=items.find(i=>i.id===+id&&PATCH[id].test(i.name||'')),d=DEF_ITEMS.find(x=>x.id===+id);if(!s||s.img||s.imgSet)continue;s.img=d.img;s.cover=d.cover;s.imgSet=1;if(!s.flavor)s.flavor=d.flavor;if(!/石臼/.test(s.use||''))s.use=d.use;if(!/石臼/.test(s.jp||''))s.jp=d.jp;ch=true}return ch}
 /* 儲存：本機快取＋雲端（每位使用者私人資料） */
-function cache(){try{localStorage.setItem(KEY,JSON.stringify({items,logs,presets}))}catch(e){}}
+function cache(){try{localStorage.setItem(KEY,JSON.stringify({items,logs,presets,del:ghDel}));cache._w=0}catch(e){if(!cache._w){cache._w=1;try{toast('⚠️ 本機儲存失敗（空間可能不足），這筆先別關網頁，保持連線讓它同步到 GitHub')}catch(_){}}}}
 function loadLocal(){
  try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.isArray(d.items)){items=d.items;logs=d.logs||{};presets=d.presets||[];return}}catch(e){}
  items=JSON.parse(JSON.stringify(DEF_ITEMS));logs={};presets=[];
@@ -830,7 +831,8 @@ function loadLocal(){
 /* ===== GitHub 雲端同步：資料存在你自己的 GitHub 私人 repo（data.json＋photos/） ===== */
 const GHK='matcha-gh';
 const ghCfg=()=>{try{return JSON.parse(localStorage.getItem(GHK))||null}catch(e){return null}};
-let ghSha=null,ghSnap=null,ghBusy=false,ghAgain=false,ghTimer=null,ghDel={};
+const SNAPK='matcha-book-snap';
+let ghSha=null,ghSnap=(()=>{try{return JSON.parse(localStorage.getItem(SNAPK))||null}catch(e){return null}})(),ghBusy=false,ghAgain=false,ghTimer=null,ghDel=(()=>{try{return (JSON.parse(localStorage.getItem(KEY))||{}).del||{}}catch(e){return {}}})(),ghLast='';
 const b64e=str=>{const b=new TextEncoder().encode(str);let s='';for(let i=0;i<b.length;i+=0x8000)s+=String.fromCharCode(...b.subarray(i,i+0x8000));return btoa(s)};
 const b64d=b64=>new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\s/g,'')),c=>c.charCodeAt(0)));
 async function gh(path,opt={}){const c=ghCfg();if(!c)throw new Error('未設定');
@@ -855,7 +857,7 @@ function stamp(){const now=Date.now();if(!ghSnap)return;
  const ci=new Set(items.map(x=>x.id)),cl=new Set(flatLogs(logs).map(x=>x.id));
  for(const id of si.keys())if(!ci.has(id))ghDel['i:'+id]=now;for(const id of sl.keys())if(!cl.has(id))ghDel['l:'+id]=now;
  if(JSON.stringify(presets)!==JSON.stringify(ghSnap.presets))ghSnap.presetsT=now}
-function takeSnap(){ghSnap={items:JSON.parse(JSON.stringify(items)),logs:JSON.parse(JSON.stringify(flatLogs(logs))),presets:JSON.parse(JSON.stringify(presets)),presetsT:0}}
+function takeSnap(){ghSnap={items:JSON.parse(JSON.stringify(items)),logs:JSON.parse(JSON.stringify(flatLogs(logs))),presets:JSON.parse(JSON.stringify(presets)),presetsT:0};try{localStorage.setItem(SNAPK,JSON.stringify(ghSnap))}catch(e){}}
 function mergeRemote(R){const del={...(R.del||{}),...ghDel};for(const k in R.del||{})if((ghDel[k]||0)<R.del[k])del[k]=R.del[k];ghDel=del;
  const pick=(loc,rem,pre)=>{const m=new Map();for(const x of rem)m.set(x.id,x);for(const x of loc){const r=m.get(x.id);if(!r||(x._t||0)>(r._t||0))m.set(x.id,x)}
   return [...m.values()].filter(x=>!((del[pre+x.id]||0)>(x._t||0)))};
@@ -868,20 +870,22 @@ async function ghPull(){const d=await gh('data.json');if(!d){ghSha=null;return n
 async function liftPhotos(){let ch=false;for(const l of flatLogs(logs)){const P=l.photos||(l.photo?[l.photo]:[]);for(let k=0;k<P.length;k++)if(/^data:image\//.test(P[k])){P[k]=await ghUpload(P[k]);ch=true}if(ch&&!l.photos){l.photos=P;delete l.photo}}
  for(const i of items)if(/^data:image\//.test(i.img||'')){i.img=await ghUpload(i.img);ch=true}return ch}
 async function ghSync(){if(!ghCfg())return;if(ghBusy){ghAgain=true;return}ghBusy=true;setSync('slow','同步中…');
+ let ok=false;
  try{for(let n=0;n<3;n++){stamp();const R=await ghPull();if(R)mergeRemote(R);
    if(MIG()|firstCup()|hotelCups()|hotelFix()|hotelMilk()|toolFix()|wmlFix()|officeCup()|claudePhotos()|morningCup()|sundayCup()|tokichiOrder()|tkFix()|tkFix2()|tkImg()|tkBuy()|mujiSpoon()|mujiBuy()|poyaBrush()|mkOrder()|mkFix()|stickSplit()|costFix())stamp();
    await liftPhotos();
    const body={v:1,app:'鈞鈞抹茶帳',savedAt:new Date().toISOString(),items,presets,presetsT:ghSnap?ghSnap.presetsT||0:0,logs,del:ghDel};
    const txt=JSON.stringify(body);
-   if(R&&JSON.stringify({...R,savedAt:''})===JSON.stringify({...body,savedAt:''})){takeSnap();break}
-   try{const res=await gh('data.json',{method:'PUT',body:JSON.stringify({message:'同步紀錄 '+new Date().toLocaleString('zh-TW'),content:b64e(txt),...(ghSha?{sha:ghSha}:{})})});ghSha=res.content.sha;takeSnap();break}
+   if(R&&JSON.stringify({...R,savedAt:''})===JSON.stringify({...body,savedAt:''})){takeSnap();ok=true;break}
+   try{const res=await gh('data.json',{method:'PUT',body:JSON.stringify({message:'同步紀錄 '+new Date().toLocaleString('zh-TW'),content:b64e(txt),...(ghSha?{sha:ghSha}:{})})});ghSha=res.content.sha;takeSnap();ok=true;break}
    catch(e){if(e.status===409||e.status===422)continue;throw e}}
-  cache();renderAll();setSync('cloud','GitHub 雲端已同步')}
- catch(e){setSync('local',e.status===401||e.status===403?'GitHub 權杖無效或沒有權限':'GitHub 暫時無法連線，已存在本機')}
+  if(!ok)throw {status:'conflict'};
+  cache();renderAll();ghLast=new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit',hour12:false});setSync('cloud','GitHub 已同步・'+ghLast)}
+ catch(e){cache();setSync('local',e.status===401||e.status===403?'GitHub 權杖無效或沒有權限':e.status==='conflict'?'同步失敗：雲端資料衝突，已存本機，1 分鐘後重試':'GitHub 暫時無法連線，已存在本機');if(e.status!==401&&e.status!==403){clearTimeout(ghTimer);ghTimer=setTimeout(ghSync,60000)}}
  finally{ghBusy=false;if(ghAgain){ghAgain=false;ghSync()}}}
 function put(){if(!ghCfg())return;clearTimeout(ghTimer);ghTimer=setTimeout(ghSync,1500)}
-function saveItems(){cache();put()}
-function saveMonth(m){cache();put()}
+function saveItems(){stamp();cache();put()}
+function saveMonth(m){stamp();cache();put()}
 function setSync(s,t){const el=$('#sync');el.className='pill '+s;el.lastElementChild.textContent=t||{cloud:'GitHub 雲端已同步',local:'只存在這台裝置',slow:'同步中…'}[s]}
 const MIG=()=>migrate()|migrate2()|migrate3()|migrate4()|migrate5()|migrate6()|migrate7()|migrate8()|migrate9()|migrate10()|migrate11()|migrate12()|migrate13()|migrate14()|migrate15()|migrate16()|migrate17()|migrate18();
 function openGhDlg(){const c=ghCfg()||{};const d=$('#ghdlg');d.querySelector('[name=repo]').value=c.repo||'s900116-arch/matcha-data';d.querySelector('[name=token]').value=c.token||'';$('#ghOff').hidden=!c.token;try{d.showModal()}catch(e){d.setAttribute('open','')}}
@@ -895,7 +899,7 @@ function initDb(){
   try{const r=await fetch(`https://api.github.com/repos/${repo}`,{headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json'}});if(!r.ok)throw new Error(r.status===404?'找不到這個 repo，或權杖沒有它的權限':'權杖無效（'+r.status+'）');
    $('#ghMsg').textContent='';$('#ghdlg').close();upd();ghSnap=null;await ghSync();toast('已連上 GitHub，之後會自動同步')}
   catch(err){localStorage.removeItem(GHK);$('#ghMsg').textContent='連不上：'+err.message;upd()}});
- $('#ghOff').onclick=()=>{if(!confirm('停止這台裝置的 GitHub 同步？（雲端資料不會刪除）'))return;localStorage.removeItem(GHK);$('#ghdlg').close();upd()};
+ $('#ghOff').onclick=()=>{if(!confirm('停止這台裝置的 GitHub 同步？（雲端資料不會刪除）'))return;localStorage.removeItem(GHK);localStorage.removeItem(SNAPK);ghSnap=null;$('#ghdlg').close();upd()};
  if(ghCfg())ghSync();
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&ghCfg()&&!ghBusy)ghSync()});
 }
@@ -907,7 +911,7 @@ function renderHead(){
  $('#sLeft').textContent=r1(powders().filter(i=>i.st==='own').reduce((t,i)=>t+num(i.left),0))+' g';
  $('#sCups').textContent=ml.length+' 杯';
  $('#sCost').textContent=money(ml.reduce((t,l)=>t+num(l.cost),0));
- $('#sSpend').textContent=money(items.reduce((t,i)=>t+num(i.price),0));
+ $('#sSpend').textContent=money(items.filter(i=>i.st!=='want').reduce((t,i)=>t+num(i.price),0));
  const td=$('#today');td.textContent=tl.length?`今日已喝 ${tl.length} 杯`:'今日尚未刷茶';td.classList.toggle('on',!!tl.length);
  const s=streak();$('#streak').textContent=s?`連續 ${s} 天`:'開始第一天';
  const A=[];
@@ -1299,7 +1303,7 @@ $('#rfBtn').onclick=refreshAll;
   const t=Math.min(dy*.5,70);el.textContent=dy>TH?'↑ 放開重新整理':'↓ 下拉重新整理';el.style.transform=`translate(-50%,${t-50}px)`},{passive:true});
  addEventListener('touchend',()=>{if(y0!=null&&dy>TH&&scrollY<=0)refreshAll();else el.style.transform='translate(-50%,-60px)';y0=null;dy=0},{passive:true});
 })();
-window.__mb={get items(){return items},get logs(){return logs},saveMonth,saveItems,renderAll,allLogs};
+window.__mb={get items(){return items},get logs(){return logs},saveMonth,saveItems,renderAll,allLogs,dbg:{get del(){return ghDel},get snap(){return ghSnap},takeSnap,sync:ghSync,mock(g,p){gh=g;ghPull=p}}};
 }
 </script>
 <script>if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
