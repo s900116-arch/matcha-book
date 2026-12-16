@@ -407,10 +407,10 @@ footer{padding:24px max(5vw,16px);color:#c9d6b8;background:var(--deep);font-size
 </style>
 <section class="band" data-view="guide" hidden><div class="wrap">
  <h2>抹茶怎麼泡：正統點法與日常做法</h2>
- <a class="plbtn" href="mytea.html?v=2.18.2"><span>🍵</span><span><b>我的抹茶價目表</b><small>手上有的、運送中的抹茶，依等級排序，自動讀茶櫃狀態</small></span><span>›</span></a>
- <a class="plbtn" href="pricelist-table.html?v=2.18.2"><span>📋</span><span><b>抹茶價目表</b><small>丸久、一保堂、井ヶ田、中村藤吉、星野、辻利兵衛、祇園辻利、辻利茶舗，價目表格＋簡介</small></span><span>›</span></a>
- <a class="plbtn" href="pricelist.html?v=2.18.2"><span>🔍</span><span><b>抹茶比較表</b><small>8 家 94 款・可搜尋、篩選、依每克比價，附需求推薦</small></span><span>›</span></a>
- <a class="plbtn" href="hojicha.html?v=2.18.2"><span>🟤</span><span><b>焙茶價目表</b><small>丸久小山園、HOHO HOJICHA、辻利茶舗，茶葉與焙茶粉</small></span><span>›</span></a>
+ <a class="plbtn" href="mytea.html?v=2.19.0"><span>🍵</span><span><b>我的抹茶價目表</b><small>手上有的、運送中的抹茶，依等級排序，自動讀茶櫃狀態</small></span><span>›</span></a>
+ <a class="plbtn" href="pricelist-table.html?v=2.19.0"><span>📋</span><span><b>抹茶價目表</b><small>丸久、一保堂、井ヶ田、中村藤吉、星野、辻利兵衛、祇園辻利、辻利茶舗，價目表格＋簡介</small></span><span>›</span></a>
+ <a class="plbtn" href="pricelist.html?v=2.19.0"><span>🔍</span><span><b>抹茶比較表</b><small>8 家 94 款・可搜尋、篩選、依每克比價，附需求推薦</small></span><span>›</span></a>
+ <a class="plbtn" href="hojicha.html?v=2.19.0"><span>🟤</span><span><b>焙茶價目表</b><small>丸久小山園、HOHO HOJICHA、辻利茶舗，茶葉與焙茶粉</small></span><span>›</span></a>
  <p class="lead">以下整理自丸久小山園、一保堂、京都府茶業研究所的官方說明，以及咖啡館常用的拿鐵比例。日本老舖的份量本來就有些差異，下面列的是區間，從中間值開始調就好。</p>
 <style>
 .cmp{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 8px}.cmp th,.cmp td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.cmp th{font-size:13px;color:var(--mute);font-weight:500}.cmp td.n{white-space:nowrap}@media(max-width:600px){.cmp td.n{white-space:normal}}
@@ -486,7 +486,7 @@ footer{padding:24px max(5vw,16px);color:#c9d6b8;background:var(--deep);font-size
  </ul></div>
 </div></section>
 </main>
-<footer>鈞鈞抹茶帳🍵・一碗一碗慢慢來<br><button class="verbtn" id="verBtn">v2.18.2・改版紀錄</button></footer>
+<footer>鈞鈞抹茶帳🍵・一碗一碗慢慢來<br><button class="verbtn" id="verBtn">v2.19.0・改版紀錄</button></footer>
 <dialog id="cldlg" style="padding:20px 22px"><div class="dhead"><h2 style="margin:0">改版紀錄</h2></div><div id="clBody" style="max-height:65vh;overflow:auto"></div><div class="dacts"><button type="button" class="pri" id="clClose">關閉</button></div></dialog>
 
 <div class="toast" id="toast" hidden role="status"><span id="toastT"></span><button id="toastB" hidden>復原</button></div>
@@ -597,8 +597,9 @@ function hotelFix(){const l=(logs['2026-12']||[]).find(x=>x.id==='hc20261203');i
 function hotelMilk(){let ch=false;for(const l of logs['2026-12']||[]){if(!/^hc2026120[34]$/.test(l.id)||l._mk)continue;
  if(l.liq==='鮮奶')l.liq='明治おいしい牛乳';if(!/明治おいしい牛乳/.test(l.note||''))l.note=(l.note||'')+'（鮮奶：明治おいしい牛乳，12/3 在山形 ヨークベニマル 東根店買，¥213）';l._mk=1;ch=true}return ch}
 /* 版本與改版紀錄：每次更新在最上面加一筆 */
-const VERSION='2.18.2';
+const VERSION='2.19.0';
 const CHANGELOG=[
+ ['2.19.0','2026-12-16 15:50',['全站檢查修正：12/13 週日那杯的茶粉成本原本記成 0，改為自動補算（祥雲 2g ≈ NT$19）；之後有成本漏算的紀錄也會自動補','「我的抹茶價目表」加入離線快取、標題補上網站名，實付價改成跟茶櫃一致（仙雲の昔 NT$426、祥雲 NT$291）','抹茶比較表在電腦大螢幕上，篩選標籤和推薦卡片改成自動換行，不會被切掉','App 說明更正為 GitHub 同步（原本還寫 Google 登入）；道具照片壓縮，載入更快']],
  ['2.18.2','2026-12-16 14:06',['雲端同步視窗：權杖欄位加 👁 顯示／隱藏，已設定的裝置可直接看到並複製','新增「🔑 存取權杖要去哪裡查？」：GitHub 只顯示一次、忘了怎麼重新產生（附設定頁連結與權限設定）']],
  ['2.18.1','2026-12-16 13:09',['GitHub 雲端同步視窗新增「📖 雲端的資料要怎麼看？」說明：怎麼打開私人 repo、data.json 與 photos 是什麼、怎麼確認有同步與找回舊版本，並附 repo 直達連結']],
  ['2.18.0','2026-12-16 12:54',['新增「我的抹茶價目表」頁：手上有的、運送中的 7 款抹茶依等級排序（雲鶴→金輪→祥の昔→仙雲の昔→藤の白→祥雲→隨身條），列出實付價、每克、日本定價、用途，狀態與剩餘量自動讀茶櫃','指南新增入口按鈕']],
@@ -746,9 +747,10 @@ function mkOrder(){if(items.some(i=>i.id===2026121601))return false;
   {id:2026121602,name:'抹茶 金輪',img:'img/marukyu-kinrin.jpg',imgSet:1,jp:'40 g 罐・きんりん・濃薄兩用・丸久小山園主力款',cat:'茶粉',st:'ship',brand:'京都宇治・丸久小山園',price:'1201',grams:40,left:40,opened:'',buy,exp:'',flavor:'官方：清爽而濃郁、尾韻滑順；丸久最受歡迎的主力抹茶之一。等級：濃茶入門（金輪以上可做濃茶）',use:'丸久把金輪列為「可做濃茶的入門款」，薄茶純喝也很好：薄茶 2 g＋75–80°C 熱水 70 ml；濃茶 4 g＋30–40 ml 分次慢慢練。苦味柔和，尾韻帶淡淡花香與奶香，適合配和菓子；加奶會蓋掉風味，建議留著純喝。',tip:'賞味期 7 個月（官方）。40 g 量多，開封後放冰箱密封、2 個月內喝完香氣最好。'});
  return true}
 function mkFix(){const t=items.find(i=>i.id===2026121602);if(!t||t._mk2)return false;t._mk2=1;t.jp='40 g 罐・きんりん・濃薄兩用・丸久小山園主力款';t.use='丸久把金輪列為「可做濃茶的入門款」，薄茶純喝也很好：薄茶 2 g＋75–80°C 熱水 70 ml；濃茶 4 g＋30–40 ml 分次慢慢練。苦味柔和，尾韻帶淡淡花香與奶香，適合配和菓子；加奶會蓋掉風味，建議留著純喝。';t.flavor='官方：清爽而濃郁、尾韻滑順；丸久最受歡迎的主力抹茶之一。等級：濃茶入門（金輪以上可做濃茶）';t._t=Date.now();return true}
+function costFix(){let ch=false;for(const m in logs){for(const l of logs[m]||[]){if(num(l.cost)>0||!num(l.g))continue;const t=items.find(i=>i.id===l.tea);if(!t||!num(t.price)||!num(t.grams))continue;l.cost=r1(perG(t)*num(l.g));l._t=Date.now();ch=true}}return ch}
 function sundayCup(){const t=items.find(i=>i.id===2&&/祥雲/.test(i.name||''));if(!t||t._sc)return false;const m='2026-12';
  const L=(logs[m]=logs[m]||[]);t._sc=1;
- if(!L.some(l=>l.id==='sc20261213'))L.push({id:'sc20261213',date:'2026-12-13',time:'10:00',tea:2,teaName:t.name,g:2,kind:'latte',temp:'ice',tools:['專業抹茶組'],wml:58,wt:80,liq:'鮮乳',ml:170,sugar:'無糖',sg:0,cost:0,tags:['週日早晨'],note:'週日早晨，親手刷一碗從日本帶回來的祥雲。茶粉過篩後加熱水，刷茶總重 60 g（約 58 ml 水），倒進約 170 ml 冰鮮乳，做成綠白漸層抹茶拿鐵，配年輪蛋糕。',photos:['img/cup-1213-layer.jpg','img/cup-1213-cake.jpg','img/cup-1213-set.jpg','img/cup-1213-sift.jpg','img/cup-1213-water.jpg','img/cup-1213-whisk.jpg','img/cup-1213-foam.jpg','img/cup-1213-pack.jpg','img/cup-1213-milk.jpg'],_t:Date.now()});
+ if(!L.some(l=>l.id==='sc20261213'))L.push({id:'sc20261213',date:'2026-12-13',time:'10:00',tea:2,teaName:t.name,g:2,kind:'latte',temp:'ice',tools:['專業抹茶組'],wml:58,wt:80,liq:'鮮乳',ml:170,sugar:'無糖',sg:0,cost:r1(perG(t)*2),tags:['週日早晨'],note:'週日早晨，親手刷一碗從日本帶回來的祥雲。茶粉過篩後加熱水，刷茶總重 60 g（約 58 ml 水），倒進約 170 ml 冰鮮乳，做成綠白漸層抹茶拿鐵，配年輪蛋糕。',photos:['img/cup-1213-layer.jpg','img/cup-1213-cake.jpg','img/cup-1213-set.jpg','img/cup-1213-sift.jpg','img/cup-1213-water.jpg','img/cup-1213-whisk.jpg','img/cup-1213-foam.jpg','img/cup-1213-pack.jpg','img/cup-1213-milk.jpg'],_t:Date.now()});
  if(num(t.grams))t.left=Math.max(0,r1(num(t.left)-2));t._t=Date.now();
  return true}
 /* 茶粉狀態：低庫存、到期、開封天數、預估喝完 */
@@ -865,7 +867,7 @@ async function liftPhotos(){let ch=false;for(const l of flatLogs(logs)){const P=
  for(const i of items)if(/^data:image\//.test(i.img||'')){i.img=await ghUpload(i.img);ch=true}return ch}
 async function ghSync(){if(!ghCfg())return;if(ghBusy){ghAgain=true;return}ghBusy=true;setSync('slow','同步中…');
  try{for(let n=0;n<3;n++){stamp();const R=await ghPull();if(R)mergeRemote(R);
-   if(MIG()|firstCup()|hotelCups()|hotelFix()|hotelMilk()|toolFix()|wmlFix()|officeCup()|claudePhotos()|morningCup()|sundayCup()|tokichiOrder()|tkFix()|tkFix2()|tkImg()|tkBuy()|mujiSpoon()|mujiBuy()|poyaBrush()|mkOrder()|mkFix())stamp();
+   if(MIG()|firstCup()|hotelCups()|hotelFix()|hotelMilk()|toolFix()|wmlFix()|officeCup()|claudePhotos()|morningCup()|sundayCup()|tokichiOrder()|tkFix()|tkFix2()|tkImg()|tkBuy()|mujiSpoon()|mujiBuy()|poyaBrush()|mkOrder()|mkFix()|costFix())stamp();
    await liftPhotos();
    const body={v:1,app:'鈞鈞抹茶帳',savedAt:new Date().toISOString(),items,presets,presetsT:ghSnap?ghSnap.presetsT||0:0,logs,del:ghDel};
    const txt=JSON.stringify(body);
@@ -1284,7 +1286,7 @@ function upgradePhotos(){if(!goodNet())return;document.querySelectorAll('svg[dat
  im.onload=()=>{if(done)return;clearTimeout(t);PHOTO_OK.add(u);swap()};im.onerror=()=>{clearTimeout(t);done=true;PHOTO_BAD.add(u)};im.src=u})}
 window.addEventListener('online',()=>{PHOTO_BAD.clear();upgradePhotos()});
 function renderAll(){if(!items.some(i=>i.id===f.tea&&num(i.left)>0)){f.tea=newForm().tea}renderHead();renderForm();renderRecent();renderCab();renderHist();renderStats();upgradePhotos()}
-loadLocal();if(migrate()|migrate2()|migrate3()|migrate4()|migrate5()|migrate6()|migrate7()|migrate8()|migrate9()|migrate10()|migrate11()|migrate12()|migrate13()|migrate14()|migrate15()|migrate16()|migrate17()|migrate18())cache();if(firstCup()|hotelCups()|hotelFix()|hotelMilk()|toolFix()|wmlFix()|officeCup()|claudePhotos()|morningCup()|sundayCup()|tokichiOrder()|tkFix()|tkFix2()|tkImg()|tkBuy()|mujiSpoon()|mujiBuy()|poyaBrush()|mkOrder()|mkFix())cache();f=newForm();route();renderAll();setSync('local','連線中…');initDb();
+loadLocal();if(migrate()|migrate2()|migrate3()|migrate4()|migrate5()|migrate6()|migrate7()|migrate8()|migrate9()|migrate10()|migrate11()|migrate12()|migrate13()|migrate14()|migrate15()|migrate16()|migrate17()|migrate18())cache();if(firstCup()|hotelCups()|hotelFix()|hotelMilk()|toolFix()|wmlFix()|officeCup()|claudePhotos()|morningCup()|sundayCup()|tokichiOrder()|tkFix()|tkFix2()|tkImg()|tkBuy()|mujiSpoon()|mujiBuy()|poyaBrush()|mkOrder()|mkFix()|costFix())cache();f=newForm();route();renderAll();setSync('local','連線中…');initDb();
 /* 重新整理：按鈕或在最上方往下拉 → 先同步 GitHub，再重新載入網頁（拿到最新版） */
 async function refreshAll(){const el=$('#ptr');el.textContent='重新整理中…';el.style.transform='translate(-50%,calc(env(safe-area-inset-top) + 12px))';
  try{if(ghCfg()){clearTimeout(ghTimer);await ghSync()}}catch(e){}location.reload()}

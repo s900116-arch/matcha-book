@@ -1,7 +1,7 @@
 {
   "name": "鈞鈞抹茶帳🍵",
   "short_name": "鈞鈞抹茶帳",
-  "description": "記錄抹茶道具、沖泡紀錄與統計，Google 登入跨裝置同步。",
+  "description": "記錄抹茶道具、沖泡紀錄與統計，附各家抹茶價目表；資料存在自己的 GitHub 私人 repo，跨裝置同步。",
   "lang": "zh-Hant-TW",
   "start_url": "./",
   "scope": "./",

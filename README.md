@@ -9,9 +9,14 @@
 | 檔案 | 用途 |
 |---|---|
 | `index.html` | 網頁本體（紀錄、茶櫃、歷史、統計、指南） |
+| `pricelist-table.html` | 抹茶價目表（8 家，表格＋簡介） |
+| `pricelist.html` | 抹茶比較表（搜尋、篩選、每克比價） |
+| `hojicha.html` | 焙茶價目表 |
+| `mytea.html` | 我的抹茶價目表（手上有的茶，依等級排序） |
+| `CHANGELOG-變更紀錄.md`、`FEATURES-功能總覽.md` | 變更紀錄、功能總覽 |
 | `manifest.webmanifest`、`sw.js` | PWA：加到主畫面、離線使用 |
 | `icons/` | App 圖示與 favicon |
-| `img/` | 道具照片（網路差時改用程式插畫） |
+| `img/` | 道具、茶罐、沖泡照片（網路差時改用程式插畫） |
 
 
 ## 雲端同步（GitHub）
