@@ -70,7 +70,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   <div>
    <h1>鈞鈞抹茶帳🍵</h1>
    <div class="pills"><span class="pill" id="today"></span><span class="pill" id="streak"></span></div>
-   <div class="syncln"><button type="button" class="pill sync" id="sync" title="GitHub 雲端同步設定"><i></i><span>連線中…</span></button><button type="button" class="rfb" id="rfBtn" aria-label="重新整理" title="重新整理">↻</button><a class="rfb" href="about.html?v=2.33.2" aria-label="使用說明" title="使用說明" style="display:grid;place-items:center;text-decoration:none;font-weight:700;font-size:16px">?</a><button class="pill authb" id="authBtn" hidden>GitHub 同步</button></div>
+   <div class="syncln"><button type="button" class="pill sync" id="sync" title="GitHub 雲端同步設定"><i></i><span>連線中…</span></button><button type="button" class="rfb" id="rfBtn" aria-label="重新整理" title="重新整理">↻</button><a class="rfb" href="about.html?v=2.34.0" aria-label="使用說明" title="使用說明" style="display:grid;place-items:center;text-decoration:none;font-weight:700;font-size:16px">?</a><button class="pill authb" id="authBtn" hidden>GitHub 同步</button></div>
   </div>
   <svg class="bowl" viewBox="0 0 500 380" role="img" aria-label="盛著抹茶泡沫的茶碗與茶筅">
    <defs>
@@ -427,16 +427,16 @@ footer{padding:24px max(5vw,16px);color:#c9d6b8;background:var(--deep);font-size
 .hub a span{font-size:22px;line-height:1.2}.hub a b{font-size:15px}.hub a small{color:#5f6d52;font-size:12.5px;line-height:1.4}.hub a.w{grid-column:1/-1}@media(min-width:760px){.hub a.w{grid-column:auto}}</style>
  <h3 class="hubh">🛒 選茶・買茶</h3>
  <div class="hub">
-  <a href="mytea.html?v=2.33.2"><span>🍵</span><b>我的抹茶價目表</b><small>手上有的、運送中，依等級排</small></a>
-  <a href="pricelist-table.html?v=2.33.2"><span>📋</span><b>抹茶價目表</b><small>9 家老舖價目＋簡介</small></a>
-  <a href="pricelist.html?v=2.33.2"><span>🔍</span><b>抹茶比較表</b><small>98 款・每克比價、推薦</small></a>
-  <a href="hojicha.html?v=2.33.2"><span>🟤</span><b>焙茶價目表</b><small>茶葉與焙茶粉</small></a>
+  <a href="mytea.html?v=2.34.0"><span>🍵</span><b>我的抹茶價目表</b><small>手上有的、運送中，依等級排</small></a>
+  <a href="pricelist-table.html?v=2.34.0"><span>📋</span><b>抹茶價目表</b><small>9 家老舖價目＋簡介</small></a>
+  <a href="pricelist.html?v=2.34.0"><span>🔍</span><b>抹茶比較表</b><small>98 款・每克比價、推薦</small></a>
+  <a href="hojicha.html?v=2.34.0"><span>🟤</span><b>焙茶價目表</b><small>茶葉與焙茶粉</small></a>
   <a href="#" class="w" id="pushOpen"><span>🔔</span><b>上架通知</b><small>缺貨的茶一上架，就推播到手機</small></a>
  </div>
  <h3 class="hubh">🍵 泡茶・料理</h3>
  <div class="hub">
   <a href="#" onclick="event.preventDefault();document.getElementById('brew').scrollIntoView({behavior:'smooth'})"><span>🫖</span><b>泡法教學</b><small>比例、水溫、正統點法（就在下面）</small></a>
-  <a href="recipes.html?v=2.33.2"><span>🍳</span><b>抹茶料理</b><small>27 道，簡單為主</small></a>
+  <a href="recipes.html?v=2.34.0"><span>🍳</span><b>抹茶料理</b><small>49 道，簡單為主</small></a>
  </div>
  <h2 id="brew" style="scroll-margin-top:16px">抹茶怎麼泡：正統點法與日常做法</h2>
  <p class="lead">以下整理自丸久小山園、一保堂、京都府茶業研究所的官方說明，以及咖啡館常用的拿鐵比例。日本老舖的份量本來就有些差異，下面列的是區間，從中間值開始調就好。</p>
@@ -502,7 +502,7 @@ footer{padding:24px max(5vw,16px);color:#c9d6b8;background:var(--deep);font-size
  </ul></div>
 </div></section>
 </main>
-<footer>鈞鈞抹茶帳🍵・一碗一碗慢慢來<br><button class="verbtn" id="verBtn">v2.33.2・改版紀錄</button></footer>
+<footer>鈞鈞抹茶帳🍵・一碗一碗慢慢來<br><button class="verbtn" id="verBtn">v2.34.0・改版紀錄</button></footer>
 <dialog id="cldlg" style="padding:20px 22px"><div class="dhead"><h2 style="margin:0">改版紀錄</h2></div><div id="clBody" style="max-height:65vh;overflow:auto"></div><div class="dacts"><button type="button" class="pri" id="clClose">關閉</button></div></dialog>
 
 <div class="toast" id="toast" hidden role="status"><span id="toastT"></span><button id="toastB" hidden>復原</button></div>
@@ -613,8 +613,9 @@ function hotelFix(){const l=(logs['2026-12']||[]).find(x=>x.id==='hc20261203');i
 function hotelMilk(){let ch=false;for(const l of logs['2026-12']||[]){if(!/^hc2026120[34]$/.test(l.id)||l._mk)continue;
  if(l.liq==='鮮奶')l.liq='明治おいしい牛乳';if(!/明治おいしい牛乳/.test(l.note||''))l.note=(l.note||'')+'（鮮奶：明治おいしい牛乳，12/3 在山形 ヨークベニマル 東根店買，¥213）';l._mk=1;ch=true}return ch}
 /* 版本與改版紀錄：每次更新在最上面加一筆 */
-const VERSION='2.33.2';
+const VERSION='2.34.0';
 const CHANGELOG=[
+ ['2.34.0','2026-12-17 21:59',['抹茶料理新增 22 道（共 49 道）：冰抹茶、檸檬、通寧、草莓／椰奶拿鐵、白巧克力熱飲、高蛋白奶昔、免機器冰淇淋、果昔碗、電鍋布丁、奇亞籽布丁、能量球、大福、千層蛋糕、燕麥脆片、馬芬、雪球裂紋餅乾、奶油酥餅、義式脆餅、戚風、蛋糕捲、烤布蕾，每道附插圖']],
  ['2.33.2','2026-12-17 17:57',['一保堂每款加上海外官網的英文品名（如 Sayaka-no-mukashi），在國際官網好對照；比較表也能用英文名搜尋','修正使用說明頁上方導覽列不見的問題']],
  ['2.33.1','2026-12-17 09:03',['指南拿掉「井ヶ田 抹茶一覽」：內容已在抹茶價目表、比較表，指南只留泡茶相關']],
  ['2.33.0','2026-12-17 08:58',['「指南」重新整理：上方改成兩區小方塊（🛒 選茶・買茶、🍵 泡茶・料理），往下一點就是泡法教學','使用說明移到首頁右上角「?」按鈕','茶櫃加上「🔔 設定上架通知」入口']],
