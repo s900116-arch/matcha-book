@@ -70,7 +70,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   <div>
    <h1>鈞鈞抹茶帳🍵</h1>
    <div class="pills"><span class="pill" id="today"></span><span class="pill" id="streak"></span></div>
-   <div class="syncln"><button type="button" class="pill sync" id="sync" title="GitHub 雲端同步設定"><i></i><span>連線中…</span></button><button type="button" class="rfb" id="rfBtn" aria-label="重新整理" title="重新整理">↻</button><a class="rfb" href="about.html?v=2.34.0" aria-label="使用說明" title="使用說明" style="display:grid;place-items:center;text-decoration:none;font-weight:700;font-size:16px">?</a><button class="pill authb" id="authBtn" hidden>GitHub 同步</button></div>
+   <div class="syncln"><button type="button" class="pill sync" id="sync" title="GitHub 雲端同步設定"><i></i><span>連線中…</span></button><button type="button" class="rfb" id="rfBtn" aria-label="重新整理" title="重新整理">↻</button><a class="rfb" href="about.html?v=2.34.1" aria-label="使用說明" title="使用說明" style="display:grid;place-items:center;text-decoration:none;font-weight:700;font-size:16px">?</a><button class="pill authb" id="authBtn" hidden>GitHub 同步</button></div>
   </div>
   <svg class="bowl" viewBox="0 0 500 380" role="img" aria-label="盛著抹茶泡沫的茶碗與茶筅">
    <defs>
@@ -427,16 +427,16 @@ footer{padding:24px max(5vw,16px);color:#c9d6b8;background:var(--deep);font-size
 .hub a span{font-size:22px;line-height:1.2}.hub a b{font-size:15px}.hub a small{color:#5f6d52;font-size:12.5px;line-height:1.4}.hub a.w{grid-column:1/-1}@media(min-width:760px){.hub a.w{grid-column:auto}}</style>
  <h3 class="hubh">🛒 選茶・買茶</h3>
  <div class="hub">
-  <a href="mytea.html?v=2.34.0"><span>🍵</span><b>我的抹茶價目表</b><small>手上有的、運送中，依等級排</small></a>
-  <a href="pricelist-table.html?v=2.34.0"><span>📋</span><b>抹茶價目表</b><small>9 家老舖價目＋簡介</small></a>
-  <a href="pricelist.html?v=2.34.0"><span>🔍</span><b>抹茶比較表</b><small>98 款・每克比價、推薦</small></a>
-  <a href="hojicha.html?v=2.34.0"><span>🟤</span><b>焙茶價目表</b><small>茶葉與焙茶粉</small></a>
+  <a href="mytea.html?v=2.34.1"><span>🍵</span><b>我的抹茶價目表</b><small>手上有的、運送中，依等級排</small></a>
+  <a href="pricelist-table.html?v=2.34.1"><span>📋</span><b>抹茶價目表</b><small>9 家老舖價目＋簡介</small></a>
+  <a href="pricelist.html?v=2.34.1"><span>🔍</span><b>抹茶比較表</b><small>98 款・每克比價、推薦</small></a>
+  <a href="hojicha.html?v=2.34.1"><span>🟤</span><b>焙茶價目表</b><small>茶葉與焙茶粉</small></a>
   <a href="#" class="w" id="pushOpen"><span>🔔</span><b>上架通知</b><small>缺貨的茶一上架，就推播到手機</small></a>
  </div>
  <h3 class="hubh">🍵 泡茶・料理</h3>
  <div class="hub">
   <a href="#" onclick="event.preventDefault();document.getElementById('brew').scrollIntoView({behavior:'smooth'})"><span>🫖</span><b>泡法教學</b><small>比例、水溫、正統點法（就在下面）</small></a>
-  <a href="recipes.html?v=2.34.0"><span>🍳</span><b>抹茶料理</b><small>49 道，簡單為主</small></a>
+  <a href="recipes.html?v=2.34.1"><span>🍳</span><b>抹茶料理</b><small>49 道，簡單為主</small></a>
  </div>
  <h2 id="brew" style="scroll-margin-top:16px">抹茶怎麼泡：正統點法與日常做法</h2>
  <p class="lead">以下整理自丸久小山園、一保堂、京都府茶業研究所的官方說明，以及咖啡館常用的拿鐵比例。日本老舖的份量本來就有些差異，下面列的是區間，從中間值開始調就好。</p>
@@ -502,7 +502,7 @@ footer{padding:24px max(5vw,16px);color:#c9d6b8;background:var(--deep);font-size
  </ul></div>
 </div></section>
 </main>
-<footer>鈞鈞抹茶帳🍵・一碗一碗慢慢來<br><button class="verbtn" id="verBtn">v2.34.0・改版紀錄</button></footer>
+<footer>鈞鈞抹茶帳🍵・一碗一碗慢慢來<br><button class="verbtn" id="verBtn">v2.34.1・改版紀錄</button></footer>
 <dialog id="cldlg" style="padding:20px 22px"><div class="dhead"><h2 style="margin:0">改版紀錄</h2></div><div id="clBody" style="max-height:65vh;overflow:auto"></div><div class="dacts"><button type="button" class="pri" id="clClose">關閉</button></div></dialog>
 
 <div class="toast" id="toast" hidden role="status"><span id="toastT"></span><button id="toastB" hidden>復原</button></div>
@@ -564,13 +564,13 @@ const DRAW={
  strainer:()=>`<rect x="26" y="4" width="8" height="34" rx="3" fill="url(#gSteel)"/><circle cx="29" cy="12" r="1.6" fill="#fff" opacity=".6"/><circle cx="31" cy="20" r="1.6" fill="#fff" opacity=".6"/><circle cx="29" cy="28" r="1.6" fill="#fff" opacity=".6"/><circle cx="30" cy="54" r="17" fill="url(#gMesh)" stroke="#9aa2a8" stroke-width="3"/><circle cx="30" cy="54" r="17" fill="none" stroke="#d9dde0" stroke-width="1"/><path d="M27 71 h6 v6 a3 3 0 0 1 -6 0z" fill="#b8bec3"/><circle cx="30" cy="76" r="1.4" fill="#f2f3ef"/>`,
  shaker:()=>`<path d="M16 28 h28 l-3 46 q-1 4 -5 4 h-12 q-4 0 -5 -4z" fill="#eef3f5" stroke="#5b6266" stroke-width="1.2"/><path d="M17.6 50 q12 -4 25 0 l-1.6 24 q-1 4 -5 4 h-12 q-4 0 -5 -4z" fill="#a9cf62"/><rect x="13" y="16" width="34" height="12" rx="2" fill="#fff" stroke="#5b6266" stroke-width="1.2"/><path d="M17 16v12M21 16v12M25 16v12M29 16v12M33 16v12M37 16v12M41 16v12" stroke="#5b6266" stroke-width=".8"/><path d="M15 16 q15 -14 30 0z" fill="#fff" stroke="#5b6266" stroke-width="1.2"/>`
 };
-const ICONMAP={'img/senun-pack.jpg':['bag','仙雲の昔'],'img/shoun-pack.jpg':['bag','祥雲'],'img/sticks.jpg':['stick'],'img/set-bowl.jpg':['bowl'],'img/set-whisk.jpg':['whisk'],'img/set-stand.jpg':['stand'],'img/set-scoop.jpg':['scoop'],'img/strainer.jpg':['strainer'],'img/mini-shaker.jpg':['shaker'],'img/premium-set.jpg':['shaker'],'img/tokichi-sho.jpg':['bag','祥の昔'],'img/tokichi-fuji.jpg':['bag','藤の白'],'img/muji-spoon.jpg':['scoop'],'img/coffee-brush.jpg':['scoop'],'img/marukyu-unkaku.jpg':['bag','雲鶴'],'img/marukyu-kinrin.jpg':['bag','金輪']};
+const ICONMAP={'img/senun-pack.jpg':['bag','仙雲の昔'],'img/shoun-pack.jpg':['bag','祥雲'],'img/sticks.jpg':['stick'],'img/set-bowl.jpg':['bowl'],'img/set-whisk.jpg':['whisk'],'img/set-stand.jpg':['stand'],'img/set-scoop.jpg':['scoop'],'img/strainer.jpg':['strainer'],'img/mini-shaker.jpg':['shaker'],'img/premium-set.jpg':['shaker'],'img/tokichi-sho.jpg':['bag','祥の昔'],'img/tokichi-fuji.jpg':['bag','藤の白'],'img/muji-spoon.jpg':['scoop'],'img/coffee-brush.jpg':['scoop'],'img/marukyu-unkaku.jpg':['bag','雲鶴'],'img/marukyu-seiya.jpg':['bag','聖夜の白'],'img/marukyu-kinrin.jpg':['bag','金輪']};
 const COVERMAP={'img/senun-banner.jpg':['tea','仙雲の昔','','both'],'img/shoun-banner.jpg':['tea','祥雲','','usu'],'img/set-cover.jpg':['set']};
 const userPhoto=u=>typeof u==='string'&&(u.startsWith('gh:photos/')||/^img\/cup-[\w-]+\.jpg$/.test(u)||/^data:image\/(jpeg|png|webp);base64,/.test(u));
 function iconFor(i){if(!i)return null;if(ICONMAP[i.img]){const m=ICONMAP[i.img];return m[0]==='bag'?[m[0],m[1],teaType(i)]:m}
  if(i.cat==='茶粉')return PK(i)?['stick']:['bag',String(i.name||'').replace(/^抹茶\s*/,'').slice(0,5),teaType(i)];
  const n=i.name||'';return /茶碗/.test(n)?['bowl']:/茶筅立|くせ直し/.test(n)?['stand']:/茶筅/.test(n)?['whisk']:/茶杓|茶撥/.test(n)?['scoop']:/濾網|茶こし|篩/.test(n)?['strainer']:/搖搖|シェイカー|SHAKER/i.test(n)?['shaker']:null}
-const PHOTO_OK=new Set(),PHOTO_BAD=new Set(),PHOTOS=new Set(['img/yugen-kit.jpg','img/senun-pack.jpg','img/shoun-pack.jpg','img/sticks.jpg','img/set-bowl.jpg','img/set-whisk.jpg','img/set-stand.jpg','img/set-scoop.jpg','img/strainer.jpg','img/mini-shaker.jpg','img/senun-banner.jpg','img/shoun-banner.jpg','img/set-cover.jpg','img/tokichi-sho.jpg','img/tokichi-fuji.jpg','img/muji-spoon.jpg','img/coffee-brush.jpg','img/marukyu-unkaku.jpg','img/marukyu-kinrin.jpg']);
+const PHOTO_OK=new Set(),PHOTO_BAD=new Set(),PHOTOS=new Set(['img/marukyu-seiya.jpg','img/yugen-kit.jpg','img/senun-pack.jpg','img/shoun-pack.jpg','img/sticks.jpg','img/set-bowl.jpg','img/set-whisk.jpg','img/set-stand.jpg','img/set-scoop.jpg','img/strainer.jpg','img/mini-shaker.jpg','img/senun-banner.jpg','img/shoun-banner.jpg','img/set-cover.jpg','img/tokichi-sho.jpg','img/tokichi-fuji.jpg','img/muji-spoon.jpg','img/coffee-brush.jpg','img/marukyu-unkaku.jpg','img/marukyu-kinrin.jpg']);
 const goodNet=()=>{if(navigator.onLine===false)return false;const c=navigator.connection;return !(c&&(c.saveData||/(^|-)2g$/.test(c.effectiveType||'')))};
 function pic(i,cls){if(userPhoto(i.img))return`<img class="${cls}" src="${esc(i.img)}" alt="" loading="lazy">`;const ph=PHOTOS.has(i.img)?i.img:'';if(ph&&PHOTO_OK.has(ph))return`<img class="${cls}" src="${ph}" alt="">`;const k=iconFor(i);if(!k)return'';const svg=SV('0 0 60 84',DRAW[k[0]](k[1]||'',k[2]),cls,i.name);return ph?svg.replace('<svg ',`<svg data-photo="${ph}" `):svg}
 
@@ -613,8 +613,9 @@ function hotelFix(){const l=(logs['2026-12']||[]).find(x=>x.id==='hc20261203');i
 function hotelMilk(){let ch=false;for(const l of logs['2026-12']||[]){if(!/^hc2026120[34]$/.test(l.id)||l._mk)continue;
  if(l.liq==='鮮奶')l.liq='明治おいしい牛乳';if(!/明治おいしい牛乳/.test(l.note||''))l.note=(l.note||'')+'（鮮奶：明治おいしい牛乳，12/3 在山形 ヨークベニマル 東根店買，¥213）';l._mk=1;ch=true}return ch}
 /* 版本與改版紀錄：每次更新在最上面加一筆 */
-const VERSION='2.34.0';
+const VERSION='2.34.1';
 const CHANGELOG=[
+ ['2.34.1','2026-12-17 22:25',['茶櫃加入丸久「聖夜の白」聖誕限定 20g（運送中）商品照片']],
  ['2.34.0','2026-12-17 21:59',['抹茶料理新增 22 道（共 49 道）：冰抹茶、檸檬、通寧、草莓／椰奶拿鐵、白巧克力熱飲、高蛋白奶昔、免機器冰淇淋、果昔碗、電鍋布丁、奇亞籽布丁、能量球、大福、千層蛋糕、燕麥脆片、馬芬、雪球裂紋餅乾、奶油酥餅、義式脆餅、戚風、蛋糕捲、烤布蕾，每道附插圖']],
  ['2.33.2','2026-12-17 17:57',['一保堂每款加上海外官網的英文品名（如 Sayaka-no-mukashi），在國際官網好對照；比較表也能用英文名搜尋','修正使用說明頁上方導覽列不見的問題']],
  ['2.33.1','2026-12-17 09:03',['指南拿掉「井ヶ田 抹茶一覽」：內容已在抹茶價目表、比較表，指南只留泡茶相關']],
