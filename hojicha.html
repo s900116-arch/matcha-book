@@ -37,7 +37,7 @@ const T=it.filter(i=>i.cat==='茶粉'&&(i.st==='own'||i.st==='ship'));
 const base=s=>String(s||'').replace(/^抹茶\s*/,'').trim().split(/[\s（(／/]/)[0];
 window.BOUGHT=(k,n)=>{const r=RX[k];if(!r)return null;const b=base(n);if(b==='プレミアム抹茶セット'&&(k==='igeta'||k==='ig'))return it.some(i=>i.st==='own'&&(/MINI-SHAKER|迷你搖搖杯/.test(i.name||'')||i.img==='img/premium-set.jpg'))?'own':null;let f=null;for(const i of T){if(!r.test(i.brand||''))continue;if((k==='marukyu'||k==='mk')&&/井ヶ田/.test(i.brand||''))continue;if(base(i.name)===b){if(i.st==='own')return'own';f='ship'}}return f};
 window.BOUGHT_TAG=s=>s==='own'?'<span class="bgt">✅ 買過</span>':s==='ship'?'<span class="bgt sh">🚚 運送中</span>':'';
-})()</script><style>.bgt{display:inline-block;font-size:11px;font-weight:700;color:#2d6a1e;background:#e3f0d2;border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:middle;white-space:nowrap;letter-spacing:0}.bgt.sh{color:#8a5a00;background:#fff0c8}</style><style id="topnav-css">.hw{max-width:var(--hw,1000px);margin:0 auto}
+})()</script><style>.bgt{display:inline-block;font-size:11px;font-weight:700;color:#2d6a1e;background:#e3f0d2;border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:middle;white-space:nowrap;letter-spacing:0}.bgt.sh{color:#8a5a00;background:#fff0c8}</style><style id="lk-css">h2.bh{scroll-margin-top:136px}.lk{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}.lk a{font-size:13px;font-weight:600;color:#2d4a1e;text-decoration:none;border:1px solid #bccfa3;border-radius:999px;padding:4px 12px;background:#fff}.lk a:active{background:#eef5e2}</style><style id="topnav-css">.hw{max-width:var(--hw,1000px);margin:0 auto}
 .topnav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 0 10px;margin:0}.topnav::-webkit-scrollbar{display:none}
 .topnav a{flex:none;padding:5px 11px;border-radius:999px;border:1px solid #bccfa3;background:rgba(255,255,255,.7);color:var(--deep,#2d4a1e);font-weight:600;font-size:13px;line-height:1.4;text-decoration:none;white-space:nowrap}
 .topnav a.home{background:transparent;border-color:transparent;padding-left:0}
@@ -49,7 +49,7 @@ nav.brand{padding-left:max(14px,calc((100% - var(--hw,1000px))/2));padding-right
 a.totop{position:fixed;right:14px;bottom:max(16px,env(safe-area-inset-bottom));width:44px;height:44px;border-radius:50%;border:1px solid #bccfa3;background:#fff;color:var(--deep,#2d4a1e);font-size:20px;box-shadow:0 3px 10px #0002;text-decoration:none;display:grid;place-items:center;z-index:20}
 @media(min-width:760px){tr.ds td div{width:auto;max-width:760px;font-size:13px}}</style></head><body>
 <header><div class="hw"><nav class="topnav" aria-label="頁面"><a class="home" href="./#guide">‹ 鈞鈞抹茶帳</a><a href="mytea.html">🍵 我的抹茶價目表</a><a href="pricelist-table.html">📋 抹茶價目表</a><a href="pricelist.html">🔍 抹茶比較表</a><a href="hojicha.html" class="on" aria-current="page">🟤 焙茶價目表</a><a href="recipes.html">🍳 抹茶料理</a><a href="about.html">📖 使用說明</a></nav><div class="hrow"><h1>焙茶價目表</h1><button type="button" class="rf" aria-label="重新整理" onclick="location.reload()">↻ 重新整理</button></div><p>日圓價格，依 <b>1 日圓 ＝ 0.21 台幣</b> 換算（四捨五入）；辻利茶舗為台幣定價。</p></div></header><script>(()=>{const a=document.querySelector('.topnav a.on');if(a)a.parentElement.scrollLeft=a.offsetLeft-a.parentElement.offsetLeft-60})()</script>
-<nav class="brand g3"><a href="#basic">焙茶入門</a><a href="#hoho">HOHO HOJICHA</a><a href="#marukyu">丸久小山園</a><a href="#tsujiri">辻利茶舗・台灣</a><a href="#pick">怎麼選</a></nav>
+<nav class="brand g3"><a href="#basic">焙茶入門</a><a href="#hoho">HOHO HOJICHA</a><a href="#marukyu">丸久小山園</a><a href="#tsujiri">辻利茶舗・台灣</a><a href="#biluo">碧蘿園・台灣茶粉</a><a href="#pick">怎麼選</a></nav>
 <main>
 <h2 class="bh" id="basic">焙茶入門</h2>
 <div class="card"><p>焙茶（ほうじ茶）是把綠茶拿去焙，香氣焙香、<b>咖啡因低、不苦</b>，晚上喝也比較不影響睡眠。</p>
@@ -69,6 +69,17 @@ a.totop{position:fixed;right:14px;bottom:max(16px,env(safe-area-inset-bottom));w
 <div class="card"><p>台北有門市的辻利茶舗，台灣官網用<b>台幣定價、直接寄台灣</b>。3 入組 95 折、5 入組 9 折；另有宇治焙茶茶道具禮盒（NT$1,895）。</p></div>
 <div class="tw"><table class="wide"><thead><tr><th>商品</th><th>價格</th></tr></thead><tbody><tr><th><span class="nm" style="font-size:14px">宇治焙茶粉 30g</span><span class="rd" style="font-size:11.5px"><b>濁・可刷</b>｜京都茶葉焙炒，香濃溫潤、低刺激、對胃溫和；適合調飲與甜點烘焙。3 入 NT$2,508、5 入 NT$3,960</span></th><td><b>NT$880</b><small>台灣官網</small><small>每 100g NT$2,933</small></td></tr><tr><th><span class="nm" style="font-size:14px">宇治焙茶茶道具禮盒</span><span class="rd" style="font-size:11.5px">焙茶粉＋茶道具組，另有片口碗款（同價）；禮盒內容以官網為準</span></th><td><b>NT$1,895</b><small>台灣官網優惠價</small><small>原價 NT$2,150</small></td></tr></tbody></table></div>
 <div class="card" style="font-size:14px"><b>其他家：</b>祇園辻利、辻利兵衛本店也有賣焙茶（茶葉、茶包），但目前沒有價目資料，之後拿到再補；兩家網購都只寄日本國內。</div>
+<h2 class="bh" id="biluo">碧蘿園・台灣茶粉</h2>
+<div class="card"><p>台東鹿野的<b>碧蘿園茗茶坊</b>（年初去台東買過他們的紅烏龍茶葉）。茶粉研磨到 <b>1000 目</b>，台幣定價、直接寄台灣，<b>全店滿 NT$2,000 免運</b>，可 7-11／全家取貨。</p>
+<p style="font-size:14px"><b>不是抹茶也不是焙茶</b>：紅烏龍是重發酵、中焙火的烏龍茶，磨粉後風味偏<b>熟果香、蜜香</b>，比焙茶多一點果甜；刷不出抹茶那種綿密泡沫，最適合做<b>紅烏龍拿鐵</b>和烘焙。官網沒寫成分、保存方式與賞味期。</p></div>
+<div class="tw"><table class="wide"><thead><tr><th>茶粉 1000 目</th><th>價格</th></tr></thead><tbody>
+<tr><th><span class="nm" style="font-size:14px">手摘精緻紅烏龍 30g</span><span class="rd" style="font-size:11.5px"><b>濁・可攪開</b>｜最熱賣的規格，先買來試喝最適合</span></th><td><b>NT$150</b><small>台灣官網</small><small>每 100g NT$500</small></td></tr>
+<tr><th><span class="nm" style="font-size:14px">手摘精緻紅烏龍 150g</span><span class="rd" style="font-size:11.5px"><b>濁・可攪開</b>｜喜歡再買，每克便宜將近一半</span></th><td><b>NT$400</b><small>台灣官網</small><small>每 100g NT$267</small></td></tr>
+<tr><th><span class="nm" style="font-size:14px">手摘精緻紅烏龍 600g</span><span class="rd" style="font-size:11.5px">營業用大包，個人喝不完</span></th><td><b>NT$1,200</b><small>台灣官網</small><small>每 100g NT$200</small></td></tr>
+<tr><th><span class="nm" style="font-size:14px">手摘精緻綠茶 30g／150g</span><span class="rd" style="font-size:11.5px">台灣綠茶磨粉（非抹茶、非遮光栽培），30g NT$150、150g NT$400</span></th><td><b>NT$150 起</b><small>台灣官網</small><small>每 100g NT$267–500</small></td></tr>
+<tr><th><span class="nm" style="font-size:14px">機剪商用紅烏龍 600g</span><span class="rd" style="font-size:11.5px">機器採收、葉梗老葉較多，給飲料店與烘焙用</span></th><td><b>NT$600</b><small>台灣官網</small><small>每 100g NT$100</small></td></tr>
+</tbody></table></div>
+<div class="card" style="font-size:14px"><b>紅烏龍拿鐵</b>　2g 茶粉＋20ml 熱水攪開（搖搖杯或奶泡器），倒進 150–200ml 鮮奶或豆奶。<br><b>同店茶葉</b>：友善蜜香紅烏龍 四兩（150g）罐裝 NT$600，熱泡 5g＋95°C 150ml。</div>
 <h2 class="bh" id="pick">怎麼選</h2>
 <div class="card"><ul>
 <li><b>想要最方便的焙茶拿鐵</b>：丸久<b>ほうじ茶ミックス</b>已加糖，加牛奶就好（200g ¥864）。</li>
@@ -76,9 +87,10 @@ a.totop{position:fixed;right:14px;bottom:max(16px,env(safe-area-inset-bottom));w
 <li><b>晚上想喝熱茶</b>：丸久<b>雁金かおり 150g 袋</b>，每 100g 約 NT$166，甜、香、不苦，小孩也能喝。</li>
 <li><b>想喝最高級</b>：丸久<b>御所かおり 80g 袋</b>（¥1,372）。</li>
 <li><b>不想等日本寄</b>：辻利茶舗台灣官網的宇治焙茶粉（30g NT$880），貴但直接寄台灣。</li>
+<li><b>想喝台灣味的奶茶拿鐵</b>：碧蘿園<b>手摘紅烏龍茶粉 30g</b>（NT$150）熟果香，台灣直接寄；喜歡再買 150g（NT$400）。</li>
 <li><b>送禮</b>：丸久罐裝，或 HOHO 禮盒。</li>
 <li>袋裝比罐裝便宜 3～5 成；400g、500g 大包裝一個人喝太久，香氣會跑掉。</li></ul></div>
-<p class="foot">資料來源：丸久小山園茶目錄、國際官網與元庵網購；HOHO HOJICHA 官網、辻利茶舗台灣官網（2026/12）。價格以店家為準。</p>
+<p class="foot">資料來源：丸久小山園茶目錄、國際官網與元庵網購；HOHO HOJICHA 官網、辻利茶舗台灣官網、碧蘿園茗茶坊官網（2026/12）。價格以店家為準。</p>
 </main><a class="top" href="#" aria-label="回到頂端">↑</a>
 <style>.navfab{position:fixed;left:14px;bottom:max(16px,env(safe-area-inset-bottom));display:flex;gap:10px;z-index:20}.navfab button{width:44px;height:44px;border-radius:50%;border:1px solid #bccfa3;background:#fff;color:#2d4a1e;font-size:22px;line-height:1;box-shadow:0 3px 10px #0002;cursor:pointer;display:grid;place-items:center;padding:0}.navfab button:active{background:#eef5e2}</style>
 </body></html>
