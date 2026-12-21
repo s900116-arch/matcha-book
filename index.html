@@ -70,7 +70,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   <div>
    <h1>鈞鈞抹茶帳🍵</h1>
    <div class="pills"><span class="pill" id="today"></span><span class="pill" id="streak"></span></div>
-   <div class="syncln"><button type="button" class="pill sync" id="sync" title="GitHub 雲端同步設定"><i></i><span>連線中…</span></button><button type="button" class="rfb" id="rfBtn" aria-label="重新整理" title="重新整理">↻</button><a class="rfb" href="about.html?v=2.35.28" aria-label="使用說明" title="使用說明" style="display:grid;place-items:center;text-decoration:none;font-weight:700;font-size:16px">?</a><button class="pill authb" id="authBtn" hidden>GitHub 同步</button></div>
+   <div class="syncln"><button type="button" class="pill sync" id="sync" title="GitHub 雲端同步設定"><i></i><span>連線中…</span></button><button type="button" class="rfb" id="rfBtn" aria-label="重新整理" title="重新整理">↻</button><a class="rfb" href="about.html?v=2.35.29" aria-label="使用說明" title="使用說明" style="display:grid;place-items:center;text-decoration:none;font-weight:700;font-size:16px">?</a><button class="pill authb" id="authBtn" hidden>GitHub 同步</button></div>
   </div>
   <svg class="bowl" viewBox="0 0 500 380" role="img" aria-label="盛著抹茶泡沫的茶碗與茶筅">
    <defs>
@@ -256,6 +256,7 @@ svg.thumb{width:52px;height:72px;border-radius:8px;background:#f2f3ef;flex:none}
  <p class="small" style="margin:0 0 6px"><a href="#cab" style="color:var(--leaf);text-decoration:none">‹ 回茶櫃</a></p>
  <h2>📦 運送追蹤</h2>
  <p class="lead">茶櫃裡「運送中」的東西，依包裹分組。🛰️ 是 NAS 每小時自動向物流查到的最新狀態（DHL、日本郵局 EMS），📝 是手動記下的紀錄；7-11 等沒有自動追蹤的，請點官方追蹤。</p>
+ <p id="trkBar" class="small" style="background:#eef4e6;border-radius:12px;padding:10px 12px;margin:12px 0 0"></p>
  <div id="shipList" class="shipl"></div>
 </div></section>
 <section class="band" data-view="cab" hidden><div class="wrap">
@@ -456,16 +457,16 @@ footer{padding:24px max(5vw,16px);color:#c9d6b8;background:var(--deep);font-size
 .hub a span{font-size:22px;line-height:1.2}.hub a b{font-size:15px}.hub a small{color:#5f6d52;font-size:12.5px;line-height:1.4}.hub a.w{grid-column:1/-1}@media(min-width:760px){.hub a.w{grid-column:auto}}</style>
  <h3 class="hubh">🛒 選茶・買茶</h3>
  <div class="hub">
-  <a href="mytea.html?v=2.35.28"><span>🍵</span><b>我的抹茶價目表</b><small>手上有的、運送中，依等級排</small></a>
-  <a href="pricelist-table.html?v=2.35.28"><span>📋</span><b>抹茶價目表</b><small>9 家老舖價目＋簡介</small></a>
-  <a href="pricelist.html?v=2.35.28"><span>🔍</span><b>抹茶比較表</b><small>98 款・每克比價、推薦</small></a>
-  <a href="hojicha.html?v=2.35.28"><span>🟤</span><b>焙茶價目表</b><small>茶葉、焙茶粉、台灣紅烏龍茶粉</small></a>
+  <a href="mytea.html?v=2.35.29"><span>🍵</span><b>我的抹茶價目表</b><small>手上有的、運送中，依等級排</small></a>
+  <a href="pricelist-table.html?v=2.35.29"><span>📋</span><b>抹茶價目表</b><small>9 家老舖價目＋簡介</small></a>
+  <a href="pricelist.html?v=2.35.29"><span>🔍</span><b>抹茶比較表</b><small>98 款・每克比價、推薦</small></a>
+  <a href="hojicha.html?v=2.35.29"><span>🟤</span><b>焙茶價目表</b><small>茶葉、焙茶粉、台灣紅烏龍茶粉</small></a>
   <a href="#" class="w" id="pushOpen"><span>🔔</span><b>上架通知</b><small>缺貨的茶一上架，就推播到手機</small></a>
  </div>
  <h3 class="hubh">🍵 泡茶・料理</h3>
  <div class="hub">
   <a href="#" onclick="event.preventDefault();document.getElementById('brew').scrollIntoView({behavior:'smooth'})"><span>🫖</span><b>泡法教學</b><small>比例、水溫、正統點法（就在下面）</small></a>
-  <a href="recipes.html?v=2.35.28"><span>🍳</span><b>抹茶料理</b><small>49 道，簡單為主</small></a>
+  <a href="recipes.html?v=2.35.29"><span>🍳</span><b>抹茶料理</b><small>49 道，簡單為主</small></a>
  </div>
  <h2 id="brew" style="scroll-margin-top:16px">抹茶怎麼泡：正統點法與日常做法</h2>
  <p class="lead">以下整理自丸久小山園、一保堂、京都府茶業研究所的官方說明，以及咖啡館常用的拿鐵比例。日本老舖的份量本來就有些差異，下面列的是區間，從中間值開始調就好。</p>
@@ -531,7 +532,7 @@ footer{padding:24px max(5vw,16px);color:#c9d6b8;background:var(--deep);font-size
  </ul></div>
 </div></section>
 </main>
-<footer>鈞鈞抹茶帳🍵・一碗一碗慢慢來<br><button class="verbtn" id="verBtn">v2.35.28・改版紀錄</button></footer>
+<footer>鈞鈞抹茶帳🍵・一碗一碗慢慢來<br><button class="verbtn" id="verBtn">v2.35.29・改版紀錄</button></footer>
 <dialog id="cldlg" style="padding:20px 22px"><div class="dhead"><h2 style="margin:0">改版紀錄</h2></div><div id="clBody" style="max-height:65vh;overflow:auto"></div><div class="dacts"><button type="button" class="pri" id="clClose">關閉</button></div></dialog>
 
 <div class="toast" id="toast" hidden role="status"><span id="toastT"></span><button id="toastB" hidden>復原</button></div>
@@ -642,8 +643,9 @@ function hotelFix(){const l=(logs['2026-12']||[]).find(x=>x.id==='hc20261203');i
 function hotelMilk(){let ch=false;for(const l of logs['2026-12']||[]){if(!/^hc2026120[34]$/.test(l.id)||l._mk)continue;
  if(l.liq==='鮮奶')l.liq='明治おいしい牛乳';if(!/明治おいしい牛乳/.test(l.note||''))l.note=(l.note||'')+'（鮮奶：明治おいしい牛乳，12/3 在山形 ヨークベニマル 東根店買，¥213）';l._mk=1;ch=true}return ch}
 /* 版本與改版紀錄：每次更新在最上面加一筆 */
-const VERSION='2.35.28';
+const VERSION='2.35.29';
 const CHANGELOG=[
+ ['2.35.29','2026-12-21 20:18',['運送追蹤頁上方加「🛰️ 自動追蹤」狀態列：顯示 NAS 最後檢查時間、還沒開始或超過 2 小時沒回報的提醒，附重新整理按鈕；每包也標出自動追蹤狀態；修正「等…派送」被誤判成派送中']],
  ['2.35.28','2026-12-21 20:10',['運送追蹤接上 NAS 自動查詢：🛰️ 顯示 NAS 每小時向 DHL 官方 API、日本郵局查到的最新狀態與完整官方紀錄，📝 顯示手動紀錄；有新進度會推播']],
  ['2.35.27','2026-12-21 20:00',['新增「📦 運送追蹤」頁：茶櫃上方點進去，運送中的東西依包裹分組，顯示進度條（下單→出貨→國際運送→清關→派送→到貨）、最新狀態、預計到貨、注意事項、完整進度與 DHL／日本郵局／中華郵政／7-11 官方追蹤連結']],
  ['2.35.26','2026-12-21 00:39',['ALLCHA 介紹補上品牌理念（好的食物好的能量、乾淨能量）']],
@@ -1398,19 +1400,25 @@ const STG=['下單','出貨','國際運送','清關','派送','到貨'];
 function shipKey(i){const b=i.buy||'';let m=b.match(/DHL[^0-9]{0,20}(\d{10})/);if(m)return{k:'dhl'+m[1],car:'DHL',no:m[1]};
  m=b.match(/\b([A-Z]{2}\d{9}[A-Z]{2})\b/);if(m)return{k:'ems'+m[1],car:'EMS',no:m[1]};
  m=b.match(/訂單\s*(#?[\w-]+)/);return{k:'ord'+(m?m[1]:i.id),car:/7-11/.test(b)?'7-11':'',no:''}}
-function shipStage(t,car){if(car==='7-11')return /取件完成|已取貨/.test(t)?5:/已出貨|到店/.test(t)?4:/出貨/.test(t)?1:0;const R=[[5,/已投遞|已簽收|簽收完成|取件完成|已到貨|配達完了|お届け済|Delivered|delivered/],[4,/派送|投遞中|到店|配達中|持ち出|With delivery courier|out for delivery/i],[3,/清關|海關|委任|審核通過|進入台|台北轉運|航郵中心|通関|[Cc]ustoms|[Cc]learance/],[2,/離開|發往|交換局|香港|轉運|已出口|departed|[Pp]rocessed/],[1,/出貨|引受|收件|picked up/]];let st=0;for(const[n,re]of R)if(re.test(t)){st=n;break}return st}
+function shipStage(t,car){if(car==='7-11')return /取件完成|已取貨/.test(t)?5:/已出貨|到店/.test(t)?4:/出貨/.test(t)?1:0;const R=[[5,/已投遞|已簽收|簽收完成|取件完成|已到貨|配達完了|お届け済|Delivered|delivered/],[4,/派送中|開始派送|已派送|出車|投遞中|到店|配達中|持ち出|With delivery courier|out for delivery/i],[3,/清關|海關|委任|審核通過|進入台|台北轉運|航郵中心|通関|[Cc]ustoms|[Cc]learance/],[2,/離開|發往|交換局|香港|轉運|已出口|departed|[Pp]rocessed/],[1,/出貨|引受|收件|picked up/]];let st=0;for(const[n,re]of R)if(re.test(t)){st=n;break}return st}
 function shipSteps(b){return(b||'').split('・').map(x=>x.trim()).filter(x=>/^(\d{4}-)?\d{1,2}[-/]\d{1,2}|^\d{1,2}:\d{2}/.test(x))}
 function shipLinks(g){const L=[];if(g.car==='DHL')L.push(['DHL 追蹤','https://www.dhl.com/tw-zh/home/tracking/tracking-express.html?submit=1&tracking-id='+g.no]);
  if(g.car==='EMS'){L.push(['日本郵局','https://trackings.post.japanpost.jp/services/srv/search/direct?reqCodeNo1='+g.no+'&locale=ja']);L.push(['中華郵政','https://postserv.post.gov.tw/pstmail/main_mail.html'])}
  if(g.car==='7-11')L.push(['7-11 貨態查詢','https://eservice.7-11.com.tw/e-tracking/search.aspx']);return L}
 let trk=null,trkAt=0;
-async function loadTrk(){if(!ghCfg()||Date.now()-trkAt<60e3)return;trkAt=Date.now();try{const d=await gh('track/status.json');const n=d?JSON.parse(decodeURIComponent(escape(atob(d.content.replace(/\n/g,''))))):null;if(JSON.stringify(n)!==JSON.stringify(trk)){trk=n;renderShip()}}catch(e){}}
+async function loadTrk(force){if(!ghCfg()||(!force&&Date.now()-trkAt<60e3))return;trkAt=Date.now();try{const d=await gh('track/status.json');const n=d?JSON.parse(decodeURIComponent(escape(atob(d.content.replace(/\n/g,''))))):{missing:true};if(JSON.stringify(n)!==JSON.stringify(trk)){trk=n;renderShip()}}catch(e){}}
 const ago=iso=>{const m=Math.round((Date.now()-new Date(iso))/60e3);return m<1?'剛剛':m<60?m+' 分鐘前':m<1440?Math.round(m/60)+' 小時前':Math.round(m/1440)+' 天前'};
 window.__mbTrk=t=>{trk=t;trkAt=Date.now();renderShip()};
+document.addEventListener('click',e=>{if(e.target&&e.target.id==='trkRe'){e.target.textContent='讀取中…';loadTrk(true).then(()=>renderShip())}});
 function renderShip(){loadTrk();const sh=items.filter(i=>i.st==='ship'),G=new Map();
  for(const i of sh){const k=shipKey(i);if(!G.has(k.k))G.set(k.k,{...k,its:[]});G.get(k.k).its.push(i)}
  const gs=[...G.values()];const b=$('#shipBanner');
  if(b){b.hidden=!gs.length;if(gs.length){const near=gs.filter(g=>shipStage(g.its.map(i=>i.buy).join('・'),g.car)>=3).length;b.innerHTML=`📦 ${gs.length} 個包裹運送中（${sh.length} 件）・看送到哪裡 ›<small>${near?near+' 個已經到台灣，':''}點進來看每一包的最新進度</small>`}}
+ const sb=$('#trkBar');if(sb){let h;if(!ghCfg())h='🛰️ 自動追蹤：這台裝置還沒設定 GitHub 同步，看不到 NAS 查到的物流。';
+  else if(!trk)h='🛰️ 自動追蹤：讀取中…';
+  else if(trk.missing)h='🛰️ 自動追蹤：<b>NAS 還沒開始</b>。NAS 換成新版程式後會自動開始（約 1 小時內），開始後這裡會顯示最後檢查時間。';
+  else{const m=(Date.now()-new Date(trk.checked))/60e3;h=`🛰️ 自動追蹤：<b>${m>150?'⚠️ ':''}NAS 最後檢查 ${esc(ago(trk.checked))}</b>（每小時一次${m>150?'，已超過 2 小時沒回報，NAS 可能沒在跑':''}）`}
+  sb.innerHTML=h+(ghCfg()?' <button type="button" id="trkRe" style="margin-left:6px;font-size:12px;padding:2px 10px;border-radius:999px">重新整理</button>':'')}
  const el=$('#shipList');if(!el)return;
  if(!gs.length){el.innerHTML='<p class="small">目前沒有運送中的東西。</p>';return}
  el.innerHTML=gs.map(g=>{const b0=g.its[0].buy||'';const A=trk&&trk.ships&&trk.ships[g.car+' '+g.no];const auto=A&&A.events&&A.events.length?A.events:[];const steps=shipSteps(b0);let st=shipStage(steps.join('・')||b0,g.car);if(auto.length){st=Math.max(st,A.delivered?5:shipStage(auto.map(e=>e.s+' '+e.loc).join('・')+(/TAIWAN|台灣|TAIPEI|臺北|台北/i.test(auto.map(e=>e.loc).join(' '))?' 進入台':''),g.car))}
@@ -1421,7 +1429,7 @@ function renderShip(){loadTrk();const sh=items.filter(i=>i.st==='ship'),G=new Ma
   <div class="its">${g.its.map(i=>`<span>${pic(i,'')}${esc(i.name)}</span>`).join('')}</div>
   <div class="stg">${STG.map((_,n)=>`<i class="${n<=st?'on':''}"></i>`).join('')}</div>
   <div class="stgl">${STG.map((t,n)=>n===st?`<b>${t}</b>`:`<span>${t}</span>`).join('')}</div>
-  ${auto.length?`<p class="now">🛰️ ${esc(auto[auto.length-1].t+' '+auto[auto.length-1].s)}${auto[auto.length-1].loc?`<small style="font-weight:400;color:var(--mute)">（${esc(auto[auto.length-1].loc)}）</small>`:''}</p><p class="sub">${esc(A.src||'自動追蹤')}・NAS ${esc(ago(trk.checked))}檢查${A.ok===false?'・⚠️ '+esc(A.err):''}</p>`:''}<p class="now"${auto.length?' style="font-weight:400"':''}>${auto.length?'📝 ':''}${esc(last||'已下單，等待出貨')}</p>${!auto.length&&A&&A.ok===false?`<p class="sub">自動追蹤：${esc(A.err)}</p>`:''}${eta?`<p class="eta">${esc(eta)}</p>`:''}
+  ${auto.length?`<p class="now">🛰️ ${esc(auto[auto.length-1].t+' '+auto[auto.length-1].s)}${auto[auto.length-1].loc?`<small style="font-weight:400;color:var(--mute)">（${esc(auto[auto.length-1].loc)}）</small>`:''}</p><p class="sub">${esc(A.src||'自動追蹤')}・NAS ${esc(ago(trk.checked))}檢查${A.ok===false?'・⚠️ '+esc(A.err):''}</p>`:''}<p class="now"${auto.length?' style="font-weight:400"':''}>${auto.length?'📝 ':''}${esc(last||'已下單，等待出貨')}</p>${!auto.length&&A&&A.ok===false?`<p class="sub">🛰️ 自動追蹤：${esc(A.err)}</p>`:''}${!A&&g.no&&trk&&!trk.missing?`<p class="sub">🛰️ 還沒查到這個單號，下一輪會查</p>`:''}${!g.no?`<p class="sub">🛰️ 這家物流沒有自動追蹤，請看取貨簡訊或點官方查詢</p>`:''}${eta?`<p class="eta">${esc(eta)}</p>`:''}
   ${warn?`<p class="warn">⚠️ ${esc(warn)}</p>`:''}
   ${auto.length?`<details><summary>🛰️ 物流官方紀錄（${auto.length} 筆）</summary><ol>${auto.slice().reverse().map(e=>`<li>${esc(e.t+' '+e.s)}${e.loc?'・'+esc(e.loc):''}</li>`).join('')}</ol></details>`:''}${steps.length>1?`<details><summary>📝 我的紀錄（${steps.length} 筆）</summary><ol>${steps.slice().reverse().map(x=>`<li>${esc(x)}</li>`).join('')}</ol></details>`:''}
   <div class="lk">${shipLinks(g).map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join('')}</div></article>`}).join('');
