@@ -70,7 +70,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   <div>
    <h1>鈞鈞抹茶帳🍵</h1>
    <div class="pills"><span class="pill" id="today"></span><span class="pill" id="streak"></span></div>
-   <div class="syncln"><button type="button" class="pill sync" id="sync" title="GitHub 雲端同步設定"><i></i><span>連線中…</span></button><button type="button" class="rfb" id="rfBtn" aria-label="重新整理" title="重新整理">↻</button><a class="rfb" href="about.html?v=2.35.26" aria-label="使用說明" title="使用說明" style="display:grid;place-items:center;text-decoration:none;font-weight:700;font-size:16px">?</a><button class="pill authb" id="authBtn" hidden>GitHub 同步</button></div>
+   <div class="syncln"><button type="button" class="pill sync" id="sync" title="GitHub 雲端同步設定"><i></i><span>連線中…</span></button><button type="button" class="rfb" id="rfBtn" aria-label="重新整理" title="重新整理">↻</button><a class="rfb" href="about.html?v=2.35.27" aria-label="使用說明" title="使用說明" style="display:grid;place-items:center;text-decoration:none;font-weight:700;font-size:16px">?</a><button class="pill authb" id="authBtn" hidden>GitHub 同步</button></div>
   </div>
   <svg class="bowl" viewBox="0 0 500 380" role="img" aria-label="盛著抹茶泡沫的茶碗與茶筅">
    <defs>
@@ -112,6 +112,27 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
  .tabs a{flex:1;padding:6px 2px;font-size:12px;display:grid;justify-items:center;gap:2px}
  .tabs svg{display:block;width:22px;height:22px}
 }
+</style>
+<style>
+.shipban{display:block;margin:12px 0 0;padding:12px 14px;border-radius:14px;background:#eef4e6;border:1px solid #cfdcbd;color:var(--deep);text-decoration:none;font-weight:600}
+.shipban small{display:block;font-weight:400;color:var(--mute);margin-top:2px}
+.shipl{display:grid;gap:16px;max-width:860px;margin-top:12px}
+.shp{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+.shp h3{font:700 17px/1.35 "Noto Sans TC",sans-serif;margin:0 0 2px}
+.shp .sub{color:var(--mute);font-size:13px;margin:0 0 10px}
+.shp .its{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.shp .its span{display:flex;align-items:center;gap:6px;background:var(--bg);border-radius:999px;padding:3px 10px 3px 3px;font-size:13px}
+.shp .its img,.shp .its svg{width:28px;height:28px;border-radius:50%;object-fit:cover}
+.stg{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:4px 0 6px}
+.stg i{height:6px;border-radius:3px;background:#e4e2da}.stg i.on{background:var(--leaf)}
+.stgl{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;font-size:11px;color:var(--mute);text-align:center;margin-bottom:10px}
+.stgl b{color:var(--deep)}
+.shp .now{font-weight:600;margin:0 0 4px}.shp .eta{font-size:13px;color:var(--leaf);margin:0 0 8px}
+.shp .warn{background:#fff4e5;border-radius:10px;padding:8px 10px;font-size:13px;margin:0 0 10px}
+.shp details{font-size:14px}.shp ol{margin:8px 0 0;padding-left:18px;display:grid;gap:4px}
+.shp ol li{color:var(--mute)}.shp ol li:first-child{color:var(--ink,#222)}
+.shp .lk{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.shp .lk a{font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);text-decoration:none;color:var(--deep)}
 </style>
 <nav class="tabs" aria-label="分頁">
  <a href="#log"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>紀錄</a>
@@ -231,11 +252,18 @@ svg.thumb{width:52px;height:72px;border-radius:8px;background:#f2f3ef;flex:none}
 .meta{font-size:13px;color:var(--mute)}
 .adv{margin-top:28px;border-top:1px solid var(--line);padding-top:12px}.adv summary{cursor:pointer;color:var(--mute);font-size:14px;min-height:44px;display:flex;align-items:center}.small{font-size:13px;color:var(--mute);margin-top:12px}
 </style>
+<section class="band" data-view="ship" hidden><div class="wrap">
+ <p class="small" style="margin:0 0 6px"><a href="#cab" style="color:var(--leaf);text-decoration:none">‹ 回茶櫃</a></p>
+ <h2>📦 運送追蹤</h2>
+ <p class="lead">茶櫃裡「運送中」的東西，依包裹分組，顯示目前送到哪、最新進度和官方追蹤連結。進度是照收到的物流通知更新的，最即時的狀態請點官方追蹤。</p>
+ <div id="shipList" class="shipl"></div>
+</div></section>
 <section class="band" data-view="cab" hidden><div class="wrap">
  <h2>茶櫃與道具</h2>
  <p class="lead">茶粉會顯示剩餘量、賞味期限，以及照你最近的喝法大約幾天喝完。點右上角標籤可切換「已入手、運送中、想入手」。</p>
  <div class="tools"><input type="search" id="q" placeholder="搜尋茶款、品牌、用法…" aria-label="搜尋"><button class="pri" id="addBtn">＋ 新增</button></div>
  <p class="small" style="margin:6px 0 0"><a href="#" data-push style="color:var(--leaf);font-weight:600;text-decoration:none">🔔 想入手的抹茶缺貨中？設定上架通知 ›</a></p>
+ <a href="#ship" id="shipBanner" class="shipban" hidden></a>
  <div class="fchips" id="cabF"></div>
  <div class="grid" id="list"></div>
  <p class="small">價格為實際請款的新台幣金額，套組總價記在其中一件上；茶粉每克成本＝價格 ÷ 容量。</p>
@@ -428,16 +456,16 @@ footer{padding:24px max(5vw,16px);color:#c9d6b8;background:var(--deep);font-size
 .hub a span{font-size:22px;line-height:1.2}.hub a b{font-size:15px}.hub a small{color:#5f6d52;font-size:12.5px;line-height:1.4}.hub a.w{grid-column:1/-1}@media(min-width:760px){.hub a.w{grid-column:auto}}</style>
  <h3 class="hubh">🛒 選茶・買茶</h3>
  <div class="hub">
-  <a href="mytea.html?v=2.35.26"><span>🍵</span><b>我的抹茶價目表</b><small>手上有的、運送中，依等級排</small></a>
-  <a href="pricelist-table.html?v=2.35.26"><span>📋</span><b>抹茶價目表</b><small>9 家老舖價目＋簡介</small></a>
-  <a href="pricelist.html?v=2.35.26"><span>🔍</span><b>抹茶比較表</b><small>98 款・每克比價、推薦</small></a>
-  <a href="hojicha.html?v=2.35.26"><span>🟤</span><b>焙茶價目表</b><small>茶葉、焙茶粉、台灣紅烏龍茶粉</small></a>
+  <a href="mytea.html?v=2.35.27"><span>🍵</span><b>我的抹茶價目表</b><small>手上有的、運送中，依等級排</small></a>
+  <a href="pricelist-table.html?v=2.35.27"><span>📋</span><b>抹茶價目表</b><small>9 家老舖價目＋簡介</small></a>
+  <a href="pricelist.html?v=2.35.27"><span>🔍</span><b>抹茶比較表</b><small>98 款・每克比價、推薦</small></a>
+  <a href="hojicha.html?v=2.35.27"><span>🟤</span><b>焙茶價目表</b><small>茶葉、焙茶粉、台灣紅烏龍茶粉</small></a>
   <a href="#" class="w" id="pushOpen"><span>🔔</span><b>上架通知</b><small>缺貨的茶一上架，就推播到手機</small></a>
  </div>
  <h3 class="hubh">🍵 泡茶・料理</h3>
  <div class="hub">
   <a href="#" onclick="event.preventDefault();document.getElementById('brew').scrollIntoView({behavior:'smooth'})"><span>🫖</span><b>泡法教學</b><small>比例、水溫、正統點法（就在下面）</small></a>
-  <a href="recipes.html?v=2.35.26"><span>🍳</span><b>抹茶料理</b><small>49 道，簡單為主</small></a>
+  <a href="recipes.html?v=2.35.27"><span>🍳</span><b>抹茶料理</b><small>49 道，簡單為主</small></a>
  </div>
  <h2 id="brew" style="scroll-margin-top:16px">抹茶怎麼泡：正統點法與日常做法</h2>
  <p class="lead">以下整理自丸久小山園、一保堂、京都府茶業研究所的官方說明，以及咖啡館常用的拿鐵比例。日本老舖的份量本來就有些差異，下面列的是區間，從中間值開始調就好。</p>
@@ -503,7 +531,7 @@ footer{padding:24px max(5vw,16px);color:#c9d6b8;background:var(--deep);font-size
  </ul></div>
 </div></section>
 </main>
-<footer>鈞鈞抹茶帳🍵・一碗一碗慢慢來<br><button class="verbtn" id="verBtn">v2.35.26・改版紀錄</button></footer>
+<footer>鈞鈞抹茶帳🍵・一碗一碗慢慢來<br><button class="verbtn" id="verBtn">v2.35.27・改版紀錄</button></footer>
 <dialog id="cldlg" style="padding:20px 22px"><div class="dhead"><h2 style="margin:0">改版紀錄</h2></div><div id="clBody" style="max-height:65vh;overflow:auto"></div><div class="dacts"><button type="button" class="pri" id="clClose">關閉</button></div></dialog>
 
 <div class="toast" id="toast" hidden role="status"><span id="toastT"></span><button id="toastB" hidden>復原</button></div>
@@ -614,8 +642,9 @@ function hotelFix(){const l=(logs['2026-12']||[]).find(x=>x.id==='hc20261203');i
 function hotelMilk(){let ch=false;for(const l of logs['2026-12']||[]){if(!/^hc2026120[34]$/.test(l.id)||l._mk)continue;
  if(l.liq==='鮮奶')l.liq='明治おいしい牛乳';if(!/明治おいしい牛乳/.test(l.note||''))l.note=(l.note||'')+'（鮮奶：明治おいしい牛乳，12/3 在山形 ヨークベニマル 東根店買，¥213）';l._mk=1;ch=true}return ch}
 /* 版本與改版紀錄：每次更新在最上面加一筆 */
-const VERSION='2.35.26';
+const VERSION='2.35.27';
 const CHANGELOG=[
+ ['2.35.27','2026-12-21 20:00',['新增「📦 運送追蹤」頁：茶櫃上方點進去，運送中的東西依包裹分組，顯示進度條（下單→出貨→國際運送→清關→派送→到貨）、最新狀態、預計到貨、注意事項、完整進度與 DHL／日本郵局／中華郵政／7-11 官方追蹤連結']],
  ['2.35.26','2026-12-21 00:39',['ALLCHA 介紹補上品牌理念（好的食物好的能量、乾淨能量）']],
  ['2.35.25','2026-12-21 00:38',['ALLCHA 介紹補上公司：台中米提能量有限公司']],
  ['2.35.24','2026-12-21 00:37',['ALLCHA 區塊加上米提 Mitty 線下販售點（新竹蔦屋、坪林茶業博物館、南投、埔里、台南林好商店）']],
@@ -1362,11 +1391,41 @@ $('#pPrev').onclick=()=>{off--;renderStats()};$('#pNext').onclick=()=>{if(off<0)
 
 document.querySelectorAll('.stack td:not([data-l])').forEach(c=>{const t=c.closest('table');c.dataset.l=t.rows[0].cells[c.cellIndex]?.textContent||''});
 /* 分頁 */
-const VIEWS=['log','cab','hist','stats','guide'];
+
+/* 運送追蹤 */
+const STG=['下單','出貨','國際運送','清關','派送','到貨'];
+function shipKey(i){const b=i.buy||'';let m=b.match(/DHL[^0-9]{0,20}(\d{10})/);if(m)return{k:'dhl'+m[1],car:'DHL',no:m[1]};
+ m=b.match(/\b([A-Z]{2}\d{9}[A-Z]{2})\b/);if(m)return{k:'ems'+m[1],car:'EMS',no:m[1]};
+ m=b.match(/訂單\s*(#?[\w-]+)/);return{k:'ord'+(m?m[1]:i.id),car:/7-11/.test(b)?'7-11':'',no:''}}
+function shipStage(t,car){if(car==='7-11')return /取件完成|已取貨/.test(t)?5:/已出貨|到店/.test(t)?4:/出貨/.test(t)?1:0;const R=[[5,/已投遞|已簽收|簽收完成|取件完成|已到貨/],[4,/派送|投遞中|到店|With delivery courier/],[3,/清關|海關|委任|審核通過|進入台|台北轉運|航郵中心/],[2,/離開|發往|交換局|香港|轉運|已出口/],[1,/出貨|引受|收件/]];let st=0;for(const[n,re]of R)if(re.test(t)){st=n;break}return st}
+function shipSteps(b){return(b||'').split('・').map(x=>x.trim()).filter(x=>/^(\d{4}-)?\d{1,2}[-/]\d{1,2}|^\d{1,2}:\d{2}/.test(x))}
+function shipLinks(g){const L=[];if(g.car==='DHL')L.push(['DHL 追蹤','https://www.dhl.com/tw-zh/home/tracking/tracking-express.html?submit=1&tracking-id='+g.no]);
+ if(g.car==='EMS'){L.push(['日本郵局','https://trackings.post.japanpost.jp/services/srv/search/direct?reqCodeNo1='+g.no+'&locale=ja']);L.push(['中華郵政','https://postserv.post.gov.tw/pstmail/main_mail.html'])}
+ if(g.car==='7-11')L.push(['7-11 貨態查詢','https://eservice.7-11.com.tw/e-tracking/search.aspx']);return L}
+function renderShip(){const sh=items.filter(i=>i.st==='ship'),G=new Map();
+ for(const i of sh){const k=shipKey(i);if(!G.has(k.k))G.set(k.k,{...k,its:[]});G.get(k.k).its.push(i)}
+ const gs=[...G.values()];const b=$('#shipBanner');
+ if(b){b.hidden=!gs.length;if(gs.length){const near=gs.filter(g=>shipStage(g.its.map(i=>i.buy).join('・'),g.car)>=3).length;b.innerHTML=`📦 ${gs.length} 個包裹運送中（${sh.length} 件）・看送到哪裡 ›<small>${near?near+' 個已經到台灣，':''}點進來看每一包的最新進度</small>`}}
+ const el=$('#shipList');if(!el)return;
+ if(!gs.length){el.innerHTML='<p class="small">目前沒有運送中的東西。</p>';return}
+ el.innerHTML=gs.map(g=>{const b0=g.its[0].buy||'';const steps=shipSteps(b0);const st=shipStage(steps.join('・')||b0,g.car);
+  const shop=(b0.split('・')[1]||'').replace(/（.*$/,'');const last=steps[steps.length-1]||'';
+  const eta=(b0.match(/(?<!原本)預計[^・）]*?(送達|發貨|出貨|到貨)/g)||['']).pop();
+  const warn=steps.filter(x=>/待確認|需要|補|⚠/.test(x)&&!/審核通過/.test(steps.join(''))).pop();
+  return`<article class="shp"><h3>${esc(shop||'包裹')}</h3><p class="sub">${esc(g.car||'')}${g.no?' '+esc(g.no):''}</p>
+  <div class="its">${g.its.map(i=>`<span>${pic(i,'')}${esc(i.name)}</span>`).join('')}</div>
+  <div class="stg">${STG.map((_,n)=>`<i class="${n<=st?'on':''}"></i>`).join('')}</div>
+  <div class="stgl">${STG.map((t,n)=>n===st?`<b>${t}</b>`:`<span>${t}</span>`).join('')}</div>
+  <p class="now">${esc(last||'已下單，等待出貨')}</p>${eta?`<p class="eta">${esc(eta)}</p>`:''}
+  ${warn?`<p class="warn">⚠️ ${esc(warn)}</p>`:''}
+  ${steps.length>1?`<details><summary>完整進度（${steps.length} 筆）</summary><ol>${steps.slice().reverse().map(x=>`<li>${esc(x)}</li>`).join('')}</ol></details>`:''}
+  <div class="lk">${shipLinks(g).map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join('')}</div></article>`}).join('');
+ if(window.fixGhImgs)try{fixGhImgs()}catch(e){}}
+const VIEWS=['log','cab','hist','stats','guide','ship'];
 function route(){
  const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'log';
  document.querySelectorAll('[data-view]').forEach(s=>s.hidden=s.dataset.view!==v);
- document.querySelectorAll('.tabs a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ document.querySelectorAll('.tabs a').forEach(a=>a.getAttribute('href')==='#'+(v==='ship'?'cab':v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
 }
 window.addEventListener('hashchange',()=>{route();if(location.hash)document.querySelector('.tabs').scrollIntoView({block:'start'})});
 
@@ -1377,7 +1436,7 @@ function upgradePhotos(){if(!goodNet())return;document.querySelectorAll('svg[dat
  const im=new Image();let done=false;const t=setTimeout(()=>{done=true;PHOTO_BAD.add(u);setTimeout(()=>PHOTO_BAD.delete(u),60000)},3000);
  im.onload=()=>{if(done)return;clearTimeout(t);PHOTO_OK.add(u);swap()};im.onerror=()=>{clearTimeout(t);done=true;PHOTO_BAD.add(u)};im.src=u})}
 window.addEventListener('online',()=>{PHOTO_BAD.clear();upgradePhotos()});
-function renderAll(){if(!items.some(i=>i.id===f.tea&&num(i.left)>0)){f.tea=newForm().tea}renderHead();renderForm();renderRecent();renderCab();renderHist();renderStats();upgradePhotos()}
+function renderAll(){if(!items.some(i=>i.id===f.tea&&num(i.left)>0)){f.tea=newForm().tea}renderHead();renderForm();renderRecent();renderCab();renderShip();renderHist();renderStats();upgradePhotos()}
 loadLocal();if(migrate()|migrate2()|migrate3()|migrate4()|migrate5()|migrate6()|migrate7()|migrate8()|migrate9()|migrate10()|migrate11()|migrate12()|migrate13()|migrate14()|migrate15()|migrate16()|migrate17()|migrate18())cache();if(firstCup()|hotelCups()|hotelFix()|hotelMilk()|toolFix()|wmlFix()|officeCup()|claudePhotos()|morningCup()|sundayCup()|tokichiOrder()|tkFix()|tkFix2()|tkImg()|tkBuy()|mujiSpoon()|mujiBuy()|poyaBrush()|mkOrder()|mkFix()|stickSplit()|costFix()|nightCup()|yugenKit()|mkOfficial())cache();f=newForm();route();renderAll();setSync('local','連線中…');initDb();
 /* 重新整理：按鈕或在最上方往下拉 → 先同步 GitHub，再重新載入網頁（拿到最新版） */
 async function refreshAll(){const el=$('#ptr');el.textContent='重新整理中…';el.style.transform='translate(-50%,calc(env(safe-area-inset-top) + 12px))';
