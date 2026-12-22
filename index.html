@@ -70,7 +70,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   <div>
    <h1>鈞鈞抹茶帳🍵</h1>
    <div class="pills"><span class="pill" id="today"></span><span class="pill" id="streak"></span></div>
-   <div class="syncln"><button type="button" class="pill sync" id="sync" title="GitHub 雲端同步設定"><i></i><span>連線中…</span></button><button type="button" class="rfb" id="rfBtn" aria-label="重新整理" title="重新整理">↻</button><a class="rfb" href="about.html?v=2.35.53" aria-label="使用說明" title="使用說明" style="display:grid;place-items:center;text-decoration:none;font-weight:700;font-size:16px">?</a><button class="pill authb" id="authBtn" hidden>GitHub 同步</button></div>
+   <div class="syncln"><button type="button" class="pill sync" id="sync" title="GitHub 雲端同步設定"><i></i><span>連線中…</span></button><button type="button" class="rfb" id="rfBtn" aria-label="重新整理" title="重新整理">↻</button><a class="rfb" href="about.html?v=2.35.54" aria-label="使用說明" title="使用說明" style="display:grid;place-items:center;text-decoration:none;font-weight:700;font-size:16px">?</a><button class="pill authb" id="authBtn" hidden>GitHub 同步</button></div>
   </div>
   <svg class="bowl" viewBox="0 0 500 380" role="img" aria-label="盛著抹茶泡沫的茶碗與茶筅">
    <defs>
@@ -459,16 +459,16 @@ footer{padding:24px max(5vw,16px);color:#c9d6b8;background:var(--deep);font-size
 .hub a span{font-size:22px;line-height:1.2}.hub a b{font-size:15px}.hub a small{color:#5f6d52;font-size:12.5px;line-height:1.4}.hub a.w{grid-column:1/-1}@media(min-width:760px){.hub a.w{grid-column:auto}}</style>
  <h3 class="hubh">🛒 選茶・買茶</h3>
  <div class="hub">
-  <a href="mytea.html?v=2.35.53"><span>🍵</span><b>我的抹茶價目表</b><small>手上有的、運送中，依等級排</small></a>
-  <a href="pricelist-table.html?v=2.35.53"><span>📋</span><b>抹茶價目表</b><small>9 家老舖價目＋簡介</small></a>
-  <a href="pricelist.html?v=2.35.53"><span>🔍</span><b>抹茶比較表</b><small>98 款・每克比價、推薦</small></a>
-  <a href="hojicha.html?v=2.35.53"><span>🟤</span><b>焙茶價目表</b><small>茶葉、焙茶粉、台灣紅烏龍茶粉</small></a>
+  <a href="mytea.html?v=2.35.54"><span>🍵</span><b>我的抹茶價目表</b><small>手上有的、運送中，依等級排</small></a>
+  <a href="pricelist-table.html?v=2.35.54"><span>📋</span><b>抹茶價目表</b><small>9 家老舖價目＋簡介</small></a>
+  <a href="pricelist.html?v=2.35.54"><span>🔍</span><b>抹茶比較表</b><small>98 款・每克比價、推薦</small></a>
+  <a href="hojicha.html?v=2.35.54"><span>🟤</span><b>焙茶價目表</b><small>茶葉、焙茶粉、台灣紅烏龍茶粉</small></a>
   <a href="#" class="w" id="pushOpen"><span>🔔</span><b>上架通知</b><small>缺貨的茶一上架，就推播到手機</small></a>
  </div>
  <h3 class="hubh">🍵 泡茶・料理</h3>
  <div class="hub">
   <a href="#" onclick="event.preventDefault();document.getElementById('brew').scrollIntoView({behavior:'smooth'})"><span>🫖</span><b>泡法教學</b><small>比例、水溫、正統點法（就在下面）</small></a>
-  <a href="recipes.html?v=2.35.53"><span>🍳</span><b>抹茶料理</b><small>49 道，簡單為主</small></a>
+  <a href="recipes.html?v=2.35.54"><span>🍳</span><b>抹茶料理</b><small>49 道，簡單為主</small></a>
  </div>
  <h2 id="brew" style="scroll-margin-top:16px">抹茶怎麼泡：正統點法與日常做法</h2>
  <p class="lead">以下整理自丸久小山園、一保堂、京都府茶業研究所的官方說明，以及咖啡館常用的拿鐵比例。日本老舖的份量本來就有些差異，下面列的是區間，從中間值開始調就好。</p>
@@ -534,7 +534,7 @@ footer{padding:24px max(5vw,16px);color:#c9d6b8;background:var(--deep);font-size
  </ul></div>
 </div></section>
 </main>
-<footer>鈞鈞抹茶帳🍵・一碗一碗慢慢來<br><button class="verbtn" id="verBtn">v2.35.53・改版紀錄</button></footer>
+<footer>鈞鈞抹茶帳🍵・一碗一碗慢慢來<br><button class="verbtn" id="verBtn">v2.35.54・改版紀錄</button></footer>
 <dialog id="cldlg" style="padding:20px 22px"><div class="dhead"><h2 style="margin:0">改版紀錄</h2></div><div id="clBody" style="max-height:65vh;overflow:auto"></div><div class="dacts"><button type="button" class="pri" id="clClose">關閉</button></div></dialog>
 
 <div class="toast" id="toast" hidden role="status"><span id="toastT"></span><button id="toastB" hidden>復原</button></div>
@@ -645,8 +645,9 @@ function hotelFix(){const l=(logs['2026-12']||[]).find(x=>x.id==='hc20261203');i
 function hotelMilk(){let ch=false;for(const l of logs['2026-12']||[]){if(!/^hc2026120[34]$/.test(l.id)||l._mk)continue;
  if(l.liq==='鮮奶')l.liq='明治おいしい牛乳';if(!/明治おいしい牛乳/.test(l.note||''))l.note=(l.note||'')+'（鮮奶：明治おいしい牛乳，12/3 在山形 ヨークベニマル 東根店買，¥213）';l._mk=1;ch=true}return ch}
 /* 版本與改版紀錄：每次更新在最上面加一筆 */
-const VERSION='2.35.53';
+const VERSION='2.35.54';
 const CHANGELOG=[
+ ['2.35.54','2026-12-22 13:24',['茶櫃店家篩選第一顆改名「🏪 全部店家」，不再重複顯示總數']],
  ['2.35.53','2026-12-22 13:22',['茶櫃加「各家」篩選：第二排按店家分（丸久小山園、中村藤吉、お茶の井ヶ田…），可跟上排分類一起用；編輯時可填「店家」']],
  ['2.35.52','2026-12-22 13:09',['中村藤吉門市照包裹附的官方門市卡更新（9 家、營業時間、喫茶／外帶／商店）']],
  ['2.35.51','2026-12-22 10:04',['運送追蹤：7-11「包裹配達取件門市」正確顯示在派送階段']],
@@ -1208,7 +1209,7 @@ function cabMatch(i){const p=i.cat==='茶粉',n=p?info(i):{};
 function shopOf(i){if(i.shop)return String(i.shop).trim();const b=String(i.brand||'').replace(/^(京都宇治|京都|宇治|福岡八女|仙台)・/,'');return b.split(/[・（(]/)[0].trim()||'其他'}
 function renderCab(){
  {const inF=items.filter(cabMatch),M=new Map();inF.forEach(i=>{const k=shopOf(i);M.set(k,(M.get(k)||0)+1)});if(cabS&&!M.has(cabS))cabS='';
-  $('#cabS').innerHTML=chip('cs','','各家 '+inF.length,!cabS)+[...M].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).map(([k,c])=>chip('cs',k,`${k} ${c}`,cabS===k)).join('')}
+  $('#cabS').innerHTML=chip('cs','','🏪 全部店家',!cabS)+[...M].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).map(([k,c])=>chip('cs',k,`${k} ${c}`,cabS===k)).join('')}
  $('#cabF').innerHTML=CABF.map(([k,v])=>{const c=items.filter(i=>{const o=cabF;cabF=k;const r=cabMatch(i);cabF=o;return r}).length;return chip('cf',k,`${v} ${c}`,cabF===k)}).join('');
  const q=$('#q').value.trim().toLowerCase();
  let list=items.filter(i=>cabMatch(i)&&(!cabS||shopOf(i)===cabS)&&(!q||[i.name,i.jp,i.brand,i.use,i.tip,i.cat,i.buy,i.reason,i.flavor].join(' ').toLowerCase().includes(q)));
