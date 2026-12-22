@@ -70,7 +70,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   <div>
    <h1>鈞鈞抹茶帳🍵</h1>
    <div class="pills"><span class="pill" id="today"></span><span class="pill" id="streak"></span></div>
-   <div class="syncln"><button type="button" class="pill sync" id="sync" title="GitHub 雲端同步設定"><i></i><span>連線中…</span></button><button type="button" class="rfb" id="rfBtn" aria-label="重新整理" title="重新整理">↻</button><a class="rfb" href="about.html?v=2.35.55" aria-label="使用說明" title="使用說明" style="display:grid;place-items:center;text-decoration:none;font-weight:700;font-size:16px">?</a><button class="pill authb" id="authBtn" hidden>GitHub 同步</button></div>
+   <div class="syncln"><button type="button" class="pill sync" id="sync" title="GitHub 雲端同步設定"><i></i><span>連線中…</span></button><button type="button" class="rfb" id="rfBtn" aria-label="重新整理" title="重新整理">↻</button><a class="rfb" href="about.html?v=2.35.56" aria-label="使用說明" title="使用說明" style="display:grid;place-items:center;text-decoration:none;font-weight:700;font-size:16px">?</a><button class="pill authb" id="authBtn" hidden>GitHub 同步</button></div>
   </div>
   <svg class="bowl" viewBox="0 0 500 380" role="img" aria-label="盛著抹茶泡沫的茶碗與茶筅">
    <defs>
@@ -231,6 +231,7 @@ mark{background:#e6efc9;color:inherit;border-radius:3px;padding:0 1px}
 .fchips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:16px}.fchips .chip{flex:none}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
 .card img,.card svg[data-photo]{cursor:zoom-in}
+.phf{display:contents}.phf:not(.x)>svg{display:none!important}.phf.x>img{display:none!important}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 16px 12px;display:flex;flex-direction:column;gap:8px}
 .card header{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
 .card h3{font-size:19px;overflow-wrap:anywhere}.card header>.ttl{flex:1}.jp{color:var(--mute);font-size:14px}
@@ -459,16 +460,16 @@ footer{padding:24px max(5vw,16px);color:#c9d6b8;background:var(--deep);font-size
 .hub a span{font-size:22px;line-height:1.2}.hub a b{font-size:15px}.hub a small{color:#5f6d52;font-size:12.5px;line-height:1.4}.hub a.w{grid-column:1/-1}@media(min-width:760px){.hub a.w{grid-column:auto}}</style>
  <h3 class="hubh">🛒 選茶・買茶</h3>
  <div class="hub">
-  <a href="mytea.html?v=2.35.55"><span>🍵</span><b>我的抹茶價目表</b><small>手上有的、運送中，依等級排</small></a>
-  <a href="pricelist-table.html?v=2.35.55"><span>📋</span><b>抹茶價目表</b><small>9 家老舖價目＋簡介</small></a>
-  <a href="pricelist.html?v=2.35.55"><span>🔍</span><b>抹茶比較表</b><small>98 款・每克比價、推薦</small></a>
-  <a href="hojicha.html?v=2.35.55"><span>🟤</span><b>焙茶價目表</b><small>茶葉、焙茶粉、台灣紅烏龍茶粉</small></a>
+  <a href="mytea.html?v=2.35.56"><span>🍵</span><b>我的抹茶價目表</b><small>手上有的、運送中，依等級排</small></a>
+  <a href="pricelist-table.html?v=2.35.56"><span>📋</span><b>抹茶價目表</b><small>9 家老舖價目＋簡介</small></a>
+  <a href="pricelist.html?v=2.35.56"><span>🔍</span><b>抹茶比較表</b><small>98 款・每克比價、推薦</small></a>
+  <a href="hojicha.html?v=2.35.56"><span>🟤</span><b>焙茶價目表</b><small>茶葉、焙茶粉、台灣紅烏龍茶粉</small></a>
   <a href="#" class="w" id="pushOpen"><span>🔔</span><b>上架通知</b><small>缺貨的茶一上架，就推播到手機</small></a>
  </div>
  <h3 class="hubh">🍵 泡茶・料理</h3>
  <div class="hub">
   <a href="#" onclick="event.preventDefault();document.getElementById('brew').scrollIntoView({behavior:'smooth'})"><span>🫖</span><b>泡法教學</b><small>比例、水溫、正統點法（就在下面）</small></a>
-  <a href="recipes.html?v=2.35.55"><span>🍳</span><b>抹茶料理</b><small>49 道，簡單為主</small></a>
+  <a href="recipes.html?v=2.35.56"><span>🍳</span><b>抹茶料理</b><small>49 道，簡單為主</small></a>
  </div>
  <h2 id="brew" style="scroll-margin-top:16px">抹茶怎麼泡：正統點法與日常做法</h2>
  <p class="lead">以下整理自丸久小山園、一保堂、京都府茶業研究所的官方說明，以及咖啡館常用的拿鐵比例。日本老舖的份量本來就有些差異，下面列的是區間，從中間值開始調就好。</p>
@@ -534,7 +535,7 @@ footer{padding:24px max(5vw,16px);color:#c9d6b8;background:var(--deep);font-size
  </ul></div>
 </div></section>
 </main>
-<footer>鈞鈞抹茶帳🍵・一碗一碗慢慢來<br><button class="verbtn" id="verBtn">v2.35.55・改版紀錄</button></footer>
+<footer>鈞鈞抹茶帳🍵・一碗一碗慢慢來<br><button class="verbtn" id="verBtn">v2.35.56・改版紀錄</button></footer>
 <dialog id="cldlg" style="padding:20px 22px"><div class="dhead"><h2 style="margin:0">改版紀錄</h2></div><div id="clBody" style="max-height:65vh;overflow:auto"></div><div class="dacts"><button type="button" class="pri" id="clClose">關閉</button></div></dialog>
 
 <div class="toast" id="toast" hidden role="status"><span id="toastT"></span><button id="toastB" hidden>復原</button></div>
@@ -594,17 +595,25 @@ const DRAW={
  stand:()=>`<ellipse cx="30" cy="76" rx="15" ry="3" fill="#000" opacity=".12"/><path d="M22 14 h16 q2 10 6 22 q6 18 4 30 q-1 6 -4 8 h-24 q-3-2 -4-8 q-2-12 4-30 q4-12 6-22z" fill="#b9dcb0"/><path d="M22 14 h4 q-2 12 -6 24 q-5 16 -2 34 h-2 q-3-2 -4-8 q-2-12 4-30 q4-12 6-20z" fill="#fff" opacity=".35"/><ellipse cx="30" cy="14" rx="8" ry="2.5" fill="#8fbf84"/><path d="M18 72 h24 v4 h-24z" fill="#9cc791"/>`,
  scoop:()=>`<path d="M44 6 L19 74" stroke="#d6bb7e" stroke-width="5" stroke-linecap="round"/><path d="M44 6 q8 -2 8 6 q-2 4 -8 0z" fill="#d6bb7e"/><path d="M33 36 l4 2" stroke="#a8884d" stroke-width="2"/><path d="M41 12 L18 74" stroke="#fff" stroke-opacity=".4" stroke-width="1"/>`,
  strainer:()=>`<rect x="26" y="4" width="8" height="34" rx="3" fill="url(#gSteel)"/><circle cx="29" cy="12" r="1.6" fill="#fff" opacity=".6"/><circle cx="31" cy="20" r="1.6" fill="#fff" opacity=".6"/><circle cx="29" cy="28" r="1.6" fill="#fff" opacity=".6"/><circle cx="30" cy="54" r="17" fill="url(#gMesh)" stroke="#9aa2a8" stroke-width="3"/><circle cx="30" cy="54" r="17" fill="none" stroke="#d9dde0" stroke-width="1"/><path d="M27 71 h6 v6 a3 3 0 0 1 -6 0z" fill="#b8bec3"/><circle cx="30" cy="76" r="1.4" fill="#f2f3ef"/>`,
+ can:(n,ty,c)=>{const [lid,body,ink]=c||['#b7c07b','#f3f1e8','#1d1d1b'];return`<ellipse cx="30" cy="78" rx="19" ry="3" fill="#000" opacity=".12"/><rect x="11" y="26" width="38" height="50" rx="3" fill="${body}" stroke="#00000022"/><rect x="11" y="72" width="38" height="4" fill="#c9a94a"/><rect x="9" y="12" width="42" height="16" rx="3" fill="${lid}" stroke="#00000022"/><ellipse cx="30" cy="12" rx="21" ry="3" fill="${lid}" stroke="#00000022"/>${VT(30,31,31,n,8.5,`font-family="Noto Serif TC,serif" font-weight="700" fill="${ink}"`)}${ty&&TT[ty]?`<rect x="20" y="64" width="20" height="6" rx="1" fill="${TT[ty].c}"/><text x="30" y="68.6" font-size="4.6" text-anchor="middle" fill="${TT[ty].t}" font-family="Noto Sans TC,sans-serif">${TT[ty].lab}</text>`:''}`},
+ thermo:()=>`<path d="M30 40 V80" stroke="url(#gSteel)" stroke-width="3" stroke-linecap="round"/><rect x="16" y="4" width="28" height="38" rx="6" fill="#f4f5f6" stroke="#5b6266" stroke-width="1.2"/><rect x="20" y="9" width="20" height="12" rx="1.5" fill="#cfe0c8" stroke="#5b6266" stroke-width=".8"/><text x="30" y="18.4" font-size="6.4" text-anchor="middle" fill="#2c2c2c" font-family="monospace">80°</text><circle cx="24" cy="30" r="2.4" fill="#d55"/><circle cx="36" cy="30" r="2.4" fill="#8a9196"/>`,
+ frother:()=>`<rect x="24" y="4" width="12" height="34" rx="6" fill="#2f3438"/><circle cx="30" cy="14" r="2.6" fill="#9aa2a8"/><path d="M30 38 V68" stroke="url(#gSteel)" stroke-width="2.4"/><ellipse cx="30" cy="72" rx="7" ry="5" fill="none" stroke="#9aa2a8" stroke-width="1.6"/><path d="M24 72 q6 -6 12 0 M24 72 q6 6 12 0" stroke="#c5cacd" stroke-width="1" fill="none"/>`,
+ jar:()=>`<ellipse cx="30" cy="78" rx="17" ry="3" fill="#000" opacity=".12"/><rect x="13" y="16" width="34" height="9" rx="2" fill="url(#gSteel)"/><rect x="14" y="25" width="32" height="52" rx="6" fill="#e9f3f6" fill-opacity=".7" stroke="#8fa9b3" stroke-width="1.2"/><path d="M18 30 v40" stroke="#fff" stroke-width="2.4" stroke-opacity=".8"/><rect x="16" y="52" width="28" height="23" rx="4" fill="#a9cf62" opacity=".85"/>`,
+ cup:()=>`<ellipse cx="30" cy="78" rx="16" ry="3" fill="#000" opacity=".12"/><path d="M28 4 l2 30 M34 8 l-2 26 M22 10 l6 24" stroke="#c8ad6e" stroke-width="2.4" stroke-linecap="round"/><rect x="15" y="32" width="30" height="45" rx="3" fill="#f1f1ec" stroke="#b9b9b0" stroke-width="1"/><path d="M18 36 v38" stroke="#fff" stroke-width="2"/>`,
+ brush:()=>`<rect x="26" y="4" width="8" height="48" rx="4" fill="#c79a5b"/><path d="M27 10 v36" stroke="#e3c08a" stroke-width="1.4"/><rect x="25" y="50" width="10" height="6" fill="#8f6a39"/><path d="M25 56 h10 l2 22 h-14z" fill="#e9dcc2"/><path d="M27 58 v18 M30 58 v19 M33 58 v18" stroke="#cbb994" stroke-width=".8"/>`,
  shaker:()=>`<path d="M16 28 h28 l-3 46 q-1 4 -5 4 h-12 q-4 0 -5 -4z" fill="#eef3f5" stroke="#5b6266" stroke-width="1.2"/><path d="M17.6 50 q12 -4 25 0 l-1.6 24 q-1 4 -5 4 h-12 q-4 0 -5 -4z" fill="#a9cf62"/><rect x="13" y="16" width="34" height="12" rx="2" fill="#fff" stroke="#5b6266" stroke-width="1.2"/><path d="M17 16v12M21 16v12M25 16v12M29 16v12M33 16v12M37 16v12M41 16v12" stroke="#5b6266" stroke-width=".8"/><path d="M15 16 q15 -14 30 0z" fill="#fff" stroke="#5b6266" stroke-width="1.2"/>`
 };
-const ICONMAP={'img/senun-pack.jpg':['bag','仙雲の昔'],'img/shoun-pack.jpg':['bag','祥雲'],'img/sticks.jpg':['stick'],'img/set-bowl.jpg':['bowl'],'img/set-whisk.jpg':['whisk'],'img/set-stand.jpg':['stand'],'img/set-scoop.jpg':['scoop'],'img/strainer.jpg':['strainer'],'img/mini-shaker.jpg':['shaker'],'img/premium-set.jpg':['shaker'],'img/tokichi-sho.jpg':['bag','祥の昔'],'img/tokichi-fuji.jpg':['bag','藤の白'],'img/muji-spoon.jpg':['scoop'],'img/coffee-brush.jpg':['scoop'],'img/marukyu-unkaku.jpg':['bag','雲鶴'],'img/marukyu-seiya.jpg':['bag','聖夜の白'],'img/marukyu-kinrin.jpg':['bag','金輪']};
+const ICONMAP={'img/senun-pack.jpg':['bag','仙雲の昔'],'img/shoun-pack.jpg':['bag','祥雲'],'img/sticks.jpg':['stick'],'img/set-bowl.jpg':['bowl'],'img/set-whisk.jpg':['whisk'],'img/set-stand.jpg':['stand'],'img/set-scoop.jpg':['scoop'],'img/strainer.jpg':['strainer'],'img/mini-shaker.jpg':['shaker'],'img/premium-set.jpg':['shaker'],'img/tokichi-sho.jpg':['bag','祥の昔'],'img/tokichi-fuji.jpg':['bag','藤の白'],'img/muji-spoon.jpg':['scoop'],'img/coffee-brush.jpg':['brush'],'img/marukyu-unkaku.jpg':['bag','雲鶴'],'img/marukyu-seiya.jpg':['bag','聖夜の白'],'img/marukyu-kinrin.jpg':['bag','金輪']};
 const COVERMAP={'img/senun-banner.jpg':['tea','仙雲の昔','','both'],'img/shoun-banner.jpg':['tea','祥雲','','usu'],'img/set-cover.jpg':['set']};
 const userPhoto=u=>typeof u==='string'&&(u.startsWith('gh:photos/')||/^img\/cup-[\w-]+\.jpg$/.test(u)||/^data:image\/(jpeg|png|webp);base64,/.test(u));
 function iconFor(i){if(!i)return null;if(ICONMAP[i.img]){const m=ICONMAP[i.img];return m[0]==='bag'?[m[0],m[1],teaType(i)]:m}
+ const CANC={'祥の昔':['#5fa02f','#5fa02f','#ffffff'],'藤の白':['#f3f3ef','#f3f3ef','#2f6b2a'],'聖夜の白':['#b7c07b','#e3e6f0','#1d1d1b']};
+ if(i.cat==='茶粉'&&!PK(i)&&/罐/.test(i.jp||'')){const nm=String(i.name||'').replace(/^抹茶\s*/,'').slice(0,5);const c=Object.entries(CANC).find(([k])=>nm.includes(k));return['can',nm,teaType(i),c?c[1]:null]}
  if(i.cat==='茶粉')return PK(i)?['stick']:['bag',String(i.name||'').replace(/^抹茶\s*/,'').slice(0,5),teaType(i)];
- const n=i.name||'';return /茶碗/.test(n)?['bowl']:/茶筅立|くせ直し/.test(n)?['stand']:/茶筅/.test(n)?['whisk']:/茶杓|茶撥/.test(n)?['scoop']:/濾網|茶こし|篩/.test(n)?['strainer']:/搖搖|シェイカー|SHAKER/i.test(n)?['shaker']:null}
+ const n=i.name||'';return /茶碗/.test(n)?['bowl']:/茶筅立|くせ直し/.test(n)?['stand']:/茶筅/.test(n)?['whisk']:/茶杓|茶撥/.test(n)?['scoop']:/濾網|茶こし|篩/.test(n)?['strainer']:/溫度計|温度計/.test(n)?['thermo']:/奶泡|泡立/.test(n)?['frother']:/保存罐|密封罐/.test(n)?['jar']:/筆筒|刷具/.test(n)?['cup']:/刷/.test(n)?['brush']:/匙|スプーン/.test(n)?['scoop']:/搖搖|シェイカー|SHAKER/i.test(n)?['shaker']:null}
 const PHOTO_OK=new Set(),PHOTO_BAD=new Set(),PHOTOS=new Set(['img/marukyu-seiya.jpg','img/yugen-kit.jpg','img/senun-pack.jpg','img/shoun-pack.jpg','img/sticks.jpg','img/set-bowl.jpg','img/set-whisk.jpg','img/set-stand.jpg','img/set-scoop.jpg','img/strainer.jpg','img/mini-shaker.jpg','img/senun-banner.jpg','img/shoun-banner.jpg','img/set-cover.jpg','img/tokichi-sho.jpg','img/tokichi-fuji.jpg','img/muji-spoon.jpg','img/coffee-brush.jpg','img/marukyu-unkaku.jpg','img/marukyu-kinrin.jpg']);
 const goodNet=()=>{if(navigator.onLine===false)return false;const c=navigator.connection;return !(c&&(c.saveData||/(^|-)2g$/.test(c.effectiveType||'')))};
-function pic(i,cls){if(userPhoto(i.img))return`<img class="${cls}" src="${esc(i.img)}" alt="" loading="lazy">`;const ph=PHOTOS.has(i.img)?i.img:'';if(ph&&PHOTO_OK.has(ph))return`<img class="${cls}" src="${ph}" alt="">`;const k=iconFor(i);if(!k)return'';const svg=SV('0 0 60 84',DRAW[k[0]](k[1]||'',k[2]),cls,i.name);return ph?svg.replace('<svg ',`<svg data-photo="${ph}" `):svg}
+function pic(i,cls){if(userPhoto(i.img)){const im=`<img class="${cls}" src="${esc(i.img)}" alt="" loading="lazy" onerror="this.parentNode.classList&&this.parentNode.classList.add('x')">`,k=iconFor(i);return k&&DRAW[k[0]]?`<span class="phf">${im}${SV('0 0 60 84',DRAW[k[0]](k[1]||'',k[2],k[3]),cls,i.name)}</span>`:im}const ph=PHOTOS.has(i.img)?i.img:'';if(ph&&PHOTO_OK.has(ph))return`<img class="${cls}" src="${ph}" alt="">`;const k=iconFor(i);if(!k)return'';const svg=SV('0 0 60 84',DRAW[k[0]](k[1]||'',k[2],k[3]),cls,i.name);return ph?svg.replace('<svg ',`<svg data-photo="${ph}" `):svg}
 
 const TT={koi:{lab:'濃茶',c:'#2f5a24',t:'#fff'},usu:{lab:'薄茶',c:'#8fbf3f',t:'#1d2618'},both:{lab:'両様',c:'#c0392b',t:'#fff'}};
 function teaType(i){const t=[i.jp,i.use,i.reason,i.flavor,i.name].join(' ');if(/兩用|両様|濃薄|濃茶.{0,3}薄茶/.test(t))return'both';if(/濃茶/.test(t)&&!/薄茶/.test(t))return'koi';return'usu'}
@@ -645,8 +654,9 @@ function hotelFix(){const l=(logs['2026-12']||[]).find(x=>x.id==='hc20261203');i
 function hotelMilk(){let ch=false;for(const l of logs['2026-12']||[]){if(!/^hc2026120[34]$/.test(l.id)||l._mk)continue;
  if(l.liq==='鮮奶')l.liq='明治おいしい牛乳';if(!/明治おいしい牛乳/.test(l.note||''))l.note=(l.note||'')+'（鮮奶：明治おいしい牛乳，12/3 在山形 ヨークベニマル 東根店買，¥213）';l._mk=1;ch=true}return ch}
 /* 版本與改版紀錄：每次更新在最上面加一筆 */
-const VERSION='2.35.55';
+const VERSION='2.35.56';
 const CHANGELOG=[
+ ['2.35.56','2026-12-22 19:54',['茶櫃離線備用圖補齊：自己拍的照片讀不到（離線、沒登入 GitHub）時，自動改顯示簡易圖','新增簡易圖：茶罐（祥の昔綠罐、藤の白白罐、聖夜の白）、溫度計、奶泡器、玻璃保存罐、筆筒、咖啡刷；KOGU 茶杓、計量匙用茶杓圖','網路恢復後，雲端照片會自動重新載入']],
  ['2.35.55','2026-12-22 13:26',['「🏪 全部店家」後面顯示目前分類共有幾家']],
  ['2.35.54','2026-12-22 13:24',['茶櫃店家篩選第一顆改名「🏪 全部店家」，不再重複顯示總數']],
  ['2.35.53','2026-12-22 13:22',['茶櫃加「各家」篩選：第二排按店家分（丸久小山園、中村藤吉、お茶の井ヶ田…），可跟上排分類一起用；編輯時可填「店家」']],
@@ -989,7 +999,7 @@ const ghImg={},ghWait={};
 async function ghBlob(u){if(ghImg[u])return ghImg[u];if(ghWait[u])return ghWait[u];const c=ghCfg();if(!c)return '';
  ghWait[u]=fetch(`https://api.github.com/repos/${c.repo}/contents/${u.slice(3)}`,{headers:{Authorization:'Bearer '+c.token,Accept:'application/vnd.github.raw'}}).then(r=>r.ok?r.blob():null).then(b=>{if(b)return ghImg[u]=URL.createObjectURL(b);delete ghWait[u];return ''}).catch(()=>{delete ghWait[u];return ''});return ghWait[u]}
 window.addEventListener('online',()=>{for(const k in ghWait)if(!ghImg[k])delete ghWait[k];try{fixGhImgs(document)}catch(e){}});
-function fixGhImgs(root){(root.querySelectorAll?root:document).querySelectorAll('img[src^="gh:"]').forEach(im=>{const u=im.getAttribute('src');im.dataset.gh=u;im.removeAttribute('src');ghBlob(u).then(x=>{if(x)im.src=x})})}
+function fixGhImgs(root){(root.querySelectorAll?root:document).querySelectorAll('img[src^="gh:"],img[data-gh]:not([src])').forEach(im=>{const u=im.getAttribute('src')||im.dataset.gh;im.dataset.gh=u;im.removeAttribute('src');ghBlob(u).then(x=>{if(x){im.src=x;im.parentNode&&im.parentNode.classList&&im.parentNode.classList.remove('x')}else if(im.parentNode&&im.parentNode.classList&&im.parentNode.classList.contains('phf'))im.parentNode.classList.add('x')})})}
 new MutationObserver(ms=>{for(const m of ms){if(m.type==='attributes'){const t=m.target;if(t.tagName==='IMG'&&(t.getAttribute('src')||'').startsWith('gh:'))fixGhImgs(t.parentNode||document)}else m.addedNodes.forEach(n=>{if(n.nodeType===1)(n.tagName==='IMG'?fixGhImgs(n.parentNode||document):fixGhImgs(n))})}}).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['src']});
 async function ghUpload(dataUrlOrBlob){let b64;if(typeof dataUrlOrBlob==='string')b64=dataUrlOrBlob.split(',')[1];else{b64=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result.split(',')[1]);fr.readAsDataURL(dataUrlOrBlob)})}
  const path=`photos/${Date.now().toString(36)}${Math.random().toString(36).slice(2,6)}.jpg`;await gh(path,{method:'PUT',body:JSON.stringify({message:'照片 '+path,content:b64})});return 'gh:'+path}
