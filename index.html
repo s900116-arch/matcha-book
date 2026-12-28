@@ -1265,7 +1265,7 @@ $('#recent').addEventListener('click',onLogClick);$('#hList').addEventListener('
 const CABF=[['all','全部'],['tea','茶粉'],['warn','需要注意'],['open','開罐中'],['sealed','未開封'],['empty','已喝完'],['tool','器具'],['ship','運送中'],['want','願望清單']];
 function cabMatch(i){const p=i.cat==='茶粉',n=p?info(i):{};
  switch(cabF){case'tea':return p&&i.st!=='want';case'warn':return p&&i.st==='own'&&!n.empty&&((n.d!==null&&n.d<=60)||n.low||(n.o!==null&&n.o>=30));case'open':return p&&i.st==='own'&&n.opened&&!n.empty;case'sealed':return p&&i.st==='own'&&!n.opened&&n.lf>0;case'empty':return p&&n.empty;case'tool':return!p&&i.st!=='want';case'ship':return i.st==='ship';case'want':return i.st==='want';default:return i.st!=='want'}}
-const STEPS=[[/茶筅立|くせ直し/,6,'保養'],[/筆筒|保存罐|キャニスター|收納/,7,'收納'],[/茶杓|計量匙|茶匙/,1,'量粉'],[/濾網|茶こし|篩/,2,'過篩'],[/溫度計/,3,'水溫'],[/茶碗|茶筅/,4,'點茶'],[/搖搖杯|シェイカー|奶泡/,5,'調飲'],[/刷/,6,'保養']];
+const STEPS=[[/茶筅立|くせ直し/,6,'保養'],[/筆筒|保存罐|キャニスター|收納/,7,'收納'],[/茶杓|計量匙|茶匙/,1,'量粉'],[/濾網|茶こし|篩/,2,'過篩'],[/溫度計|開飲機|瞬熱|快煮壺/,3,'水溫'],[/茶碗|茶筅/,4,'點茶'],[/搖搖杯|シェイカー|奶泡/,5,'調飲'],[/刷/,6,'保養']];
 const isAdd=i=>i.cat!=='茶粉'&&(i.cat==='添加'||/糖|蜜|煉乳/.test(i.name||''));
 function toolStep(i){const t=[i.name,i.jp].join(' ');for(const[r,n,l]of STEPS)if(r.test(t))return[n,l];return[8,'其他']}
 function shopOf(i){if(i.shop)return String(i.shop).trim();const b=String(i.brand||'').replace(/^(京都宇治|京都|宇治|福岡八女|仙台)・/,'');return b.split(/[・（(]/)[0].trim()||'其他'}
