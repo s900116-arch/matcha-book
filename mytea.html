@@ -88,4 +88,4 @@ for(const tr of document.querySelectorAll('tr.main')){const st=BOUGHT(tr.dataset
   const st=i.st==='ship'?'<span class="bgt sh">🚚 運送中</span><small class="left">還沒到貨</small>':'<span class="bgt">✅ 已入手</span><small class="left">'+(g?(Number(i.left)>0?'剩 '+i.left+' g':'已喝完'):'')+'</small>'+DATES(i);
   return '<tr class="main"><th><span class="rk" style="background:#b9a37a">＋</span><span class="nm">'+esc(base(i.name))+'</span><span class="rd">'+esc(i.jp||'')+'</span></th><td class="pg">'+pc+'</td><td class="pg">'+pg+'</td><td>'+(p?'<b>NT$'+p.toLocaleString()+'</b>':'—')+(g?'<small>'+g+' g</small>':'')+'</td><td><small>'+esc(i.brand||'')+'</small></td><td class="stc">'+st+'</td></tr>'+(i.use||i.flavor?'<tr class="ds"><td colspan="6"><div>'+esc(i.flavor||'')+(i.use?'<br><span style="color:#2d6a1e">👉 '+esc(i.use)+'</span>':'')+(i.buy?'<br><span style="color:#6b5a3e;font-size:12px">🧾 '+esc(i.buy)+'</span>':'')+'</div></td></tr>':'')}).join('')}
 })()</script>
-<a class="totop" href="#" aria-label="回到頂端">↑</a><script src="edit.js?v=2.35.89"></script></body></html>
+<a class="totop" href="#" aria-label="回到頂端">↑</a><script src="edit.js?v=2.35.90"></script></body></html>
